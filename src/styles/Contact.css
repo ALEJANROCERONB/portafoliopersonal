@@ -1,12 +1,23 @@
 .contact-page {
   background-color: #06141b;
   color: #fff;
-  padding: 60px 20px 40px;
+  padding: 70px 20px 40px;
+}
+
+.contact-eyebrow {
+  display: block;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #C2A072;
+  margin-bottom: 10px;
 }
 
 .contact-heading {
   text-align: center;
-  color: #c2a072;
+  color: #fff;
   font-family: "Playfair Display", serif;
   font-size: clamp(2rem, 4vw, 2.75rem);
   margin: 0 0 0.5rem;
@@ -18,36 +29,35 @@
   max-width: 520px;
   margin: 0 auto 2.5rem;
   font-family: "Lato", sans-serif;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-/* ====== Grid ====== */
+/* ── Grid ── */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 20px;
-  max-width: 760px;
+  max-width: 820px;
   margin: 0 auto 40px;
 }
 
 .contact-card {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   width: 100%;
   gap: 16px;
-  padding: 20px;
+  padding: 22px 20px;
   border-radius: 16px;
   border: 1px solid #1a2f3a;
   background: #0c1d26;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.25s ease, box-shadow 0.25s ease,
-    border-color 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .contact-card:hover,
 .contact-card:focus-visible {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   border-color: rgba(194, 160, 114, 0.5);
   outline: none;
 }
@@ -62,6 +72,7 @@
   border-radius: 50%;
   background: rgba(194, 160, 114, 0.1);
   color: #c2a072;
+  margin-top: 2px;
 }
 .contact-card-icon svg {
   width: 22px;
@@ -75,37 +86,42 @@
 .contact-card-text {
   display: flex;
   flex-direction: column;
-  width: auto;
-  min-width: 0;
   flex: 1;
+  min-width: 0;
+  gap: 2px;
 }
 .contact-card-label {
-  width: 100%;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #8fa1ab;
-  margin-bottom: 2px;
+  letter-spacing: 0.1em;
+  color: #7a95a3;
+  font-weight: 700;
 }
 .contact-card-value {
-  width: 100%;
   font-weight: 700;
   color: #fff;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: 0.95rem;
+}
+.contact-card-desc {
+  font-size: 0.82rem;
+  color: #7a95a3;
+  line-height: 1.4;
+  margin-top: 4px;
 }
 
 .contact-card-arrow {
   flex: none;
-  width: auto;
   color: #c2a072;
   font-size: 1.2rem;
   transform: translateX(0);
   transition: transform 0.25s ease;
+  margin-top: 4px;
 }
 .contact-card:hover .contact-card-arrow {
-  transform: translateX(4px);
+  transform: translateX(5px);
 }
 
 @media (max-width: 600px) {

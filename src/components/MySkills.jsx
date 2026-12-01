@@ -1,30 +1,59 @@
 import React, { useEffect, useRef, useState } from "react";
-import skills from "../assets/myskills.png";
 import {
   FaReact,
   FaNodeJs,
-  FaDatabase,
   FaHtml5,
   FaCss3Alt,
   FaJs,
   FaGitAlt,
+  FaPhp,
 } from "react-icons/fa";
-import { SiMongodb, SiMysql, SiTailwindcss } from "react-icons/si";
+import {
+  SiMongodb,
+  SiMysql,
+  SiTailwindcss,
+  SiFirebase,
+  SiLaravel,
+  SiExpo,
+} from "react-icons/si";
 import "../styles/MySkills.css";
 import Footer from "./Footer";
 
-const skillData = [
-  { name: "React", icon: <FaReact color="#61DBFB" size={40} /> },
-  { name: "React Native", icon: <FaReact color="#61DBFB" size={40} /> },
-  { name: "Node.js", icon: <FaNodeJs color="#3C873A" size={40} /> },
-  { name: "MongoDB", icon: <SiMongodb color="#4DB33D" size={40} /> },
-  { name: "MySQL", icon: <SiMysql color="#00758F" size={40} /> },
-  { name: "HTML5", icon: <FaHtml5 color="#E44D26" size={40} /> },
-  { name: "CSS3", icon: <FaCss3Alt color="#1572B6" size={40} /> },
-  { name: "JavaScript", icon: <FaJs color="#F7DF1E" size={40} /> },
-  { name: "Git", icon: <FaGitAlt color="#F1502F" size={40} /> },
-  { name: "Tailwind CSS", icon: <SiTailwindcss color="#38B2AC" size={40} /> },
-  { name: "Databases", icon: <FaDatabase color="#9B59B6" size={40} /> },
+const skillGroups = [
+  {
+    label: "Frontend",
+    skills: [
+      { name: "React", icon: <FaReact color="#61DBFB" />, level: 95 },
+      { name: "JavaScript", icon: <FaJs color="#F7DF1E" />, level: 92 },
+      { name: "HTML5", icon: <FaHtml5 color="#E44D26" />, level: 95 },
+      { name: "CSS3", icon: <FaCss3Alt color="#1572B6" />, level: 90 },
+      { name: "Tailwind CSS", icon: <SiTailwindcss color="#38B2AC" />, level: 85 },
+    ],
+  },
+  {
+    label: "Mobile",
+    skills: [
+      { name: "React Native", icon: <FaReact color="#61DBFB" />, level: 90 },
+      { name: "Expo", icon: <SiExpo color="#fff" />, level: 88 },
+      { name: "Firebase", icon: <SiFirebase color="#FFCA28" />, level: 80 },
+    ],
+  },
+  {
+    label: "Backend & DB",
+    skills: [
+      { name: "Laravel", icon: <SiLaravel color="#FF2D20" />, level: 85 },
+      { name: "PHP", icon: <FaPhp color="#8993BE" />, level: 82 },
+      { name: "Node.js", icon: <FaNodeJs color="#3C873A" />, level: 75 },
+      { name: "MySQL", icon: <SiMysql color="#00758F" />, level: 88 },
+      { name: "MongoDB", icon: <SiMongodb color="#4DB33D" />, level: 72 },
+    ],
+  },
+  {
+    label: "Tools",
+    skills: [
+      { name: "Git", icon: <FaGitAlt color="#F1502F" />, level: 90 },
+    ],
+  },
 ];
 
 export default function MySkills() {
@@ -36,54 +65,64 @@ export default function MySkills() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const idx = parseInt(entry.target.getAttribute("data-index"), 10);
+            const idx = parseInt(entry.target.getAttribute("data-idx"), 10);
             setVisible((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.1 }
     );
-
     refs.current.forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <div
-      style={{
-        backgroundColor: "#06141b",
-        padding: "4rem 2rem",
-        textAlign: "center",
-      }}
-    >
-      <img
-        src={skills}
-        alt="My skills"
-        style={{ width: "30vw", marginBottom: "2rem" }}
-      />
+  let globalIdx = 0;
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))",
-          gap: "1.5rem",
-          maxWidth: "1000px",
-          margin: "0 auto",
-        }}
-      >
-        {skillData.map((skill, index) => (
-          <div
-            key={index}
-            ref={(el) => (refs.current[index] = el)}
-            data-index={index}
-            className={`skill-card ${visible.includes(index) ? "show" : ""}`}
-          >
-            <div style={{ marginBottom: "0.5rem" }}>{skill.icon}</div>
-            <div>{skill.name}</div>
+  return (
+    <div className="skills-section">
+      <div className="skills-header">
+        <span className="skills-eyebrow">My Stack</span>
+        <h2 className="skills-heading">Skills & Technologies</h2>
+        <p className="skills-subheading">
+          The tools I reach for to build fast, scalable, and maintainable products.
+        </p>
+      </div>
+
+      <div className="skills-groups">
+        {skillGroups.map((group) => (
+          <div key={group.label} className="skills-group">
+            <h3 className="skills-group-label">{group.label}</h3>
+            <div className="skills-list">
+              {group.skills.map((skill) => {
+                const idx = globalIdx++;
+                return (
+                  <div
+                    key={skill.name}
+                    ref={(el) => (refs.current[idx] = el)}
+                    data-idx={idx}
+                    className={`skill-row ${visible.includes(idx) ? "show" : ""}`}
+                    style={{ "--delay": `${(idx % 5) * 60}ms` }}
+                  >
+                    <div className="skill-row-top">
+                      <span className="skill-icon">{skill.icon}</span>
+                      <span className="skill-name">{skill.name}</span>
+                      <span className="skill-pct">{skill.level}%</span>
+                    </div>
+                    <div className="skill-bar-bg">
+                      <div
+                        className="skill-bar-fill"
+                        style={{ "--fill": `${skill.level}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         ))}
       </div>
+
       <Footer />
     </div>
   );

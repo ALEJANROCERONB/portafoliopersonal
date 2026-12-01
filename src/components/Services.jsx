@@ -1,44 +1,56 @@
 import React, { useEffect, useRef, useState } from "react";
-import services from "../assets/services.png";
 import {
   FaCode,
   FaMobileAlt,
   FaServer,
   FaPaintBrush,
   FaDatabase,
+  FaRocket,
 } from "react-icons/fa";
 import "../styles/Services.css";
 
 const serviceList = [
   {
+    icon: <FaCode />,
     title: "Web Development",
-    icon: <FaCode size={40} color="#C2A072" />,
+    short: "React · Laravel · Full-stack",
     description:
-      "I build modern, responsive websites with React and Laravel, incorporating clean architectures and robust admin dashboards. From landing pages to complex backoffice systems, every project is optimized for performance, accessibility, and scalability, ensuring a seamless experience across devices.",
+      "Modern, responsive web apps from landing pages to complex admin dashboards. I specialize in React for the frontend and Laravel for the backend — clean code, great performance, and built to scale.",
   },
   {
+    icon: <FaMobileAlt />,
     title: "Mobile Apps",
-    icon: <FaMobileAlt size={40} color="#C2A072" />,
+    short: "iOS · Android · React Native",
     description:
-      "Cross-platform apps developed with React Native for both iOS and Android. I focus on intuitive interfaces, efficient state management, and native-like performance, delivering mobile solutions that scale as your audience grows while integrating push notifications, secure storage, and analytics.",
+      "Cross-platform mobile apps that feel native. From Expo projects to Bare React Native with custom Swift and Kotlin modules — I build mobile experiences that users actually enjoy.",
   },
   {
-    title: "API & DB Integration",
-    icon: <FaServer size={40} color="#C2A072" />,
+    icon: <FaServer />,
+    title: "API & Backend",
+    short: "REST · Auth · Microservices",
     description:
-      "Design and integration of RESTful APIs and microservices, combined with custom database solutions in Laravel or Node. I ensure clean data modeling, authentication, and real-time updates, creating reliable backends that support high-traffic environments and complex business logic.",
+      "Robust REST APIs with clean data modeling, role-based auth, and real-time capabilities. I design backends that handle traffic spikes, complex business logic, and third-party integrations.",
   },
   {
-    title: "UI/UX Design",
-    icon: <FaPaintBrush size={40} color="#C2A072" />,
+    icon: <FaDatabase />,
+    title: "Database Design",
+    short: "MySQL · MongoDB · Performance",
     description:
-      "From wireframes to polished interfaces, I craft user experiences that are visually appealing and highly functional. My design process includes user research, prototyping, and usability testing to ensure every interface is both beautiful and easy to use.",
+      "Scalable schemas, optimized queries, and clean migrations. Whether relational or NoSQL, I focus on data integrity, indexing, and query performance that holds up at any scale.",
   },
   {
-    title: "Database Architecture",
-    icon: <FaDatabase size={40} color="#C2A072" />,
+    icon: <FaPaintBrush />,
+    title: "UI / UX Design",
+    short: "Figma · Tailwind · Accessibility",
     description:
-      "I create scalable database schemas and optimize queries for performance and growth. Whether using MySQL, PostgreSQL, or NoSQL options, I focus on data integrity, security, and efficient indexing to support applications of any size.",
+      "From wireframes to polished interfaces — I design experiences that are both beautiful and functional. User research, prototyping, and usability testing are part of my process.",
+  },
+  {
+    icon: <FaRocket />,
+    title: "Deployment & DevOps",
+    short: "Vercel · Firebase · Git",
+    description:
+      "I take projects all the way to production: CI/CD pipelines, cloud deployments, environment configuration, and monitoring. No handoffs — I ship and maintain.",
   },
 ];
 
@@ -52,116 +64,46 @@ export default function Services() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const idx = parseInt(entry.target.getAttribute("data-index"), 10);
-            setVisibleItems((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
+            setVisibleItems((prev) =>
+              prev.includes(idx) ? prev : [...prev, idx]
+            );
             observer.unobserve(entry.target);
           }
         });
       },
-      {
-        threshold: 0.15,
-        rootMargin: "0px 0px -10% 0px", // triggers a bit earlier; avoids flicker
-      }
+      { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }
     );
-
     itemRefs.current.forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div
-      style={{
-        backgroundColor: "#06141b",
-        padding: "40px 20px",
-        color: "white",
-      }}
-    >
-      <img
-        src={services}
-        alt="Services"
-        style={{ width: "30vw", display: "block", margin: "0 auto" }}
-      />
+    <section className="services-section">
+      <div className="services-header">
+        <span className="services-eyebrow">What I Do</span>
+        <h2 className="services-heading">Services</h2>
+        <p className="services-subheading">
+          End-to-end development across web, mobile, and backend — everything
+          your product needs to go from idea to launch.
+        </p>
+      </div>
 
-      <div
-        style={{
-          maxWidth: "1000px",
-          margin: "40px auto 0",
-          display: "flex",
-          flexDirection: "column",
-          gap: "50px",
-        }}
-      >
+      <div className="services-grid">
         {serviceList.map((service, index) => (
           <div
             key={index}
             ref={(el) => (itemRefs.current[index] = el)}
             data-index={index}
-            className={`service-row ${visibleItems.includes(index) ? "show" : ""}`}
-            style={{
-              display: "flex",
-              flexDirection: index % 2 === 0 ? "row" : "row-reverse",
-              alignItems: "center",
-              gap: "30px",
-              /* per-card stagger (no TS): */
-              "--delay": `${(index % 5) * 80}ms`,
-            }}
+            className={`service-card ${visibleItems.includes(index) ? "show" : ""}`}
+            style={{ "--delay": `${index * 70}ms` }}
           >
-            {/* Icon */}
-            <div
-              style={{
-                flex: "0 0 80px",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                backgroundColor: "#0c1d26",
-                borderRadius: "50%",
-                width: "80px",
-                height: "80px",
-                boxShadow: "0 4px 12px rgba(0,0,0,0.4)",
-              }}
-            >
-              {service.icon}
-            </div>
-
-            {/* Text */}
-            <div
-              style={{
-                flex: 1,
-                backgroundColor: "#0c1d26",
-                padding: "20px",
-                borderRadius: "10px",
-                boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
-                transition: "transform 0.3s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "scale(1.03)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "scale(1)";
-              }}
-            >
-              <h3
-                style={{
-                  marginBottom: "10px",
-                  fontSize: "1.3rem",
-                  color: "#C2A072",
-                }}
-              >
-                {service.title}
-              </h3>
-              <p
-                style={{
-                  fontSize: "1rem",
-                  lineHeight: "1.5",
-                  color: "#e0e0e0",
-                  textAlign: "justify",
-                }}
-              >
-                {service.description}
-              </p>
-            </div>
+            <div className="service-card-icon">{service.icon}</div>
+            <div className="service-card-short">{service.short}</div>
+            <h3 className="service-card-title">{service.title}</h3>
+            <p className="service-card-desc">{service.description}</p>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

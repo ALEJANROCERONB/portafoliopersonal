@@ -10,10 +10,11 @@ export default function Work() {
 
   return (
     <div className="work-page">
+      <span className="work-eyebrow">Portfolio</span>
       <h2 className="work-heading">My Work</h2>
       <p className="work-subheading">
-        A selection of web and mobile projects. Tap a card to see the full
-        details.
+        A selection of web, mobile, and full-stack projects — from commercial
+        platforms to open-source experiments. Click any card to see the full story.
       </p>
 
       <ProjectGrid projects={projects} onSelect={setSelected} />

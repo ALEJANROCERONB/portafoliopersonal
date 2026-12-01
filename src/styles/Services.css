@@ -1,32 +1,106 @@
-/* Fondo oscuro en todo momento para evitar "flash" blanco */
-.services-section,
-.service-row,
-.service-row * {
-  background-color: transparent;
+.services-section {
+  background: #06141b;
+  padding: 80px 24px;
 }
 
-/* Estado inicial: sin cambiar colores, solo opacidad y leve translate.
-   Al ser el contenedor padre #06141b, no verás blanco al fadear. */
-.service-row {
+.services-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.services-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #C2A072;
+  margin-bottom: 10px;
+}
+
+.services-heading {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: #fff;
+  margin: 0 0 14px;
+}
+
+.services-subheading {
+  color: #7a95a3;
+  max-width: 540px;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ── Grid ── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.service-card {
+  background: #0c1d26;
+  border: 1px solid #1a2f3a;
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   opacity: 0;
-  transform: translateY(42px);
-  will-change: opacity, transform;
+  transform: translateY(28px);
   transition:
-    opacity 0.7s ease-out var(--delay, 0ms),
-    transform 0.7s ease-out var(--delay, 0ms);
+    opacity 0.5s ease calc(var(--delay, 0ms)),
+    transform 0.5s ease calc(var(--delay, 0ms)),
+    border-color 0.3s,
+    box-shadow 0.3s;
 }
-
-/* Al mostrarse: fade + slide-up */
-.service-row.show {
+.service-card.show {
   opacity: 1;
   transform: translateY(0);
 }
+.service-card:hover {
+  border-color: rgba(194, 160, 114, 0.5);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
 
-/* Respeto a usuarios con reducción de movimiento */
-@media (prefers-reduced-motion: reduce) {
-  .service-row {
-    transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
+.service-card-icon {
+  font-size: 2rem;
+  color: #C2A072;
+  margin-bottom: 4px;
+}
+
+.service-card-short {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7a95a3;
+  font-weight: 600;
+}
+
+.service-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  font-family: "Playfair Display", serif;
+}
+
+.service-card-desc {
+  font-size: 0.92rem;
+  color: #9fb2bd;
+  line-height: 1.65;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .services-section {
+    padding: 60px 16px;
+  }
+  .services-grid {
+    grid-template-columns: 1fr;
   }
 }

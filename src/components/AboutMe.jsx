@@ -1,7 +1,20 @@
 import React, { useEffect, useRef, useState } from "react";
-import aboutme from "../assets/aboutme.png";
-import pic from "../assets/pic.png"; // ✅ úsala en <img> y como bg
+import pic from "../assets/pic.png";
 import "../styles/AboutMe.css";
+
+const stats = [
+  { value: "3+", label: "Years of Experience" },
+  { value: "10+", label: "Projects Shipped" },
+  { value: "2", label: "Countries Served" },
+  { value: "iOS & Android", label: "Mobile Platforms" },
+];
+
+const highlights = [
+  { emoji: "⚡", text: "Full-stack web & mobile development" },
+  { emoji: "🌐", text: "Bilingual — English & Spanish" },
+  { emoji: "🛠", text: "React, React Native, Laravel, Firebase" },
+  { emoji: "🤝", text: "Open to remote opportunities worldwide" },
+];
 
 export default function AboutMe() {
   const sectionRef = useRef(null);
@@ -9,58 +22,76 @@ export default function AboutMe() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div
+    <section
       ref={sectionRef}
       className={`aboutme-section ${isVisible ? "show" : ""}`}
     >
-      {/* Banner */}
-      <img
-        src={aboutme}
-        alt="aboutme"
-        style={{ width: "30vw", display: "block", margin: "0 auto" }}
-      />
+      <div className="aboutme-inner">
+        {/* Left column */}
+        <div className="aboutme-left">
+          <div className="aboutme-photo-wrap">
+            <img src={pic} alt="Alejandro Cerón" className="aboutme-photo" />
+            <div className="aboutme-photo-ring" aria-hidden="true" />
+          </div>
 
-      {/* Contenedor */}
-      <div
-        className="aboutme-container"
-        /* Pasamos la ruta de la imagen al CSS */
-        style={{ "--aboutme-bg": `url(${pic})` }}
-      >
-        <div className="aboutme-text">
-          <p style={{ lineHeight: "1.4", fontSize: "1rem", margin: 0 }}>
-            I'm a passionate developer with experience in React, React Native,
-            and Laravel. I have solid knowledge in APIs and enjoy building
-            intuitive and efficient applications across web and mobile
-            platforms. My journey in development started out of curiosity and a
-            passion for solving real-world problems through code. Over the
-            years, I’ve built and maintained products ranging from e-commerce
-            platforms to mobile utilities. I’m also proficient with tools like
-            Git, Firebase, and Tailwind CSS, and I thrive in collaborative
-            environments using agile methodologies. I’m fluent in English and
-            Spanish, and I’m open to remote opportunities. My mission is to keep
-            growing as a developer and work on projects that have real-world
-            impact.
-          </p>
+          {/* Stats strip */}
+          <div className="aboutme-stats">
+            {stats.map((s) => (
+              <div key={s.label} className="aboutme-stat">
+                <span className="stat-value">{s.value}</span>
+                <span className="stat-label">{s.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Imagen lateral en desktop */}
-        <img src={pic} alt="Developer" className="aboutme-pic" />
+        {/* Right column */}
+        <div className="aboutme-right">
+          <span className="aboutme-eyebrow">About Me</span>
+          <h2 className="aboutme-heading">
+            Turning ideas into<br />
+            <span className="aboutme-heading-accent">real products</span>
+          </h2>
+
+          <p className="aboutme-body">
+            I'm a passionate full-stack developer specializing in React, React
+            Native, and Laravel. My journey started from a genuine curiosity
+            about how things are built on the web — and that curiosity turned
+            into a career shipping real products that people use every day.
+          </p>
+          <p className="aboutme-body">
+            From specialized marketplaces and healthcare platforms to mobile
+            utility apps, I thrive at the intersection of clean architecture
+            and great user experience. I care deeply about performance,
+            scalability, and writing code that future-me will still understand.
+          </p>
+
+          {/* Highlights */}
+          <ul className="aboutme-highlights">
+            {highlights.map((h) => (
+              <li key={h.text} className="aboutme-highlight-item">
+                <span className="highlight-emoji">{h.emoji}</span>
+                <span>{h.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

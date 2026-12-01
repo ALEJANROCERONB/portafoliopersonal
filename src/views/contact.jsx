@@ -9,6 +9,7 @@ const contactLinks = [
     label: "Email",
     value: "alejoceronbacares@gmail.com",
     href: "mailto:alejoceronbacares@gmail.com",
+    description: "Drop me a message any time — I reply within 24 hours.",
   },
   {
     id: "whatsapp",
@@ -18,6 +19,7 @@ const contactLinks = [
     href: "https://wa.me/573207056334",
     external: true,
     accent: "whatsapp",
+    description: "Prefer a quick chat? Let's talk on WhatsApp.",
   },
   {
     id: "linkedin",
@@ -26,6 +28,7 @@ const contactLinks = [
     value: "alejandro-ceron-bacares",
     href: "https://www.linkedin.com/in/alejandro-ceron-bacares/",
     external: true,
+    description: "Connect with me professionally and see my full CV.",
   },
   {
     id: "github",
@@ -34,16 +37,18 @@ const contactLinks = [
     value: "ALEJANROCERONB",
     href: "https://github.com/ALEJANROCERONB",
     external: true,
+    description: "Browse my open-source projects and contributions.",
   },
 ];
 
 export default function Contact() {
   return (
     <div className="contact-page">
-      <h2 className="contact-heading">Let&apos;s Talk</h2>
+      <span className="contact-eyebrow">Get in Touch</span>
+      <h2 className="contact-heading">Let&apos;s Build Something</h2>
       <p className="contact-subheading">
-        Have a project in mind or just want to say hi? Pick whichever channel
-        works best for you.
+        Have a project in mind, an idea to explore, or just want to say hi?
+        Pick the channel that works best for you — I'm always open to talking.
       </p>
 
       <div className="contact-grid">
@@ -61,6 +66,7 @@ export default function Contact() {
             <span className="contact-card-text">
               <span className="contact-card-label">{link.label}</span>
               <span className="contact-card-value">{link.value}</span>
+              <span className="contact-card-desc">{link.description}</span>
             </span>
             <span className="contact-card-arrow" aria-hidden="true">
               &rarr;
