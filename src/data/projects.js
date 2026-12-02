@@ -92,6 +92,20 @@ export const projects = [
     note: "Independent project — open source.",
   },
   {
+    id: "expense-tracker",
+    title: "💰 Expense Tracker",
+    imageSrc: "/images/expense-tracker.png",
+    externalLink: "https://expense-tracker-zeta-blond-69.vercel.app/",
+    tags: ["React", "Vite", "Data Visualization", "Finance App"],
+    category: "Web App",
+    description: [
+      "Expense Tracker is a personal finance dashboard that lets you log, categorize, and visualize your spending in real time — built for clarity and ease of use.",
+      "Features a live donut chart breaking down expenses by category (Food, Transport, Utilities, Entertainment, Health, Education), transaction list with filter tabs and sort options, and an overview panel showing total spent, monthly spend, and largest expense.",
+      "Built with React and Vite, with clean component separation and no external chart libraries — the donut chart is built from scratch with SVG for full control.",
+    ],
+    note: "Independent project — open source.",
+  },
+  {
     id: "pomodoro-pro",
     title: "🍅 Pomodoro Pro",
     imageSrc: "/images/pomodoro-pro.png",
