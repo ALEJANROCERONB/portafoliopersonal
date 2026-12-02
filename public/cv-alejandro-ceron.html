@@ -9,199 +9,128 @@
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --gold: #b8935a;
-    --dark: #0d1b22;
-    --text: #1a2b34;
-    --muted: #5a7383;
-    --border: #d6e0e5;
-    --bg-light: #f7f9fa;
-    --accent-bg: #f0f4f6;
-  }
-
   body {
     font-family: 'Inter', sans-serif;
-    color: var(--text);
+    color: #1a2b34;
     background: #fff;
-    font-size: 13.5px;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.65;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  /* ── Page shell ── */
   .page {
-    max-width: 860px;
+    max-width: 760px;
     margin: 0 auto;
-    padding: 0;
+    padding: 56px 48px;
   }
 
-  /* ── Header strip ── */
-  .cv-header {
-    background: var(--dark);
-    color: #fff;
-    padding: 36px 48px 32px;
-    position: relative;
-    overflow: hidden;
-  }
-  .cv-header::before {
-    content: '';
-    position: absolute;
-    top: -60px; right: -60px;
-    width: 220px; height: 220px;
-    border-radius: 50%;
-    background: rgba(184,147,90,.12);
-  }
-  .cv-header::after {
-    content: '';
-    position: absolute;
-    bottom: -40px; left: 30%;
-    width: 140px; height: 140px;
-    border-radius: 50%;
-    background: rgba(184,147,90,.07);
-  }
-
-  .cv-header-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px;
-    position: relative;
-    z-index: 1;
-  }
-
+  /* ── Header ── */
   .cv-name {
     font-family: 'Playfair Display', serif;
     font-size: 2.4rem;
     font-weight: 700;
+    color: #0d1b22;
     line-height: 1.1;
-    color: #fff;
+    margin-bottom: 4px;
   }
-  .cv-name span { color: var(--gold); }
+  .cv-name span { color: #b8935a; }
 
   .cv-role {
     font-size: .82rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: .18em;
     text-transform: uppercase;
-    color: rgba(255,255,255,.55);
-    margin-top: 6px;
+    color: #7a95a3;
+    margin-bottom: 14px;
   }
-
-  .cv-availability {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(184,147,90,.18);
-    border: 1px solid rgba(184,147,90,.4);
-    color: var(--gold);
-    font-size: .7rem;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-top: 14px;
-  }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
 
   .cv-contacts {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    text-align: right;
-    font-size: .78rem;
-    color: rgba(255,255,255,.65);
-    position: relative;
-    z-index: 1;
-    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: .8rem;
+    color: #5a7383;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #0d1b22;
+    margin-bottom: 28px;
   }
-  .cv-contacts a { color: var(--gold); text-decoration: none; }
+  .cv-contacts a { color: #b8935a; text-decoration: none; }
+  .cv-contacts a:hover { text-decoration: underline; }
 
-  /* ── Body ── */
-  .cv-body {
-    display: grid;
-    grid-template-columns: 1fr 260px;
-    gap: 0;
-  }
-
-  .cv-main { padding: 32px 36px 32px 48px; border-right: 1px solid var(--border); }
-  .cv-side { padding: 32px 36px 32px 28px; background: var(--bg-light); }
-
-  /* ── Section ── */
+  /* ── Sections ── */
   .section { margin-bottom: 28px; }
-  .section:last-child { margin-bottom: 0; }
 
   .section-title {
     font-size: .65rem;
     font-weight: 700;
-    letter-spacing: .2em;
+    letter-spacing: .22em;
     text-transform: uppercase;
-    color: var(--gold);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 6px;
-    margin-bottom: 16px;
+    color: #b8935a;
+    margin-bottom: 14px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #d6e0e5;
   }
 
   /* ── Summary ── */
-  .summary { color: var(--muted); line-height: 1.75; font-size: .88rem; }
+  .summary { color: #3d5666; line-height: 1.8; }
 
   /* ── Experience ── */
-  .job { margin-bottom: 20px; }
+  .job { margin-bottom: 22px; }
   .job:last-child { margin-bottom: 0; }
 
-  .job-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 2px; }
-  .job-title { font-weight: 700; font-size: .95rem; color: var(--dark); }
-  .job-date { font-size: .75rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
-  .job-company { font-size: .8rem; color: var(--gold); font-weight: 600; margin-bottom: 7px; }
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 1px;
+  }
+  .job-title { font-weight: 700; font-size: 1rem; color: #0d1b22; }
+  .job-date { font-size: .78rem; color: #7a95a3; white-space: nowrap; flex-shrink: 0; }
+  .job-company { font-size: .82rem; color: #b8935a; font-weight: 600; margin-bottom: 8px; }
 
-  .job ul { padding-left: 16px; }
-  .job li { font-size: .83rem; color: var(--muted); margin-bottom: 3px; line-height: 1.6; }
+  .job ul { padding-left: 18px; }
+  .job li { color: #3d5666; margin-bottom: 4px; font-size: .88rem; line-height: 1.65; }
 
   /* ── Projects ── */
-  .project { margin-bottom: 14px; padding: 12px 14px; background: var(--accent-bg); border-radius: 8px; border-left: 3px solid var(--gold); }
+  .project { margin-bottom: 16px; }
   .project:last-child { margin-bottom: 0; }
-  .project-name { font-weight: 700; font-size: .9rem; color: var(--dark); }
-  .project-stack { font-size: .72rem; color: var(--gold); font-weight: 600; margin: 2px 0 5px; letter-spacing: .03em; }
-  .project-desc { font-size: .8rem; color: var(--muted); line-height: 1.6; }
-  .project-link { display: inline-block; margin-top: 4px; font-size: .72rem; color: var(--gold); text-decoration: none; font-weight: 600; }
+  .project-name { font-weight: 700; color: #0d1b22; font-size: .95rem; }
+  .project-stack { font-size: .75rem; color: #b8935a; font-weight: 600; margin: 2px 0 5px; }
+  .project-desc { font-size: .85rem; color: #3d5666; line-height: 1.65; }
+  .project-link { font-size: .78rem; color: #b8935a; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 3px; }
 
-  /* ── Side: Skills ── */
-  .skill-group { margin-bottom: 18px; }
-  .skill-group-title { font-size: .72rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
-  .tag {
-    font-size: .68rem; font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: #fff;
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-  .tag--gold { background: rgba(184,147,90,.1); border-color: rgba(184,147,90,.35); color: var(--gold); }
+  /* ── Skills ── */
+  .skills-block { margin-bottom: 10px; }
+  .skills-label { font-weight: 700; font-size: .82rem; color: #0d1b22; display: inline; }
+  .skills-list { font-size: .82rem; color: #3d5666; display: inline; }
 
-  /* ── Side: misc ── */
-  .lang-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: .82rem; }
-  .lang-name { font-weight: 600; color: var(--dark); }
-  .lang-level { color: var(--muted); font-size: .75rem; }
+  /* ── Education ── */
+  .edu-item { margin-bottom: 10px; }
+  .edu-degree { font-weight: 700; font-size: .9rem; color: #0d1b22; }
+  .edu-school { font-size: .8rem; color: #5a7383; }
 
-  .edu-item { margin-bottom: 12px; }
-  .edu-degree { font-weight: 700; font-size: .85rem; color: var(--dark); }
-  .edu-school { font-size: .78rem; color: var(--muted); }
+  /* ── Two-col light sections ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
 
-  .soft-item { font-size: .8rem; color: var(--muted); margin-bottom: 5px; padding-left: 10px; position: relative; }
-  .soft-item::before { content: '▸'; position: absolute; left: 0; color: var(--gold); }
+  /* ── Lang ── */
+  .lang-item { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: 5px; }
+  .lang-name { font-weight: 600; color: #0d1b22; }
+  .lang-level { color: #7a95a3; }
 
   /* ── Print ── */
   @media print {
-    body { font-size: 12px; }
-    .cv-header { padding: 28px 40px 24px; }
-    .cv-name { font-size: 2rem; }
-    .cv-main { padding: 24px 28px 24px 40px; }
-    .cv-side { padding: 24px 28px 24px 20px; }
+    body { font-size: 12.5px; }
+    .page { padding: 36px 40px; }
     .section { margin-bottom: 20px; }
     @page { margin: 0; size: A4; }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 32px 20px; }
+    .job-header { flex-direction: column; gap: 2px; }
+    .two-col { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -209,268 +138,170 @@
 <div class="page">
 
   <!-- HEADER -->
-  <header class="cv-header">
-    <div class="cv-header-top">
-      <div>
-        <h1 class="cv-name">Alejandro <span>Cerón</span></h1>
-        <p class="cv-role">Full-Stack Developer · iOS & Android · Remote</p>
-        <span class="cv-availability"><span class="dot"></span>Open to new opportunities</span>
-      </div>
-      <div class="cv-contacts">
-        <span>📍 Colombia · Available globally</span>
-        <a href="mailto:alejoceronbacares@gmail.com">alejoceronbacares@gmail.com</a>
-        <a href="https://linkedin.com/in/alejandro-ceron-bacares">linkedin.com/in/alejandro-ceron-bacares</a>
-        <a href="https://alejanroceron.dev">alejanroceron.dev</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- BODY -->
-  <div class="cv-body">
-
-    <!-- MAIN COLUMN -->
-    <main class="cv-main">
-
-      <section class="section">
-        <h2 class="section-title">Professional Summary</h2>
-        <p class="summary">
-          Full-Stack and Mobile Developer with 3+ years of experience shipping production-grade applications across
-          web and mobile platforms (iOS & Android). Specialized in <strong>React Native</strong> and <strong>Laravel</strong>,
-          with a strong command of REST API architecture, relational databases, Firebase, and cloud deployments.
-          Built and maintained commercial platforms serving thousands of users across Argentina, Mexico, and Colombia —
-          including a freight marketplace, a MedTech platform connecting patients to doctors, and multiple ERP systems.
-          Dual background in law and technology: brings analytical rigor, clear written communication, and structured
-          problem-solving to every project. Available for remote roles anywhere in the world.
-        </p>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Experience</h2>
-
-        <div class="job">
-          <div class="job-header">
-            <span class="job-title">Full-Stack Developer</span>
-            <span class="job-date">Jan 2024 — Present</span>
-          </div>
-          <div class="job-company">IT Oeste · Argentina (Remote)</div>
-          <ul>
-            <li>Built cross-platform mobile apps (iOS & Android) with React Native and Expo for clients in Argentina, Mexico, and Latin America.</li>
-            <li>Designed and implemented scalable REST APIs with Laravel (PHP) and MySQL, handling complex business logic and multi-tenant data.</li>
-            <li>Integrated Firebase (Firestore, FCM push notifications, Auth) across multiple projects for real-time data and user management.</li>
-            <li>Developed React admin dashboards for internal operations, billing, inventory management, and driver/fleet tracking.</li>
-            <li>Implemented real-time features: live chat, in-app notifications, GPS tracking with react-native-maps, and WebSocket connections.</li>
-            <li>Led end-to-end development of TiendaCamion — a full logistics marketplace including mobile app, backend, and web platform.</li>
-            <li>Built EXIURG, a MedTech platform integrating credential verification via Mexico's SEP national registry (API integration).</li>
-            <li>Configured deployment pipelines on VPS servers with Nginx, SSL, and environment management for production apps.</li>
-            <li>Maintained and extended ERP systems for corporate clients in Argentina and Panama (billing, inventory, reporting modules).</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <div class="job-header">
-            <span class="job-title">Freelance Developer</span>
-            <span class="job-date">2020 — 2023</span>
-          </div>
-          <div class="job-company">Independent · Colombia</div>
-          <ul>
-            <li>Delivered mobile apps with Flutter/Dart and React Native for small and medium business clients across Colombia.</li>
-            <li>Built landing pages, e-commerce prototypes, and custom CMS solutions with PHP, MySQL, and vanilla JS.</li>
-            <li>Managed full project lifecycle: requirements gathering, design, development, deployment, and client training.</li>
-            <li>Developed database schemas and admin panels for inventory, POS, and appointment-booking systems.</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <div class="job-header">
-            <span class="job-title">Legal Assistant</span>
-            <span class="job-date">2019 — 2020</span>
-          </div>
-          <div class="job-company">Gobernación del Valle del Cauca · Colombia</div>
-          <ul>
-            <li>Drafted legal documents, formal opinions, and administrative acts under institutional supervision.</li>
-            <li>Developed strong technical writing, structured reasoning, and document management skills.</li>
-          </ul>
-        </div>
-
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Featured Projects</h2>
-
-        <div class="project">
-          <div class="project-name">🚛 TiendaCamion</div>
-          <div class="project-stack">React Native · Laravel · MySQL · REST API · Firebase · Maps</div>
-          <p class="project-desc">Commercial logistics marketplace for the Argentine trucking industry. Full-stack: mobile app (iOS & Android), backend API, and web platform. Features include load listings, vendor profiles, real-time chat, GPS integration, reviews, and push notifications.</p>
-          <a class="project-link" href="https://redtiendacamion.com">↗ redtiendacamion.com</a>
-        </div>
-
-        <div class="project">
-          <div class="project-name">🏥 EXIURG</div>
-          <div class="project-stack">React Native · Laravel · Firebase · MySQL · SEP API Integration</div>
-          <p class="project-desc">MedTech platform connecting patients in Mexico with verified doctors for urgency care (call, video, home visit, in-clinic). Built entire stack: REST API, mobile app, credential verification via national registry, FCM notifications, and scheduling system.</p>
-          <a class="project-link" href="https://panel.exiurg.online">↗ panel.exiurg.online</a>
-        </div>
-
-        <div class="project">
-          <div class="project-name">📱 Saved Likes · Ryes</div>
-          <div class="project-stack">React Native (Bare) · Expo · Swift · Firebase · Play Store / App Store</div>
-          <p class="project-desc">Two published mobile apps (iOS & Android): Saved Likes — a cross-app content saver with native Share Extension (Swift) and Android intent handling; Ryes — a dental clinic companion app with appointment booking and push reminders.</p>
-        </div>
-
-      </section>
-
-    </main>
-
-    <!-- SIDE COLUMN -->
-    <aside class="cv-side">
-
-      <section class="section">
-        <h2 class="section-title">Technical Skills</h2>
-
-        <div class="skill-group">
-          <div class="skill-group-title">Mobile Development</div>
-          <div class="skill-tags">
-            <span class="tag tag--gold">React Native</span>
-            <span class="tag tag--gold">Expo</span>
-            <span class="tag">Flutter</span>
-            <span class="tag">Dart</span>
-            <span class="tag">iOS (Swift basics)</span>
-            <span class="tag">Android</span>
-            <span class="tag">App Store / Play Store</span>
-            <span class="tag">Push Notifications</span>
-            <span class="tag">Deep Linking</span>
-            <span class="tag">react-navigation</span>
-            <span class="tag">react-native-maps</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">Frontend</div>
-          <div class="skill-tags">
-            <span class="tag tag--gold">React</span>
-            <span class="tag tag--gold">JavaScript (ES2023)</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">Next.js</span>
-            <span class="tag">Vite</span>
-            <span class="tag">HTML5</span>
-            <span class="tag">CSS3</span>
-            <span class="tag">Tailwind CSS</span>
-            <span class="tag">CSS Grid / Flexbox</span>
-            <span class="tag">Responsive Design</span>
-            <span class="tag">Framer Motion</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">Backend</div>
-          <div class="skill-tags">
-            <span class="tag tag--gold">Laravel</span>
-            <span class="tag tag--gold">PHP</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">Express.js</span>
-            <span class="tag">REST API Design</span>
-            <span class="tag">WebSockets</span>
-            <span class="tag">JWT / OAuth2</span>
-            <span class="tag">Queue Jobs</span>
-            <span class="tag">Sanctum / Passport</span>
-            <span class="tag">Python (scripting)</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">Databases & Cloud</div>
-          <div class="skill-tags">
-            <span class="tag tag--gold">MySQL</span>
-            <span class="tag tag--gold">Firebase / Firestore</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Redis</span>
-            <span class="tag">SQLite</span>
-            <span class="tag">Eloquent ORM</span>
-            <span class="tag">Database Design</span>
-            <span class="tag">Migrations</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">DevOps & Tools</div>
-          <div class="skill-tags">
-            <span class="tag">Git / GitHub</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Nginx</span>
-            <span class="tag">Linux / VPS</span>
-            <span class="tag">Vercel</span>
-            <span class="tag">CI/CD</span>
-            <span class="tag">Postman</span>
-            <span class="tag">Figma</span>
-            <span class="tag">VS Code</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">Integrations</div>
-          <div class="skill-tags">
-            <span class="tag">Google Maps API</span>
-            <span class="tag">Stripe / MercadoPago</span>
-            <span class="tag">FCM (Firebase)</span>
-            <span class="tag">Twilio / SMS</span>
-            <span class="tag">SendGrid / Email</span>
-            <span class="tag">Government APIs</span>
-            <span class="tag">OAuth (Google, Apple)</span>
-          </div>
-        </div>
-
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Education</h2>
-        <div class="edu-item">
-          <div class="edu-degree">Law Degree (Abogado)</div>
-          <div class="edu-school">Corporación Universitaria Autónoma del Cauca · Colombia</div>
-        </div>
-        <div class="edu-item">
-          <div class="edu-degree">Systems Technician</div>
-          <div class="edu-school">SENA · Colombia</div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Languages</h2>
-        <div class="lang-item">
-          <span class="lang-name">Spanish</span>
-          <span class="lang-level">Native</span>
-        </div>
-        <div class="lang-item">
-          <span class="lang-name">English</span>
-          <span class="lang-level">Advanced (C1)</span>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Soft Skills</h2>
-        <p class="soft-item">Self-directed & remote-ready</p>
-        <p class="soft-item">Clear technical communication</p>
-        <p class="soft-item">Fast learner, new stacks quickly</p>
-        <p class="soft-item">Analytical thinking (law background)</p>
-        <p class="soft-item">Deadline-driven & reliable delivery</p>
-        <p class="soft-item">Client-facing & product-minded</p>
-        <p class="soft-item">Cross-cultural team experience</p>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Open To</h2>
-        <div class="skill-tags">
-          <span class="tag tag--gold">Full-Stack Roles</span>
-          <span class="tag tag--gold">Mobile Developer</span>
-          <span class="tag">React Native Dev</span>
-          <span class="tag">Backend Engineer</span>
-          <span class="tag">Laravel Developer</span>
-          <span class="tag">Remote · Any timezone</span>
-          <span class="tag">Contract / Full-time</span>
-        </div>
-      </section>
-
-    </aside>
+  <h1 class="cv-name">Alejandro <span>Cerón</span></h1>
+  <p class="cv-role">Full-Stack Developer · iOS & Android · Remote</p>
+  <div class="cv-contacts">
+    <span>📍 Colombia · Available globally</span>
+    <a href="mailto:alejoceronbacares@gmail.com">alejoceronbacares@gmail.com</a>
+    <a href="https://www.linkedin.com/in/alejandro-ceron-bacares/" target="_blank">linkedin.com/in/alejandro-ceron-bacares</a>
+    <a href="https://alejandrocerondev.com" target="_blank">alejandrocerondev.com</a>
+    <a href="https://github.com/ALEJANROCERONB" target="_blank">github.com/ALEJANROCERONB</a>
   </div>
+
+  <!-- SUMMARY -->
+  <section class="section">
+    <h2 class="section-title">Professional Summary</h2>
+    <p class="summary">
+      Full-Stack and Mobile Developer with 3+ years of experience shipping production-grade applications across web and
+      mobile platforms (iOS & Android). Specialized in <strong>React Native</strong> and <strong>Laravel</strong>, with a
+      strong command of REST API architecture, relational databases, Firebase, and cloud deployments on Linux/VPS. Built
+      and maintained commercial platforms serving thousands of users across Argentina, Mexico, and Colombia — including a
+      freight marketplace, a MedTech platform connecting patients to doctors, and multiple ERP systems. Dual background in
+      law and technology: brings analytical rigor, clear written communication, and structured problem-solving to every
+      project. Available for remote roles in any time zone, full-time or contract.
+    </p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section">
+    <h2 class="section-title">Experience</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Full-Stack Developer</span>
+        <span class="job-date">January 2024 — Present</span>
+      </div>
+      <div class="job-company">IT Oeste · Argentina (Remote)</div>
+      <ul>
+        <li>Built cross-platform mobile apps (iOS & Android) with React Native and Expo for clients across Argentina, Mexico, and Latin America.</li>
+        <li>Designed and implemented scalable REST APIs with Laravel (PHP) and MySQL, handling complex business logic, multi-tenant data, and authentication flows (JWT, Sanctum).</li>
+        <li>Integrated Firebase (Firestore, FCM push notifications, Auth) across multiple projects for real-time data and user management.</li>
+        <li>Developed React admin dashboards for internal operations, billing, inventory management, driver tracking, and fleet coordination.</li>
+        <li>Implemented real-time features: live in-app chat, push notification pipelines, GPS tracking with react-native-maps, and WebSocket connections.</li>
+        <li>Led end-to-end full-stack development of TiendaCamion — a commercial logistics marketplace (mobile app, REST backend, and web platform).</li>
+        <li>Built EXIURG, a MedTech telemedicine platform integrating credential verification via Mexico's national SEP registry API.</li>
+        <li>Configured production deployments on Linux VPS with Nginx, SSL certificates (Let's Encrypt), and environment management.</li>
+        <li>Built and maintained ERP systems for corporate clients in Argentina and Panama: billing, inventory, and reporting modules.</li>
+        <li>Integrated third-party payment gateways (MercadoPago), mapping APIs (Google Maps), and SMS/email services (Twilio, SendGrid).</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Freelance Developer</span>
+        <span class="job-date">2020 — 2023</span>
+      </div>
+      <div class="job-company">Independent · Colombia</div>
+      <ul>
+        <li>Delivered mobile apps with Flutter/Dart and React Native for small and medium business clients across Colombia.</li>
+        <li>Built landing pages, e-commerce prototypes, and custom CMS solutions with PHP, MySQL, and vanilla JavaScript.</li>
+        <li>Managed full project lifecycle: requirements gathering, design, development, deployment, and client training.</li>
+        <li>Developed database schemas and admin panels for inventory, POS, and appointment-booking systems.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Legal Assistant</span>
+        <span class="job-date">2019 — 2020</span>
+      </div>
+      <div class="job-company">Gobernación del Valle del Cauca · Colombia</div>
+      <ul>
+        <li>Drafted formal legal documents, opinions, and administrative acts under institutional supervision.</li>
+        <li>Developed strong technical writing, structured analytical reasoning, and document management skills.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section">
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="project">
+      <div class="project-name">🚛 TiendaCamion — Logistics Marketplace</div>
+      <div class="project-stack">React Native · Laravel · MySQL · Firebase · REST API · Google Maps</div>
+      <p class="project-desc">Commercial full-stack platform for the Argentine trucking industry. Includes a mobile app (iOS & Android), Laravel REST backend, and web admin panel. Features: load/cargo listings, vendor profiles, real-time chat, GPS tracking, star ratings, push notifications, and reservation management.</p>
+      <a class="project-link" href="https://redtiendacamion.com" target="_blank">↗ redtiendacamion.com</a>
+    </div>
+
+    <div class="project">
+      <div class="project-name">🏥 EXIURG — MedTech Telemedicine Platform</div>
+      <div class="project-stack">React Native · Laravel · Firebase · MySQL · SEP API · FCM</div>
+      <p class="project-desc">Platform connecting patients in Mexico with verified doctors for urgency care (phone call, video call, home visit, in-clinic). Built entire stack: REST API, mobile app, SEP national credential verification, Firebase push notifications, flexible scheduling, and doctor availability management.</p>
+      <a class="project-link" href="https://panel.exiurg.online" target="_blank">↗ panel.exiurg.online</a>
+    </div>
+
+    <div class="project">
+      <div class="project-name">📱 Saved Likes — Cross-App Content Saver</div>
+      <div class="project-stack">React Native (Bare) · Swift (Share Extension) · Java · Firebase · Google Play</div>
+      <p class="project-desc">Published mobile utility app that lets users save content shared from any other app. Built native Share Extension in Swift (iOS) and Android intent handler (Java) for true OS-level integration — not possible with Expo alone. Available on Google Play Store.</p>
+    </div>
+
+    <div class="project">
+      <div class="project-name">🦷 Ryes — Dental Clinic Companion App</div>
+      <div class="project-stack">Expo · React Native · Firebase · iOS · Android</div>
+      <p class="project-desc">Mobile app for a dental clinic: appointment booking, treatment history, secure login, and Firebase push notifications for reminders. Cross-platform (iOS & Android) with backend integration for real-time data sync.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section">
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="skills-block">
+      <span class="skills-label">Mobile: </span>
+      <span class="skills-list">React Native, Expo, Flutter / Dart, iOS (Swift basics), Android, react-navigation, react-native-maps, Deep Linking, Push Notifications (FCM / APNs), App Store & Google Play deployment</span>
+    </div>
+    <div class="skills-block">
+      <span class="skills-label">Frontend: </span>
+      <span class="skills-list">React, JavaScript (ES2023), TypeScript, Next.js, Vite, HTML5, CSS3, Tailwind CSS, CSS Grid, Flexbox, Responsive Design, Framer Motion, Recharts / D3</span>
+    </div>
+    <div class="skills-block">
+      <span class="skills-label">Backend: </span>
+      <span class="skills-list">Laravel, PHP, Node.js, Express.js, REST API Design, WebSockets, JWT, OAuth2, Sanctum / Passport, Queue Jobs (Laravel Queues), Python (scripting), GraphQL (basics)</span>
+    </div>
+    <div class="skills-block">
+      <span class="skills-label">Databases: </span>
+      <span class="skills-list">MySQL, Firebase / Firestore, PostgreSQL, Redis, SQLite, Eloquent ORM, Database design & migrations, Query optimization</span>
+    </div>
+    <div class="skills-block">
+      <span class="skills-label">DevOps & Tools: </span>
+      <span class="skills-list">Git / GitHub, Docker, Nginx, Linux / VPS, SSL / Let's Encrypt, Vercel, CI/CD pipelines, Postman, Figma, VS Code</span>
+    </div>
+    <div class="skills-block">
+      <span class="skills-label">Integrations: </span>
+      <span class="skills-list">Google Maps API, MercadoPago, Stripe, Twilio (SMS), SendGrid (email), Firebase FCM, Government APIs (SEP Mexico), OAuth (Google, Apple Sign-In)</span>
+    </div>
+  </section>
+
+  <!-- EDUCATION + LANGUAGES -->
+  <div class="two-col">
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="edu-item">
+        <div class="edu-degree">Law Degree (Abogado)</div>
+        <div class="edu-school">Corporación Universitaria Autónoma del Cauca · Colombia</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Systems Technician (Técnico en Sistemas)</div>
+        <div class="edu-school">SENA · Colombia</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Languages</h2>
+      <div class="lang-item"><span class="lang-name">Spanish</span><span class="lang-level">Native</span></div>
+      <div class="lang-item"><span class="lang-name">English</span><span class="lang-level">Advanced (C1)</span></div>
+
+      <h2 class="section-title" style="margin-top:18px;">Open To</h2>
+      <p style="font-size:.82rem; color:#3d5666; line-height:1.7;">
+        Full-Stack Developer · Mobile Developer (React Native) ·
+        Backend Engineer (Laravel / Node.js) · Remote, any timezone ·
+        Full-time or contract
+      </p>
+    </section>
+  </div>
+
 </div>
 </body>
 </html>
