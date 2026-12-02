@@ -51,6 +51,15 @@ export default function Contact() {
         Pick the channel that works best for you — I'm always open to talking.
       </p>
 
+      <a
+        href="/cv-alejandro-ceron.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="contact-cv-btn"
+      >
+        📄 View / Download my CV
+      </a>
+
       <div className="contact-grid">
         {contactLinks.map((link) => (
           <a

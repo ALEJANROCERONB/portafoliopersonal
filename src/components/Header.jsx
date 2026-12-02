@@ -68,6 +68,9 @@ const Header = () => {
             onClick={e => { e.preventDefault(); window.history.pushState({}, '', '/contact'); window.dispatchEvent(new PopStateEvent('popstate')); }}>
             Get in touch
           </a>
+          <a href="/cv-alejandro-ceron.html" target="_blank" rel="noopener noreferrer" className="hero-cta hero-cta--cv">
+            Download CV ↓
+          </a>
         </div>
 
         {/* Stack pills */}

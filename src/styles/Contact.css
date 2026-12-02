@@ -32,6 +32,31 @@
   line-height: 1.6;
 }
 
+/* ── CV Button ── */
+.contact-cv-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 0 auto 32px;
+  padding: .65rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(194,160,114,.5);
+  background: rgba(194,160,114,.08);
+  color: #C2A072;
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: .03em;
+  transition: background .2s, box-shadow .2s, transform .2s;
+}
+.contact-cv-btn:hover {
+  background: rgba(194,160,114,.16);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  transform: translateY(-2px);
+}
+
 /* ── Grid ── */
 .contact-grid {
   display: grid;

@@ -282,6 +282,17 @@
   background: rgba(194,160,114,.08);
   box-shadow: 0 8px 24px rgba(0,0,0,.2);
 }
+.hero-cta--cv {
+  background: transparent;
+  color: #9fb2bd;
+  border: 1px solid #1a2f3a;
+  font-size: .82rem;
+}
+.hero-cta--cv:hover {
+  color: #C2A072;
+  border-color: rgba(194,160,114,.4);
+  background: rgba(194,160,114,.06);
+}
 
 /* ── Stack pills ── */
 .hero-stack {
