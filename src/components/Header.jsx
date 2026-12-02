@@ -9,68 +9,82 @@ const Header = () => {
     requestAnimationFrame(() => el?.classList.add("is-loaded"));
   }, []);
 
-  useEffect(() => {
-    const el = headerRef.current;
-    const prefersReduced =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (!el || prefersReduced) return;
-
-    const onMove = (e) => {
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) / rect.width;
-      const dy = (e.clientY - cy) / rect.height;
-
-      el.style.setProperty("--parallax-x", `${dx * 10}px`);
-      el.style.setProperty("--parallax-y", `${dy * 8}px`);
-    };
-
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-
   return (
     <header className="hero-header" ref={headerRef}>
+      {/* Orbs decorativos */}
       <span className="orb orb-1" aria-hidden="true" />
       <span className="orb orb-2" aria-hidden="true" />
       <span className="orb orb-3" aria-hidden="true" />
 
-      <div className="overlay">
+      {/* Líneas de grid decorativas */}
+      <div className="hero-grid" aria-hidden="true">
+        <div className="hero-grid-line hero-grid-line--h1" />
+        <div className="hero-grid-line hero-grid-line--h2" />
+        <div className="hero-grid-line hero-grid-line--v1" />
+        <div className="hero-grid-line hero-grid-line--v2" />
+      </div>
+
+      <div className="hero-content">
+        {/* Badge */}
         <span className="hero-badge">
           <span className="badge-dot" aria-hidden="true" />
           Available for new projects
         </span>
 
-        {/* Logo estático + texto; un anillo se dibuja alrededor del logo al cargar */}
-        <div className="title-with-logo">
-          <div className="logo-ring-wrap">
-            <img src="/ac.svg" alt="AC Logo" className="logo-round" />
-            <svg className="logo-ring" viewBox="0 0 100 100" aria-hidden="true">
-              <circle className="logo-ring-circle" cx="50" cy="50" r="46" />
-            </svg>
-          </div>
-          <div className="title-text">
-            <h1 className="hero-title">ALEJANDRO DEVELOPER</h1>
-            <p className="hero-subtitle">
-              Web & Mobile Development • Creative Solutions
-            </p>
-          </div>
+        {/* Logo */}
+        <div className="hero-logo-wrap">
+          <img src="/ac.svg" alt="AC" className="hero-logo" />
+          <svg className="hero-logo-ring" viewBox="0 0 100 100" aria-hidden="true">
+            <circle className="hero-logo-ring-circle" cx="50" cy="50" r="46" />
+          </svg>
+        </div>
+
+        {/* Nombre */}
+        <h1 className="hero-name">
+          <span className="hero-name-first">Alejandro</span>
+          <span className="hero-name-last">Cerón</span>
+        </h1>
+
+        {/* Rol con líneas decorativas */}
+        <div className="hero-role-wrap">
+          <span className="hero-role-line" aria-hidden="true" />
+          <p className="hero-role">Full-Stack &amp; Mobile Developer</p>
+          <span className="hero-role-line" aria-hidden="true" />
+        </div>
+
+        {/* Descripción */}
+        <p className="hero-desc">
+          I build web platforms, mobile apps, and backend systems<br />
+          that solve real problems — from Colombia to the world.
+        </p>
+
+        {/* CTAs */}
+        <div className="hero-ctas">
+          <a href="/work" className="hero-cta hero-cta--primary"
+            onClick={e => { e.preventDefault(); window.history.pushState({}, '', '/work'); window.dispatchEvent(new PopStateEvent('popstate')); }}>
+            View my work
+          </a>
+          <a href="/contact" className="hero-cta hero-cta--ghost"
+            onClick={e => { e.preventDefault(); window.history.pushState({}, '', '/contact'); window.dispatchEvent(new PopStateEvent('popstate')); }}>
+            Get in touch
+          </a>
+        </div>
+
+        {/* Stack pills */}
+        <div className="hero-stack">
+          {["React", "React Native", "Laravel", "MySQL", "Firebase"].map(t => (
+            <span key={t} className="hero-stack-pill">{t}</span>
+          ))}
         </div>
       </div>
 
+      {/* Scroll cue */}
       <div className="scroll-cue" aria-hidden="true">
         <span className="scroll-cue-line" />
       </div>
 
-      <svg
-        className="wave"
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
+      {/* Wave */}
+      <svg className="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0,64L80,69.3C160,75,320,85,480,90.7C640,96,800,96,960,85.3C1120,75,1280,53,1360,42.7L1440,32L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" />
       </svg>
     </header>
