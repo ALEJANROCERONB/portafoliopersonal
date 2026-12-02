@@ -7,10 +7,11 @@ export const projects = [
   {
     id: "tiendacamion",
     title: "🚛 TiendaCamion",
-    imageSrc: "/images/tiendacamion-5.jpg",
+    imageSrc: "/images/tiendacamion.png",
     screenshots: [
-      "/images/tiendacamion-1.jpg",
+      "/images/tiendacamion.png",
       "/images/tiendacamion-5.jpg",
+      "/images/tiendacamion-1.jpg",
       "/images/tiendacamion-2.jpg",
       "/images/tiendacamion-3.jpg",
       "/images/tiendacamion-4.jpg",
@@ -28,8 +29,9 @@ export const projects = [
   {
     id: "exiurg",
     title: "🏥 EXIURG",
-    imageSrc: "/images/exiurg-7.jpg",
+    imageSrc: "/images/exiurg.png",
     screenshots: [
+      "/images/exiurg.png",
       "/images/exiurg-7.jpg",
       "/images/exiurg-6.jpg",
       "/images/exiurg-8.jpg",
