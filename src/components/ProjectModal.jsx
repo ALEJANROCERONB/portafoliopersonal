@@ -1,11 +1,13 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 export default function ProjectModal({ project, onClose }) {
   const closeBtnRef = useRef(null);
+  const [activeIdx, setActiveIdx] = useState(0);
 
   useEffect(() => {
     if (!project) return;
+    setActiveIdx(0);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeBtnRef.current?.focus();
@@ -19,7 +21,14 @@ export default function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
 
-  const { title, category, tags, youtubeLink, imageSrc, description, note, externalLink, githubLink } = project;
+  const { title, category, tags, youtubeLink, imageSrc, screenshots, description, note, externalLink, githubLink } = project;
+
+  // Build media list: screenshots array > single image > youtube
+  const mediaList = screenshots
+    ? screenshots
+    : imageSrc
+    ? [imageSrc]
+    : null;
 
   return createPortal(
     <div className="project-modal-backdrop" onClick={onClose}>
@@ -55,20 +64,56 @@ export default function ProjectModal({ project, onClose }) {
           )}
         </div>
 
-        {(youtubeLink || imageSrc) && (
+        {/* Media */}
+        {youtubeLink ? (
           <div className="project-modal-media">
-            {youtubeLink ? (
-              <iframe
-                src={youtubeLink}
-                title={`${title} demo`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
+            <iframe
+              src={youtubeLink}
+              title={`${title} demo`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        ) : mediaList ? (
+          <div className="project-modal-gallery">
+            {/* Main image */}
+            <div className="gallery-main">
+              <img
+                src={mediaList[activeIdx]}
+                alt={`${title} screenshot ${activeIdx + 1}`}
               />
-            ) : (
-              <img src={imageSrc} alt={title} />
+              {mediaList.length > 1 && (
+                <>
+                  <button
+                    className="gallery-arrow gallery-arrow--prev"
+                    onClick={() => setActiveIdx((i) => (i - 1 + mediaList.length) % mediaList.length)}
+                    aria-label="Previous"
+                  >‹</button>
+                  <button
+                    className="gallery-arrow gallery-arrow--next"
+                    onClick={() => setActiveIdx((i) => (i + 1) % mediaList.length)}
+                    aria-label="Next"
+                  >›</button>
+                </>
+              )}
+            </div>
+            {/* Thumbnails */}
+            {mediaList.length > 1 && (
+              <div className="gallery-thumbs">
+                {mediaList.map((src, i) => (
+                  <button
+                    key={i}
+                    className={`gallery-thumb ${i === activeIdx ? "active" : ""}`}
+                    onClick={() => setActiveIdx(i)}
+                    aria-label={`Screenshot ${i + 1}`}
+                  >
+                    <img src={src} alt="" />
+                  </button>
+                ))}
+              </div>
             )}
           </div>
-        )}
+        ) : null}
 
         <div className="project-modal-body">
           {description.map((paragraph, index) => (
