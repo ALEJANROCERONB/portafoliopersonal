@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import "./App.css";
 import AboutMe from "./components/AboutMe";
+import VideoIntro from "./components/VideoIntro";
 import Services from "./components/Services";
 import MySkills from "./components/MySkills";
 import Work from "./views/work";
@@ -18,6 +19,7 @@ function Home() {
   return (
     <>
       <AboutMe />
+      <VideoIntro />
       <Services />
       <MySkills />
     </>
