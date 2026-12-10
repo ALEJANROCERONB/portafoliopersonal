@@ -12,7 +12,7 @@ const stats = [
 const highlights = [
   { emoji: "⚡", text: "Full-stack web & mobile development" },
   { emoji: "🌐", text: "Bilingual — English & Spanish" },
-  { emoji: "🛠", text: "React, React Native, Laravel, Firebase" },
+  { emoji: "🛠", text: "Angular, React, TypeScript, Java & Spring Boot" },
   { emoji: "🤝", text: "Open to remote opportunities worldwide" },
 ];
 
@@ -69,8 +69,9 @@ export default function AboutMe() {
           </h2>
 
           <p className="aboutme-body">
-            I'm a passionate full-stack developer specializing in React, React
-            Native, and Laravel. My journey started from a genuine curiosity
+            I'm a passionate full-stack developer specializing in Angular, React,
+            TypeScript on the frontend and Java, Spring Boot and microservices
+            on the backend. My journey started from a genuine curiosity
             about how things are built on the web — and that curiosity turned
             into a career shipping real products that people use every day.
           </p>

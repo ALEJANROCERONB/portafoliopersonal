@@ -27,9 +27,9 @@ const serviceList = [
   {
     icon: <FaServer />,
     title: "API & Backend",
-    short: "REST · Auth · Microservices",
+    short: "Java · Spring Boot · Microservices",
     description:
-      "Robust REST APIs with clean data modeling, role-based auth, and real-time capabilities. I design backends that handle traffic spikes, complex business logic, and third-party integrations.",
+      "Robust REST APIs and microservices with Java & Spring Boot, Laravel, and Node.js — clean data modeling, role-based auth, and real-time capabilities. I design backends that handle traffic spikes, complex business logic, and third-party integrations.",
   },
   {
     icon: <FaDatabase />,
