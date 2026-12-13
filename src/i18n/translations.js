@@ -172,7 +172,7 @@ export const translations = {
       body1:
         "Soy un desarrollador full-stack apasionado, especializado en Angular, React y TypeScript en el frontend, y en Java, Spring Boot y microservicios en el backend. Todo empezó con una curiosidad genuina por saber cómo se construye la web, y esa curiosidad se convirtió en una carrera lanzando productos reales que la gente usa todos los días.",
       body2:
-        "Desde marketplaces especializados y plataformas de salud hasta apps móviles utilitarias, disfruto trabajar donde se unen una arquitectura limpia y una gran experiencia de usuario. Me importan el rendimiento, la escalabilidad y escribir código que mi yo del futuro siga entendiendo. Mi formación en derecho me suma algo más: pensamiento analítico y una comunicación clara y estructurada, tanto con clientes como con equipos.",
+        "Desde marketplaces especializados y plataformas de salud en Latinoamérica hasta una plataforma hotelera en Filipinas y apps móviles utilitarias, disfruto trabajar donde se unen una arquitectura limpia y una gran experiencia de usuario. Me importan el rendimiento, la escalabilidad y escribir código que mi yo del futuro siga entendiendo. Mi formación en derecho me suma algo más: pensamiento analítico y una comunicación clara y estructurada, tanto con clientes como con equipos.",
       stats: {
         years: "Años de experiencia",
         projects: "Proyectos entregados",
