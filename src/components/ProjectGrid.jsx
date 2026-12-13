@@ -1,13 +1,18 @@
 import React from "react";
+import { useLang } from "../i18n/LanguageContext";
 
-export default function ProjectGrid({ projects, onSelect }) {
+export default function ProjectGrid({ projects, onSelect, filterKey = "all" }) {
+  const { t } = useLang();
+
   return (
-    <div className="project-grid" data-reveal-stagger="90">
+    // key={filterKey}: al cambiar de filtro la cuadrícula se vuelve a montar
+    // y las tarjetas entran de nuevo con animación escalonada.
+    <div className="project-grid" key={filterKey} data-reveal-stagger="80">
       {projects.map((project) => (
         <button
           key={project.id}
           type="button"
-          className="project-tile"
+          className="project-tile spotlight"
           onClick={() => onSelect(project)}
         >
           <div className="project-tile-media">
@@ -41,7 +46,7 @@ export default function ProjectGrid({ projects, onSelect }) {
               </div>
             )}
 
-            <span className="project-tile-cta">View details →</span>
+            <span className="project-tile-cta">{t("work.viewDetails")}</span>
           </div>
         </button>
       ))}
