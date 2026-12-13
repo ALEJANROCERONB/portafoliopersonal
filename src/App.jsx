@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import "./App.css";
+import "./styles/Interactions.css";
 import AboutMe from "./components/AboutMe";
 import VideoIntro from "./components/VideoIntro";
 import Services from "./components/Services";
