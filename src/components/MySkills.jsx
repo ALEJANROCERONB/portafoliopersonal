@@ -23,10 +23,12 @@ import {
 } from "react-icons/si";
 import "../styles/MySkills.css";
 import Footer from "./Footer";
+import { useLang } from "../i18n/LanguageContext";
+
 
 const skillGroups = [
   {
-    label: "Frontend",
+    key: "frontend",
     skills: [
       { name: "Angular", icon: <SiAngular color="#DD0031" />, level: 88 },
       { name: "React JS", icon: <FaReact color="#61DBFB" />, level: 95 },
@@ -38,7 +40,7 @@ const skillGroups = [
     ],
   },
   {
-    label: "Mobile",
+    key: "mobile",
     skills: [
       { name: "React Native", icon: <FaReact color="#61DBFB" />, level: 90 },
       { name: "Expo", icon: <SiExpo color="#fff" />, level: 88 },
@@ -46,7 +48,7 @@ const skillGroups = [
     ],
   },
   {
-    label: "Backend & DB",
+    key: "backend",
     skills: [
       { name: "Java", icon: <FaJava color="#F89820" />, level: 88 },
       { name: "Spring Boot", icon: <SiSpringboot color="#6DB33F" />, level: 85 },
@@ -59,7 +61,7 @@ const skillGroups = [
     ],
   },
   {
-    label: "Tools",
+    key: "tools",
     skills: [
       { name: "Git", icon: <FaGitAlt color="#F1502F" />, level: 90 },
     ],
@@ -67,20 +69,19 @@ const skillGroups = [
 ];
 
 export default function MySkills() {
+  const { t } = useLang();
   return (
     <div className="skills-section" data-section="skills">
       <div className="skills-header" data-reveal-stagger="90">
-        <span className="skills-eyebrow">My Stack</span>
-        <h2 className="skills-heading" data-reveal="title">Skills & Technologies</h2>
-        <p className="skills-subheading">
-          The tools I reach for to build fast, scalable, and maintainable products.
-        </p>
+        <span className="skills-eyebrow">{t("skills.eyebrow")}</span>
+        <h2 className="skills-heading" data-reveal="title">{t("skills.heading")}</h2>
+        <p className="skills-subheading">{t("skills.sub")}</p>
       </div>
 
       <div className="skills-groups">
         {skillGroups.map((group) => (
-          <div key={group.label} className="skills-group" data-reveal>
-            <h3 className="skills-group-label">{group.label}</h3>
+          <div key={group.key} className="skills-group spotlight" data-reveal>
+            <h3 className="skills-group-label">{t(`skills.groups.${group.key}`)}</h3>
             <div className="skills-list" data-reveal-stagger="70">
               {group.skills.map((skill) => {
                 return (

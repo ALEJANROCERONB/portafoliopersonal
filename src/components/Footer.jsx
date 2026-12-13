@@ -1,7 +1,10 @@
 import React from "react";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { useLang } from "../i18n/LanguageContext";
+
 
 const Footer = () => {
+  const { t } = useLang();
   return (
     <footer
       style={{
@@ -35,7 +38,7 @@ const Footer = () => {
             Alejandro Cerón
           </span>
           <p style={{ margin: "4px 0 0", fontSize: "0.78rem" }}>
-            Full-Stack & Mobile Developer · Colombia 🇨🇴
+            {t("footer.role")}
           </p>
         </div>
 
@@ -76,7 +79,7 @@ const Footer = () => {
         </div>
 
         <p style={{ margin: 0, fontSize: "0.75rem", width: "100%", textAlign: "center" }}>
-          © {new Date().getFullYear()} Alejandro Cerón · Built with React
+          © {new Date().getFullYear()} Alejandro Cerón · {t("footer.built")}
         </p>
       </div>
     </footer>

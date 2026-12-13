@@ -8,71 +8,54 @@ import {
   FaRocket,
 } from "react-icons/fa";
 import "../styles/Services.css";
+import { useLang } from "../i18n/LanguageContext";
 
+// Títulos y descripciones están en src/i18n/translations.js (services.items)
 const serviceList = [
   {
     icon: <FaCode />,
-    title: "Web Development",
-    short: "React · Laravel · Full-stack",
-    description:
-      "Modern, responsive web apps from landing pages to complex admin dashboards. I specialize in React for the frontend and Laravel for the backend — clean code, great performance, and built to scale.",
+    short: "Angular · React · TypeScript",
   },
   {
     icon: <FaMobileAlt />,
-    title: "Mobile Apps",
     short: "iOS · Android · React Native",
-    description:
-      "Cross-platform mobile apps that feel native. From Expo projects to Bare React Native with custom Swift and Kotlin modules — I build mobile experiences that users actually enjoy.",
   },
   {
     icon: <FaServer />,
-    title: "API & Backend",
     short: "Java · Spring Boot · Microservices",
-    description:
-      "Robust REST APIs and microservices with Java & Spring Boot, Laravel, and Node.js — clean data modeling, role-based auth, and real-time capabilities. I design backends that handle traffic spikes, complex business logic, and third-party integrations.",
   },
   {
     icon: <FaDatabase />,
-    title: "Database Design",
     short: "MySQL · MongoDB · Performance",
-    description:
-      "Scalable schemas, optimized queries, and clean migrations. Whether relational or NoSQL, I focus on data integrity, indexing, and query performance that holds up at any scale.",
   },
   {
     icon: <FaPaintBrush />,
-    title: "UI / UX Design",
     short: "Figma · Tailwind · Accessibility",
-    description:
-      "From wireframes to polished interfaces — I design experiences that are both beautiful and functional. User research, prototyping, and usability testing are part of my process.",
   },
   {
     icon: <FaRocket />,
-    title: "Deployment & DevOps",
     short: "Vercel · Firebase · Git",
-    description:
-      "I take projects all the way to production: CI/CD pipelines, cloud deployments, environment configuration, and monitoring. No handoffs — I ship and maintain.",
   },
 ];
 
 export default function Services() {
+  const { t } = useLang();
+  const items = t("services.items");
   return (
     <section className="services-section" data-section="services">
       <div className="services-header" data-reveal-stagger="90">
-        <span className="services-eyebrow">What I Do</span>
-        <h2 className="services-heading" data-reveal="title">Services</h2>
-        <p className="services-subheading">
-          End-to-end development across web, mobile, and backend — everything
-          your product needs to go from idea to launch.
-        </p>
+        <span className="services-eyebrow">{t("services.eyebrow")}</span>
+        <h2 className="services-heading" data-reveal="title">{t("services.heading")}</h2>
+        <p className="services-subheading">{t("services.sub")}</p>
       </div>
 
       <div className="services-grid" data-reveal-stagger="90">
         {serviceList.map((service, index) => (
-          <div key={index} className="service-card">
+          <div key={index} className="service-card spotlight">
             <div className="service-card-icon">{service.icon}</div>
             <div className="service-card-short">{service.short}</div>
-            <h3 className="service-card-title">{service.title}</h3>
-            <p className="service-card-desc">{service.description}</p>
+            <h3 className="service-card-title">{items[index]?.title}</h3>
+            <p className="service-card-desc">{items[index]?.desc}</p>
           </div>
         ))}
       </div>

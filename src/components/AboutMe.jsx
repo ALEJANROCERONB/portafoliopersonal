@@ -1,22 +1,22 @@
 import React from "react";
 import pic from "../assets/pic.webp";
 import "../styles/AboutMe.css";
+import { useLang } from "../i18n/LanguageContext";
+import CountUp from "./CountUp";
 
 const stats = [
-  { value: "3+", label: "Years of Experience" },
-  { value: "10+", label: "Projects Shipped" },
-  { value: "2", label: "Countries Served" },
-  { value: "iOS & Android", label: "Mobile Platforms" },
+  { count: 3, suffix: "+", key: "years" },
+  { count: 10, suffix: "+", key: "projects" },
+  { count: 2, suffix: "", key: "countries" },
+  { text: "iOS & Android", key: "mobile" },
 ];
 
-const highlights = [
-  { emoji: "⚡", text: "Full-stack web & mobile development" },
-  { emoji: "🌐", text: "Bilingual — English & Spanish" },
-  { emoji: "🛠", text: "Angular, React, TypeScript, Java & Spring Boot" },
-  { emoji: "🤝", text: "Open to remote opportunities worldwide" },
-];
+const highlightEmojis = ["⚡", "🌐", "🛠", "🤝"];
 
 export default function AboutMe() {
+  const { t } = useLang();
+  const highlights = t("about.highlights");
+
   return (
     <section className="aboutme-section" data-section="about">
       <div className="aboutme-inner">
@@ -30,9 +30,11 @@ export default function AboutMe() {
           {/* Stats strip */}
           <div className="aboutme-stats" data-reveal-stagger="70">
             {stats.map((s) => (
-              <div key={s.label} className="aboutme-stat">
-                <span className="stat-value">{s.value}</span>
-                <span className="stat-label">{s.label}</span>
+              <div key={s.key} className="aboutme-stat spotlight">
+                <span className="stat-value">
+                  {s.text ?? <CountUp to={s.count} suffix={s.suffix} />}
+                </span>
+                <span className="stat-label">{t(`about.stats.${s.key}`)}</span>
               </div>
             ))}
           </div>
@@ -40,32 +42,21 @@ export default function AboutMe() {
 
         {/* Right column */}
         <div className="aboutme-right" data-reveal-stagger="90">
-          <span className="aboutme-eyebrow">About Me</span>
+          <span className="aboutme-eyebrow">{t("about.eyebrow")}</span>
           <h2 className="aboutme-heading" data-reveal="title">
-            Turning ideas into<br />
-            <span className="aboutme-heading-accent">real products</span>
+            {t("about.heading1")}<br />
+            <span className="aboutme-heading-accent">{t("about.heading2")}</span>
           </h2>
 
-          <p className="aboutme-body">
-            I'm a passionate full-stack developer specializing in Angular, React,
-            TypeScript on the frontend and Java, Spring Boot and microservices
-            on the backend. My journey started from a genuine curiosity
-            about how things are built on the web — and that curiosity turned
-            into a career shipping real products that people use every day.
-          </p>
-          <p className="aboutme-body">
-            From specialized marketplaces and healthcare platforms to mobile
-            utility apps, I thrive at the intersection of clean architecture
-            and great user experience. I care deeply about performance,
-            scalability, and writing code that future-me will still understand.
-          </p>
+          <p className="aboutme-body">{t("about.body1")}</p>
+          <p className="aboutme-body">{t("about.body2")}</p>
 
           {/* Highlights */}
           <ul className="aboutme-highlights">
-            {highlights.map((h) => (
-              <li key={h.text} className="aboutme-highlight-item">
-                <span className="highlight-emoji">{h.emoji}</span>
-                <span>{h.text}</span>
+            {highlights.map((text, i) => (
+              <li key={text} className="aboutme-highlight-item">
+                <span className="highlight-emoji">{highlightEmojis[i]}</span>
+                <span>{text}</span>
               </li>
             ))}
           </ul>
