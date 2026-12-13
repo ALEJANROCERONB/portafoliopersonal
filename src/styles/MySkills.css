@@ -65,17 +65,6 @@
 }
 
 /* ── Skill row ── */
-.skill-row {
-  opacity: 0;
-  transform: translateX(-16px);
-  transition:
-    opacity 0.45s ease calc(var(--delay, 0ms)),
-    transform 0.45s ease calc(var(--delay, 0ms));
-}
-.skill-row.show {
-  opacity: 1;
-  transform: translateX(0);
-}
 
 .skill-row-top {
   display: flex;
@@ -118,7 +107,7 @@
   background: linear-gradient(90deg, #C2A072, #e8c990);
   transition: width 1s ease 0.3s;
 }
-.skill-row.show .skill-bar-fill {
+.skill-row.is-in .skill-bar-fill {
   width: var(--fill, 0%);
 }
 

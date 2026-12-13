@@ -1,0 +1,103 @@
+// Versión en español de los textos de cada proyecto (por id).
+// Si un proyecto no aparece aquí, se muestra en inglés.
+
+export const projectsEs = {
+  tiendacamion: {
+    category: "Plataforma Full-Stack",
+    description: [
+      "TiendaCamion es un marketplace especializado en la industria de camiones y vehículos pesados — disponible como app móvil (iOS y Android) y plataforma web. Conecta compradores y vendedores de camiones, remolques y servicios de carga en Latinoamérica.",
+      "Fui responsable de toda la arquitectura backend en Laravel, el diseño de la base de datos MySQL, la API REST y la app móvil en React Native. La app incluye secciones de Compra-Venta, Cargas, Servicios, Beneficios y GPS para Camiones.",
+      "Incluye mensajería en tiempo real entre compradores y vendedores, gestión de reservas, panel de vendedor con administración de publicaciones, perfiles de usuario, modo oscuro y notificaciones push — todo pensado para uso real a escala.",
+    ],
+    note: "Proyecto comercial — el código fuente es privado.",
+  },
+  exiurg: {
+    category: "Plataforma MedTech",
+    description: [
+      "EXIURG es una plataforma de urgencias médicas que conecta pacientes en México con médicos verificados para atención inmediata — por llamada, videollamada, consulta en clínica o visita a domicilio.",
+      "Trabajé en todo el stack: API backend en Laravel, arquitectura de la base de datos MySQL, la app móvil en React Native (iOS y Android) y la landing page. La plataforma verifica credenciales reales contra el registro nacional SEP de México, usa notificaciones push de Firebase y agenda flexible.",
+      "Cada médico tiene control total: define su disponibilidad, tipos de servicio y precios. Los pacientes filtran por especialidad, ubicación y calificación para encontrar al médico indicado en segundos.",
+    ],
+    note: "Proyecto comercial en desarrollo activo — el código fuente es privado.",
+  },
+  "saved-likes": {
+    category: "App Móvil",
+    description: [
+      "Saved Likes es una app que permite guardar y organizar contenido compartido desde cualquier otra app — enlaces, imágenes y publicaciones — todo en un solo lugar.",
+      "Construida con React Native Bare para acceder a capacidades nativas que Expo no permite: una Share Extension propia para iOS (en Swift), manejo de intents en Android (Java/Kotlin), notificaciones push y acceso profundo a la galería.",
+      "Desarrollada en ITOeste y publicada en Google Play Store. El resultado es una app fluida, con sensación nativa, que se integra al día a día del usuario.",
+    ],
+    note: "Proyecto de empresa — disponible en algunas regiones, el código fuente es privado.",
+  },
+  ryes: {
+    category: "App de Salud",
+    description: [
+      "Ryes es una app para los pacientes de una clínica dental: simplifica el agendamiento de citas y da acceso personalizado al historial de tratamientos e información médica.",
+      "Construida con Expo para iOS y Android, incluye registro de usuarios, inicio de sesión seguro, notificaciones push de Firebase para recordar citas e integración con el backend para sincronizar datos en tiempo real.",
+      "El proyecto abarcó tanto la interfaz móvil como la integración con el backend, logrando una experiencia pulida desde el primer inicio de sesión hasta el seguimiento.",
+    ],
+    note: "Proyecto de empresa (ITOeste) — no disponible públicamente, el código fuente es privado.",
+  },
+  nutricionista: {
+    category: "Landing Page",
+    description: [
+      "Una landing page profesional hecha en React para una nutricionista certificada. El objetivo era presentar sus servicios, credenciales y formas de contacto de manera atractiva y confiable.",
+      "Me encargué de todo el proceso — desde las decisiones de diseño hasta la arquitectura de componentes, la paleta de colores, el layout y el CSS responsivo — sin plantillas ni librerías de UI.",
+      "Desplegada en Vercel y optimizada para escritorio y móvil, convierte visitantes en clientes con llamados a la acción claros y una identidad visual cercana.",
+    ],
+    note: "Proyecto independiente — código abierto.",
+  },
+  "expense-tracker": {
+    category: "App Web",
+    description: [
+      "Expense Tracker es un panel de finanzas personales para registrar, categorizar y visualizar tus gastos en tiempo real — pensado para ser claro y fácil de usar.",
+      "Incluye un gráfico de dona que divide los gastos por categoría (Comida, Transporte, Servicios, Entretenimiento, Salud, Educación), lista de transacciones con filtros y orden, y un resumen con total gastado, gasto mensual y mayor gasto.",
+      "Hecho con React y Vite, con componentes bien separados y sin librerías de gráficos — la dona está construida desde cero con SVG para tener control total.",
+    ],
+    note: "Proyecto independiente — código abierto.",
+  },
+  "pomodoro-pro": {
+    category: "App Web",
+    description: [
+      "Pomodoro Pro es un temporizador de productividad basado en la Técnica Pomodoro — ayuda a desarrolladores y estudiantes a mantener el foco con ciclos de trabajo y descanso.",
+      "Tiene tres modos (Foco, Descanso corto, Descanso largo), contador de sesiones, estadísticas y ajustes personalizables. Incluye tema claro y oscuro.",
+      "Hecho con React y Vite, con una arquitectura de componentes limpia y transiciones suaves que hacen la experiencia fluida y sin distracciones.",
+    ],
+    note: "Proyecto independiente — código abierto.",
+  },
+  "devtools-hub": {
+    category: "App Web",
+    description: [
+      "DevTools Hub reúne utilidades del día a día para desarrolladores en una interfaz limpia y rápida. Sin anuncios ni registros, solo herramientas que funcionan.",
+      "Incluye formateador y validador de JSON, codificador/decodificador Base64, selector de color, probador de Regex, generador de UUID y de Lorem Ipsum — cada herramienta es un componente React independiente con copiar al portapapeles y respuesta instantánea.",
+      "Hecho con React y Vite para una experiencia ágil, con una barra lateral que hace muy fácil pasar de una herramienta a otra.",
+    ],
+    note: "Proyecto independiente — código abierto.",
+  },
+  "tasks-and-projects": {
+    category: "App Web",
+    description: [
+      "Una app de gestión de tareas hecha en React para organizar proyectos y sus tareas de forma visual e intuitiva.",
+      "Puedes crear proyectos, agregar y completar tareas dentro de ellos y seguir su progreso — con una interfaz responsiva que funciona en cualquier pantalla.",
+      "Fue una inmersión profunda en arquitectura basada en componentes, manejo de estado entre varios niveles y flujos CRUD reales sin librerías externas de estado.",
+    ],
+    note: "Proyecto independiente — código abierto.",
+  },
+  "game-timer": {
+    category: "App Web",
+    description: [
+      "Game Timer es una app en React con un temporizador totalmente configurable para juegos de mesa, deportes, sesiones de estudio o cualquier actividad con tiempo.",
+      "Puedes iniciar, pausar y reiniciar con un clic, y la interfaz muestra claramente cada estado.",
+      "Un proyecto compacto pero completo que demuestra control preciso de los hooks de React, manejo de intervalos y eventos limpios.",
+    ],
+    note: "Proyecto independiente — código abierto.",
+  },
+  tictactoe: {
+    category: "App Web",
+    description: [
+      "Un Tres en Raya completamente funcional hecho con React: dos jugadores se turnan y la app detecta automáticamente victorias, empates y reinicios.",
+      "El foco estuvo en la arquitectura pura de componentes React — manejo del estado del juego, orden de turnos y cálculo del ganador con lógica limpia y sin efectos secundarios.",
+    ],
+    note: "Proyecto independiente — código abierto.",
+  },
+};

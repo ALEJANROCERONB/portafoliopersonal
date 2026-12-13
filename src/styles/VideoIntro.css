@@ -1,13 +1,6 @@
 .video-section {
   background: #06141b;
   padding: 40px 24px 80px;
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-.video-section.show {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .video-inner {

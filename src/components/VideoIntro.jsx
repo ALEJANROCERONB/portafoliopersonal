@@ -1,41 +1,20 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import "../styles/VideoIntro.css";
 
 const VIDEO_ID = "zkCkVQUIzuo";
 
 export default function VideoIntro() {
-  const sectionRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      className={`video-section ${isVisible ? "show" : ""}`}
-    >
+    <section className="video-section" data-section="video">
       <div className="video-inner">
-        <span className="video-eyebrow">Introduction</span>
-        <h2 className="video-heading">
+        <span className="video-eyebrow" data-reveal>Introduction</span>
+        <h2 className="video-heading" data-reveal="title">
           Get to know <span className="video-heading-accent">me</span>
         </h2>
 
-        <div className="video-frame">
+        <div className="video-frame" data-reveal="scale" style={{ "--reveal-delay": "120ms" }}>
           {isPlaying ? (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`}

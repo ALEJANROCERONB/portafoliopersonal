@@ -1,8 +1,11 @@
 import React, { useEffect, useRef } from "react";
 import "../styles/Header.css";
+import { useLang } from "../i18n/LanguageContext";
+import Typewriter from "./Typewriter";
 
 const Header = () => {
   const headerRef = useRef(null);
+  const { t } = useLang();
 
   useEffect(() => {
     const el = headerRef.current;
@@ -28,7 +31,7 @@ const Header = () => {
         {/* Badge */}
         <span className="hero-badge">
           <span className="badge-dot" aria-hidden="true" />
-          Available for new projects
+          {t("hero.badge")}
         </span>
 
         {/* Logo */}
@@ -48,34 +51,34 @@ const Header = () => {
         {/* Rol con líneas decorativas */}
         <div className="hero-role-wrap">
           <span className="hero-role-line" aria-hidden="true" />
-          <p className="hero-role">Full-Stack &amp; Mobile Developer</p>
+          <Typewriter className="hero-role" words={t("hero.roles")} label={t("hero.roleLabel")} />
           <span className="hero-role-line" aria-hidden="true" />
         </div>
 
         {/* Descripción */}
         <p className="hero-desc">
-          I build web platforms, mobile apps, and backend systems<br />
-          that solve real problems — from Colombia to the world.
+          {t("hero.desc1")}<br />
+          {t("hero.desc2")}
         </p>
 
         {/* CTAs */}
         <div className="hero-ctas">
           <a href="/work" className="hero-cta hero-cta--primary"
             onClick={e => { e.preventDefault(); window.history.pushState({}, '', '/work'); window.dispatchEvent(new PopStateEvent('popstate')); }}>
-            View my work
+            {t("hero.ctaWork")}
           </a>
           <a href="/contact" className="hero-cta hero-cta--ghost"
             onClick={e => { e.preventDefault(); window.history.pushState({}, '', '/contact'); window.dispatchEvent(new PopStateEvent('popstate')); }}>
-            Get in touch
+            {t("hero.ctaContact")}
           </a>
           <a href="/cv-alejandro-ceron.html" target="_blank" rel="noopener noreferrer" className="hero-cta hero-cta--cv">
-            Download CV ↓
+            {t("hero.ctaCv")}
           </a>
         </div>
 
         {/* Stack pills */}
         <div className="hero-stack">
-          {["React", "React Native", "Laravel", "MySQL", "Firebase"].map(t => (
+          {["Angular", "React", "TypeScript", "Java", "Spring Boot", "React Native"].map(t => (
             <span key={t} className="hero-stack-pill">{t}</span>
           ))}
         </div>

@@ -1,0 +1,217 @@
+/* ═══════════════════════════════════════════════════════════
+   Experiencia de scroll: reveals, aurora, línea luminosa, hero
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --gold: #C2A072;
+}
+
+/* El contenido va por encima de la aurora */
+.content { position: relative; z-index: 1; background: transparent !important; }
+.lower-container,
+.fade-swap,
+.aboutme-section,
+.video-section,
+.services-section,
+.skills-section,
+.work-page,
+.contact-page,
+footer { background: transparent !important; }
+
+/* ── 1. Reveals al hacer scroll ─────────────────────────────
+   Usa las propiedades independientes translate/scale para no chocar
+   con los transform de :hover de cada tarjeta. */
+html [data-reveal] {
+  opacity: 0;
+  translate: 0 36px;
+  scale: 0.975;
+  transition:
+    opacity 0.7s var(--ease-out-expo) var(--reveal-delay, 0ms),
+    translate 0.9s var(--ease-out-expo) var(--reveal-delay, 0ms),
+    scale 0.9s var(--ease-out-expo) var(--reveal-delay, 0ms),
+    letter-spacing 1.1s var(--ease-out-expo) var(--reveal-delay, 0ms),
+    filter 0.9s var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+html [data-reveal="left"]  { translate: -40px 0; scale: 1; }
+html [data-reveal="right"] { translate: 40px 0; scale: 1; }
+html [data-reveal="scale"] { translate: 0 20px; scale: 0.92; filter: blur(6px); }
+html [data-reveal="title"] {
+  translate: 0 0.6em;
+  scale: 1;
+  filter: blur(8px);
+  letter-spacing: 0.04em;
+}
+html [data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  filter: none;
+  letter-spacing: normal;
+}
+
+/* Barras de skills: se llenan cuando la fila aparece */
+.skill-row.is-in .skill-bar-fill { width: var(--fill, 0%); }
+
+/* ── 2. Salida suave del hero al hacer scroll ───────────────── */
+.hero-content {
+  transform: translateY(calc(var(--hero-p, 0) * -80px)) scale(calc(1 - var(--hero-p, 0) * 0.06));
+  opacity: calc(1 - var(--hero-p, 0) * 1.15);
+  filter: blur(calc(var(--hero-p, 0) * 4px));
+}
+.hero-header .orb-1 { translate: 0 calc(var(--hero-p, 0) * 160px); }
+.hero-header .orb-2 { translate: 0 calc(var(--hero-p, 0) * -120px); }
+.hero-header .orb-3 { translate: 0 calc(var(--hero-p, 0) * 220px); }
+
+/* ── 3. Aurora de fondo ─────────────────────────────────────── */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  --c1: rgba(194, 160, 114, 0.14);
+  --c2: rgba(13, 90, 130, 0.22);
+  --c3: rgba(194, 160, 114, 0.08);
+}
+.aurora[data-glow="about"]    { --c1: rgba(194,160,114,.16); --c2: rgba(20,110,140,.22); --c3: rgba(120,90,60,.12); }
+.aurora[data-glow="video"]    { --c1: rgba(220,120,90,.14);  --c2: rgba(194,160,114,.16); --c3: rgba(13,90,130,.18); }
+.aurora[data-glow="services"] { --c1: rgba(40,160,150,.16);  --c2: rgba(13,90,130,.22); --c3: rgba(194,160,114,.10); }
+.aurora[data-glow="skills"]   { --c1: rgba(120,100,220,.14); --c2: rgba(40,140,170,.18); --c3: rgba(194,160,114,.10); }
+.aurora[data-glow="work"]     { --c1: rgba(194,160,114,.18); --c2: rgba(150,80,160,.14); --c3: rgba(13,90,130,.18); }
+.aurora[data-glow="contact"]  { --c1: rgba(60,180,120,.14);  --c2: rgba(194,160,114,.16); --c3: rgba(13,90,130,.20); }
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  transition: background 1.4s ease;
+}
+.aurora-blob--a {
+  width: 55vw; height: 55vw; top: -10vw; left: -15vw;
+  background: radial-gradient(circle, var(--c1) 0%, transparent 65%);
+  animation: auroraA 24s ease-in-out infinite alternate;
+}
+.aurora-blob--b {
+  width: 50vw; height: 50vw; bottom: -15vw; right: -10vw;
+  background: radial-gradient(circle, var(--c2) 0%, transparent 65%);
+  animation: auroraB 28s ease-in-out infinite alternate;
+}
+.aurora-blob--c {
+  width: 35vw; height: 35vw; top: 35%; left: 40%;
+  background: radial-gradient(circle, var(--c3) 0%, transparent 65%);
+  animation: auroraC 32s ease-in-out infinite alternate;
+}
+@keyframes auroraA { to { transform: translate(12vw, 10vh) scale(1.15); } }
+@keyframes auroraB { to { transform: translate(-10vw, -12vh) scale(1.1); } }
+@keyframes auroraC { to { transform: translate(-14vw, 8vh) scale(1.25); } }
+
+/* ── 4. Barra de progreso superior ──────────────────────────── */
+.scroll-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 50;
+  pointer-events: none;
+}
+.scroll-bar-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(194,160,114,.4), var(--gold));
+  box-shadow: 0 0 10px rgba(194,160,114,.7);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* ── 5. Línea luminosa con tu foto viajando ─────────────────── */
+.trail {
+  position: fixed;
+  top: 0; left: 0;
+  width: 72px;
+  height: 100vh;
+  z-index: 40;
+  pointer-events: none;
+  --trail-off: 1;
+}
+.trail-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trail-svg path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.trail-track { stroke: rgba(194, 160, 114, 0.12); stroke-width: 2; stroke-dasharray: 2 8; }
+.trail-glow,
+.trail-line {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: var(--trail-off);
+}
+.trail-glow { stroke: rgba(194, 160, 114, 0.35); stroke-width: 9; filter: blur(5px); }
+.trail-line { stroke: var(--gold); stroke-width: 2.5; }
+
+.trail-rider {
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 0;
+  will-change: transform;
+}
+.trail-avatar {
+  position: absolute;
+  left: -21px; top: -21px;
+  width: 42px; height: 42px;
+  max-width: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(194,160,114,.18), 0 0 22px rgba(194,160,114,.55);
+  animation: riderBob 3s ease-in-out infinite;
+}
+@keyframes riderBob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+
+.trail-bubble {
+  position: absolute;
+  left: 32px;
+  top: -18px;
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: rgba(12, 29, 38, 0.92);
+  border: 1px solid rgba(194, 160, 114, 0.45);
+  color: #e7edf0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  opacity: 0;
+  transform: translateX(-8px) scale(0.9);
+  transform-origin: left center;
+}
+.trail-bubble:empty { display: none; }
+.trail.is-active .trail-bubble {
+  animation: bubbleIn 3.2s var(--ease-out-expo) forwards;
+}
+@keyframes bubbleIn {
+  0%   { opacity: 0; transform: translateX(-8px) scale(0.9); }
+  12%  { opacity: 1; transform: none; }
+  80%  { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(-4px) scale(0.96); }
+}
+
+/* La línea solo en pantallas anchas; en móvil queda la barra superior */
+@media (max-width: 1099px) {
+  .trail { display: none; }
+}
+@media (min-width: 1100px) {
+  .scroll-bar { display: none; }
+}
+
+/* ── Accesibilidad: menos movimiento ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html [data-reveal] { opacity: 1 !important; translate: none !important; scale: none !important; filter: none !important; letter-spacing: normal !important; transition: none !important; }
+  .hero-content { transform: none; opacity: 1; filter: none; }
+  .hero-header .orb-1, .hero-header .orb-2, .hero-header .orb-3 { translate: none; }
+  .aurora-blob, .trail-avatar { animation: none; }
+  .trail.is-active .trail-bubble { animation: none; opacity: 1; transform: none; }
+}

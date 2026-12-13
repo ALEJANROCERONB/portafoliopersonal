@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import pic from "../assets/pic.png";
+import React from "react";
+import pic from "../assets/pic.webp";
 import "../styles/AboutMe.css";
 
 const stats = [
@@ -17,40 +17,18 @@ const highlights = [
 ];
 
 export default function AboutMe() {
-  const sectionRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      className={`aboutme-section ${isVisible ? "show" : ""}`}
-    >
+    <section className="aboutme-section" data-section="about">
       <div className="aboutme-inner">
         {/* Left column */}
-        <div className="aboutme-left">
+        <div className="aboutme-left" data-reveal="left">
           <div className="aboutme-photo-wrap">
             <img src={pic} alt="Alejandro Cerón" className="aboutme-photo" />
             <div className="aboutme-photo-ring" aria-hidden="true" />
           </div>
 
           {/* Stats strip */}
-          <div className="aboutme-stats">
+          <div className="aboutme-stats" data-reveal-stagger="70">
             {stats.map((s) => (
               <div key={s.label} className="aboutme-stat">
                 <span className="stat-value">{s.value}</span>
@@ -61,9 +39,9 @@ export default function AboutMe() {
         </div>
 
         {/* Right column */}
-        <div className="aboutme-right">
+        <div className="aboutme-right" data-reveal-stagger="90">
           <span className="aboutme-eyebrow">About Me</span>
-          <h2 className="aboutme-heading">
+          <h2 className="aboutme-heading" data-reveal="title">
             Turning ideas into<br />
             <span className="aboutme-heading-accent">real products</span>
           </h2>

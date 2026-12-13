@@ -8,6 +8,8 @@ import MySkills from "./components/MySkills";
 import Work from "./views/work";
 import Contact from "./views/contact";
 import Header from "./components/Header";
+import ScrollExperience from "./components/ScrollExperience";
+import useScrollReveal from "./hooks/useScrollReveal";
 
 const TABS = [
   { key: "home", path: "/", label: "H O M E" },
@@ -31,6 +33,7 @@ function App() {
   const rootRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
+  useScrollReveal(location.pathname);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -66,6 +69,8 @@ function App() {
   const activeIndex = TABS.findIndex((t) => t.key === activeTab);
 
   return (
+    <>
+    <ScrollExperience routeKey={location.pathname} />
     <div ref={rootRef} className="content">
       <Header />
 
@@ -140,6 +145,7 @@ function App() {
         </Routes>
       </div>
     </div>
+    </>
   );
 }
 

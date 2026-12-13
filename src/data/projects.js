@@ -3,6 +3,14 @@ function youtubeThumbnail(embedUrl) {
   return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
 }
 
+// Grupos para los filtros de la página Work (por defecto: "web")
+const FILTER_GROUPS = {
+  tiendacamion: ["fullstack", "mobile"],
+  exiurg: ["fullstack", "mobile"],
+  "saved-likes": ["mobile"],
+  ryes: ["mobile"],
+};
+
 export const projects = [
   {
     id: "tiendacamion",
@@ -179,5 +187,6 @@ export const projects = [
   },
 ].map((project) => ({
   ...project,
+  groups: FILTER_GROUPS[project.id] ?? ["web"],
   thumbnail: project.imageSrc || youtubeThumbnail(project.youtubeLink),
 }));

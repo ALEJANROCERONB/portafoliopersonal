@@ -63,7 +63,7 @@ const Footer = () => {
             <FaLinkedin />
           </a>
           <a
-            href="https://wa.me/573207056334"
+            href="https://wa.me/573215370559"
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: "#7a95a3", fontSize: "1.3rem", transition: "color 0.2s" }}

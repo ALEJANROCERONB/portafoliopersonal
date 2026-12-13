@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import {
   FaReact,
   FaNodeJs,
@@ -67,33 +67,11 @@ const skillGroups = [
 ];
 
 export default function MySkills() {
-  const [visible, setVisible] = useState([]);
-  const refs = useRef([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = parseInt(entry.target.getAttribute("data-idx"), 10);
-            setVisible((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    refs.current.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  let globalIdx = 0;
-
   return (
-    <div className="skills-section">
-      <div className="skills-header">
+    <div className="skills-section" data-section="skills">
+      <div className="skills-header" data-reveal-stagger="90">
         <span className="skills-eyebrow">My Stack</span>
-        <h2 className="skills-heading">Skills & Technologies</h2>
+        <h2 className="skills-heading" data-reveal="title">Skills & Technologies</h2>
         <p className="skills-subheading">
           The tools I reach for to build fast, scalable, and maintainable products.
         </p>
@@ -101,19 +79,12 @@ export default function MySkills() {
 
       <div className="skills-groups">
         {skillGroups.map((group) => (
-          <div key={group.label} className="skills-group">
+          <div key={group.label} className="skills-group" data-reveal>
             <h3 className="skills-group-label">{group.label}</h3>
-            <div className="skills-list">
+            <div className="skills-list" data-reveal-stagger="70">
               {group.skills.map((skill) => {
-                const idx = globalIdx++;
                 return (
-                  <div
-                    key={skill.name}
-                    ref={(el) => (refs.current[idx] = el)}
-                    data-idx={idx}
-                    className={`skill-row ${visible.includes(idx) ? "show" : ""}`}
-                    style={{ "--delay": `${(idx % 5) * 60}ms` }}
-                  >
+                  <div key={skill.name} className="skill-row" data-reveal="left">
                     <div className="skill-row-top">
                       <span className="skill-icon">{skill.icon}</span>
                       <span className="skill-name">{skill.name}</span>

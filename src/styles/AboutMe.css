@@ -1,13 +1,6 @@
 .aboutme-section {
   background: #06141b;
   padding: 80px 24px;
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-.aboutme-section.show {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .aboutme-inner {

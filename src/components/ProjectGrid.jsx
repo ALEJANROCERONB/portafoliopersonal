@@ -2,7 +2,7 @@ import React from "react";
 
 export default function ProjectGrid({ projects, onSelect }) {
   return (
-    <div className="project-grid">
+    <div className="project-grid" data-reveal-stagger="90">
       {projects.map((project) => (
         <button
           key={project.id}

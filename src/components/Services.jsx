@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import {
   FaCode,
   FaMobileAlt,
@@ -55,48 +55,20 @@ const serviceList = [
 ];
 
 export default function Services() {
-  const [visibleItems, setVisibleItems] = useState([]);
-  const itemRefs = useRef([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = parseInt(entry.target.getAttribute("data-index"), 10);
-            setVisibleItems((prev) =>
-              prev.includes(idx) ? prev : [...prev, idx]
-            );
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }
-    );
-    itemRefs.current.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section className="services-section">
-      <div className="services-header">
+    <section className="services-section" data-section="services">
+      <div className="services-header" data-reveal-stagger="90">
         <span className="services-eyebrow">What I Do</span>
-        <h2 className="services-heading">Services</h2>
+        <h2 className="services-heading" data-reveal="title">Services</h2>
         <p className="services-subheading">
           End-to-end development across web, mobile, and backend — everything
           your product needs to go from idea to launch.
         </p>
       </div>
 
-      <div className="services-grid">
+      <div className="services-grid" data-reveal-stagger="90">
         {serviceList.map((service, index) => (
-          <div
-            key={index}
-            ref={(el) => (itemRefs.current[index] = el)}
-            data-index={index}
-            className={`service-card ${visibleItems.includes(index) ? "show" : ""}`}
-            style={{ "--delay": `${index * 70}ms` }}
-          >
+          <div key={index} className="service-card">
             <div className="service-card-icon">{service.icon}</div>
             <div className="service-card-short">{service.short}</div>
             <h3 className="service-card-title">{service.title}</h3>

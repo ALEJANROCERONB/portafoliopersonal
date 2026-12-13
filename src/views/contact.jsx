@@ -16,7 +16,7 @@ const contactLinks = [
     icon: <FaWhatsapp />,
     label: "WhatsApp",
     value: "Chat directly with me",
-    href: "https://wa.me/573207056334",
+    href: "https://wa.me/573215370559",
     external: true,
     accent: "whatsapp",
     description: "Prefer a quick chat? Let's talk on WhatsApp.",
@@ -43,10 +43,10 @@ const contactLinks = [
 
 export default function Contact() {
   return (
-    <div className="contact-page">
-      <span className="contact-eyebrow">Get in Touch</span>
-      <h2 className="contact-heading">Let&apos;s Build Something</h2>
-      <p className="contact-subheading">
+    <div className="contact-page" data-section="contact">
+      <span className="contact-eyebrow" data-reveal>Get in Touch</span>
+      <h2 className="contact-heading" data-reveal="title">Let&apos;s Build Something</h2>
+      <p className="contact-subheading" data-reveal style={{ "--reveal-delay": "120ms" }}>
         Have a project in mind, an idea to explore, or just want to say hi?
         Pick the channel that works best for you — I'm always open to talking.
       </p>
@@ -56,11 +56,13 @@ export default function Contact() {
         target="_blank"
         rel="noopener noreferrer"
         className="contact-cv-btn"
+        data-reveal
+        style={{ "--reveal-delay": "200ms" }}
       >
         📄 View / Download my CV
       </a>
 
-      <div className="contact-grid">
+      <div className="contact-grid" data-reveal-stagger="90">
         {contactLinks.map((link) => (
           <a
             key={link.id}
