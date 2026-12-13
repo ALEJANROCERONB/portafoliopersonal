@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLang } from "../i18n/LanguageContext";
 
 export default function ProjectModal({ project, onClose }) {
   const closeBtnRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
+  const { t } = useLang();
 
   useEffect(() => {
     if (!project) return;
@@ -44,7 +46,7 @@ export default function ProjectModal({ project, onClose }) {
           type="button"
           className="project-modal-close"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t("work.close")}
         >
           &times;
         </button>
@@ -87,12 +89,12 @@ export default function ProjectModal({ project, onClose }) {
                   <button
                     className="gallery-arrow gallery-arrow--prev"
                     onClick={() => setActiveIdx((i) => (i - 1 + mediaList.length) % mediaList.length)}
-                    aria-label="Previous"
+                    aria-label={t("work.prev")}
                   >‹</button>
                   <button
                     className="gallery-arrow gallery-arrow--next"
                     onClick={() => setActiveIdx((i) => (i + 1) % mediaList.length)}
-                    aria-label="Next"
+                    aria-label={t("work.next")}
                   >›</button>
                 </>
               )}
@@ -105,7 +107,7 @@ export default function ProjectModal({ project, onClose }) {
                     key={i}
                     className={`gallery-thumb ${i === activeIdx ? "active" : ""}`}
                     onClick={() => setActiveIdx(i)}
-                    aria-label={`Screenshot ${i + 1}`}
+                    aria-label={`${t("work.screenshot")} ${i + 1}`}
                   >
                     <img src={src} alt="" />
                   </button>
@@ -139,7 +141,7 @@ export default function ProjectModal({ project, onClose }) {
                 rel="noopener noreferrer"
                 className="project-modal-link"
               >
-                Visit Project ↗
+                {t("work.visit")}
               </a>
             )}
             {githubLink && (
@@ -149,7 +151,7 @@ export default function ProjectModal({ project, onClose }) {
                 rel="noopener noreferrer"
                 className="project-modal-link project-modal-link--ghost"
               >
-                View on GitHub
+                {t("work.github")}
               </a>
             )}
           </div>
