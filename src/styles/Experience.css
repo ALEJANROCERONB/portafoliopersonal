@@ -147,25 +147,6 @@
 }
 .exp-points li::marker { color: #C2A072; }
 
-.exp-studies {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.exp-studies li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid #1a2f3a;
-}
-.exp-studies strong { color: #e7edf0; font-size: 0.95rem; }
-.exp-studies span { color: #7a95a3; font-size: 0.82rem; }
 
 @media (max-width: 600px) {
   .exp-section { padding: 30px 16px 60px; }
@@ -174,7 +155,6 @@
   .exp-dot { width: 36px; height: 36px; font-size: 0.85rem; }
   .exp-card { padding: 18px; }
   .exp-card-head { flex-direction: column; gap: 8px; }
-  .exp-studies { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

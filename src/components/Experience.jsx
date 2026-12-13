@@ -1,5 +1,5 @@
 import React from "react";
-import { FaBriefcase, FaGraduationCap } from "react-icons/fa";
+import { FaBriefcase } from "react-icons/fa";
 import { useLang } from "../i18n/LanguageContext";
 import "../styles/Experience.css";
 
@@ -7,7 +7,6 @@ import "../styles/Experience.css";
 export default function Experience() {
   const { t } = useLang();
   const jobs = t("experience.jobs");
-  const studies = t("experience.studies");
 
   return (
     <section className="exp-section" data-section="experience">
@@ -39,19 +38,6 @@ export default function Experience() {
             </article>
           </li>
         ))}
-
-        <li className="exp-item exp-item--studies" data-reveal="right">
-          <span className="exp-dot" aria-hidden="true">
-            <FaGraduationCap />
-          </span>
-          <article className="exp-card spotlight">
-            <h3 className="exp-role">{t("experience.education")}</h3>
-            <ul className="exp-studies">
-              {studies.map((s) => (
-                <li key={s.title}>
-                  <strong>{s.title}</strong>
-                  <span>{s.place}</span>
-                </li>
               ))}
             </ul>
           </article>

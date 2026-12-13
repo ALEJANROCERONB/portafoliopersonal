@@ -78,7 +78,6 @@ export const translations = {
       heading: "The road so far",
       sub: "Where I've worked, what I've built, and how I got here.",
       present: "Present",
-      education: "Education",
       jobs: [
         {
           role: "Full-Stack Developer",
@@ -111,10 +110,6 @@ export const translations = {
             "Drafted legal documents, opinions and administrative acts — where I built strong analytical and technical-writing skills.",
           ],
         },
-      ],
-      studies: [
-        { title: "Law Degree (Abogado)", place: "Corporación Universitaria Autónoma del Cauca" },
-        { title: "Systems Technician", place: "SENA · Colombia" },
       ],
     },
 
@@ -239,7 +234,6 @@ export const translations = {
       heading: "Mi recorrido",
       sub: "Dónde he trabajado, qué he construido y cómo llegué hasta aquí.",
       present: "Actualidad",
-      education: "Formación",
       jobs: [
         {
           role: "Desarrollador Full-Stack",
@@ -272,10 +266,6 @@ export const translations = {
             "Redacté documentos jurídicos, conceptos y actos administrativos — donde desarrollé un fuerte pensamiento analítico y redacción técnica.",
           ],
         },
-      ],
-      studies: [
-        { title: "Abogado", place: "Corporación Universitaria Autónoma del Cauca" },
-        { title: "Técnico en Sistemas", place: "SENA · Colombia" },
       ],
     },
 
