@@ -10,11 +10,15 @@ import Contact from "./views/contact";
 import Header from "./components/Header";
 import ScrollExperience from "./components/ScrollExperience";
 import useScrollReveal from "./hooks/useScrollReveal";
+import useSpotlight from "./hooks/useSpotlight";
+import Experience from "./components/Experience";
+import LanguageToggle from "./components/LanguageToggle";
+import { useLang } from "./i18n/LanguageContext";
 
 const TABS = [
-  { key: "home", path: "/", label: "H O M E" },
-  { key: "work", path: "/work", label: "W O R K" },
-  { key: "contact", path: "/contact", label: "C O N T A C T" },
+  { key: "home", path: "/" },
+  { key: "work", path: "/work" },
+  { key: "contact", path: "/contact" },
 ];
 
 function Home() {
@@ -23,6 +27,7 @@ function Home() {
       <AboutMe />
       <VideoIntro />
       <Services />
+      <Experience />
       <MySkills />
     </>
   );
@@ -33,7 +38,9 @@ function App() {
   const rootRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useLang();
   useScrollReveal(location.pathname);
+  useSpotlight();
 
   useEffect(() => {
     const el = rootRef.current;
@@ -71,6 +78,7 @@ function App() {
   return (
     <>
     <ScrollExperience routeKey={location.pathname} />
+    <LanguageToggle />
     <div ref={rootRef} className="content">
       <Header />
 
@@ -89,7 +97,7 @@ function App() {
         {/* Botón hamburguesa (solo se ve en móvil via CSS) */}
         <button
           className={`hamburger ${isMenuOpen ? "is-open" : ""}`}
-          aria-label="Open menu"
+          aria-label={t("nav.openMenu")}
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen((v) => !v)}
         >
@@ -116,7 +124,7 @@ function App() {
               onClick={() => handleNav(tab.path)}
               style={navItemStyle(tab.key)}
             >
-              {tab.label}
+              {t(`nav.${tab.key}`)}
             </div>
           ))}
         </div>
@@ -130,7 +138,7 @@ function App() {
             onClick={() => handleNav(tab.path)}
             className="mobile-item"
           >
-            {tab.label}
+            {t(`nav.${tab.key}`)}
           </div>
         ))}
       </div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import pic from "../assets/pic.webp";
 import "../styles/ScrollExperience.css";
+import { useLang } from "../i18n/LanguageContext";
 
 /*
  * Capa de experiencia de scroll:
@@ -13,21 +14,13 @@ import "../styles/ScrollExperience.css";
  * Las secciones se marcan con data-section="clave".
  */
 
-const SECTION_COPY = {
-  about: "Hi! Nice to meet you 👋",
-  video: "Press play, it's short 🎬",
-  services: "Here's what I can do for you",
-  skills: "My everyday toolbox 🛠",
-  work: "Things I've built 🚀",
-  contact: "Let's talk! ✉️",
-};
-
 // Trazo ondulado en un viewBox de 60 x 1000 (se estira a la altura de la ventana)
 const TRAIL_PATH =
   "M30 40 C 52 140, 8 240, 30 340 S 52 540, 30 640 S 8 840, 30 960";
 
 export default function ScrollExperience({ routeKey }) {
   const [section, setSection] = useState(null);
+  const { t } = useLang();
   const pathRef = useRef(null);
   const riderRef = useRef(null);
   const fillRef = useRef(null);
@@ -89,7 +82,7 @@ export default function ScrollExperience({ routeKey }) {
     };
   }, [routeKey]);
 
-  const copy = section ? SECTION_COPY[section] : null;
+  const copy = section ? t(`trail.${section}`) : null;
 
   return (
     <>
@@ -112,7 +105,7 @@ export default function ScrollExperience({ routeKey }) {
 
         <div className="trail-rider" ref={riderRef}>
           <img src={pic} alt="" className="trail-avatar" />
-          <span className="trail-bubble" key={section || "none"}>
+          <span className="trail-bubble" key={`${section}-${copy}`}>
             {copy}
           </span>
         </div>
