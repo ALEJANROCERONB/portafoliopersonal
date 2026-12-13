@@ -24,7 +24,7 @@ export const translations = {
       body1:
         "I'm a passionate full-stack developer specializing in Angular, React, TypeScript on the frontend and Java, Spring Boot and microservices on the backend. My journey started from a genuine curiosity about how things are built on the web — and that curiosity turned into a career shipping real products that people use every day.",
       body2:
-        "From specialized marketplaces and healthcare platforms to mobile utility apps, I thrive at the intersection of clean architecture and great user experience. I care deeply about performance, scalability, and writing code that future-me will still understand.",
+        "From specialized marketplaces and healthcare platforms to mobile utility apps, I thrive at the intersection of clean architecture and great user experience. I care deeply about performance, scalability, and writing code that future-me will still understand. My background in law adds something extra: analytical thinking and clear, structured communication — with clients and with teams.",
       stats: {
         years: "Years of Experience",
         projects: "Projects Shipped",
@@ -102,14 +102,6 @@ export const translations = {
             "Owned the full lifecycle: requirements, design, development, deployment and client training.",
           ],
         },
-        {
-          role: "Legal Assistant",
-          company: "Gobernación del Valle del Cauca · Colombia",
-          period: "2019 — 2020",
-          points: [
-            "Drafted legal documents, opinions and administrative acts — where I built strong analytical and technical-writing skills.",
-          ],
-        },
       ],
     },
 
@@ -180,7 +172,7 @@ export const translations = {
       body1:
         "Soy un desarrollador full-stack apasionado, especializado en Angular, React y TypeScript en el frontend, y en Java, Spring Boot y microservicios en el backend. Todo empezó con una curiosidad genuina por saber cómo se construye la web, y esa curiosidad se convirtió en una carrera lanzando productos reales que la gente usa todos los días.",
       body2:
-        "Desde marketplaces especializados y plataformas de salud hasta apps móviles utilitarias, disfruto trabajar donde se unen una arquitectura limpia y una gran experiencia de usuario. Me importan el rendimiento, la escalabilidad y escribir código que mi yo del futuro siga entendiendo.",
+        "Desde marketplaces especializados y plataformas de salud hasta apps móviles utilitarias, disfruto trabajar donde se unen una arquitectura limpia y una gran experiencia de usuario. Me importan el rendimiento, la escalabilidad y escribir código que mi yo del futuro siga entendiendo. Mi formación en derecho me suma algo más: pensamiento analítico y una comunicación clara y estructurada, tanto con clientes como con equipos.",
       stats: {
         years: "Años de experiencia",
         projects: "Proyectos entregados",
@@ -256,14 +248,6 @@ export const translations = {
             "Entregué apps móviles con Flutter y React Native para pequeñas y medianas empresas.",
             "Construí landing pages, prototipos de e-commerce y CMS a medida con PHP, MySQL y JavaScript.",
             "Me encargué del ciclo completo: requisitos, diseño, desarrollo, despliegue y capacitación al cliente.",
-          ],
-        },
-        {
-          role: "Asistente Jurídico",
-          company: "Gobernación del Valle del Cauca · Colombia",
-          period: "2019 — 2020",
-          points: [
-            "Redacté documentos jurídicos, conceptos y actos administrativos — donde desarrollé un fuerte pensamiento analítico y redacción técnica.",
           ],
         },
       ],

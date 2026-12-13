@@ -38,10 +38,6 @@ export default function Experience() {
             </article>
           </li>
         ))}
-              ))}
-            </ul>
-          </article>
-        </li>
       </ol>
     </section>
   );
