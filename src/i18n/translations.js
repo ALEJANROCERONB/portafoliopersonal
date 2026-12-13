@@ -24,7 +24,7 @@ export const translations = {
       body1:
         "I'm a passionate full-stack developer specializing in Angular, React, TypeScript on the frontend and Java, Spring Boot and microservices on the backend. My journey started from a genuine curiosity about how things are built on the web — and that curiosity turned into a career shipping real products that people use every day.",
       body2:
-        "From specialized marketplaces and healthcare platforms to mobile utility apps, I thrive at the intersection of clean architecture and great user experience. I care deeply about performance, scalability, and writing code that future-me will still understand. My background in law adds something extra: analytical thinking and clear, structured communication — with clients and with teams.",
+        "From specialized marketplaces and healthcare platforms in Latin America to a hospitality platform in the Philippines and mobile utility apps, I thrive at the intersection of clean architecture and great user experience. I care deeply about performance, scalability, and writing code that future-me will still understand. My background in law adds something extra: analytical thinking and clear, structured communication — with clients and with teams.",
       stats: {
         years: "Years of Experience",
         projects: "Projects Shipped",

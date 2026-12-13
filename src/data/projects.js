@@ -71,7 +71,7 @@ export const projects = [
     tags: ["React", "Laravel", "MySQL", "Admin Dashboard", "Full-Stack"],
     category: "Hospitality Platform",
     description: [
-      "¿Qué Pasa? Social Hostel is the web platform for a social hostel aimed at backpackers, digital nomads and solo travelers. The public site presents rooms and rates, amenities, the social experience, location and direct booking links to Hostelworld, Booking.com and Airbnb.",
+      "¿Qué Pasa? Social Hostel is the web platform for a social hostel in the Philippines, aimed at backpackers, digital nomads and solo travelers. The public site presents rooms and rates, amenities, the social experience, location and direct booking links to Hostelworld, Booking.com and Airbnb.",
       "Behind the landing page there is an admin control panel, powered by a Laravel REST API and a MySQL database, where the hostel staff manage reservations — availability, guests, check-in/check-out and booking status — all from one place.",
       "The dashboard also tracks user traffic and visitor behavior, giving the owners clear metrics on how people find the hostel and which rooms convert best. The front end is a fast, fully responsive React SPA with a bold, colorful visual identity built from scratch.",
     ],

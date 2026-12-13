@@ -23,7 +23,7 @@ export const projectsEs = {
   quepasa: {
     category: "Plataforma Hotelera",
     description: [
-      "¿Qué Pasa? Social Hostel es la plataforma web de un hostal social pensado para mochileros, nómadas digitales y viajeros solos. El sitio público presenta habitaciones y tarifas, servicios, la experiencia social, la ubicación y enlaces directos de reserva a Hostelworld, Booking.com y Airbnb.",
+      "¿Qué Pasa? Social Hostel es la plataforma web de un hostal social en Filipinas, pensado para mochileros, nómadas digitales y viajeros solos. El sitio público presenta habitaciones y tarifas, servicios, la experiencia social, la ubicación y enlaces directos de reserva a Hostelworld, Booking.com y Airbnb.",
       "Detrás de la landing hay un panel de control para el administrador, construido sobre una API REST en Laravel y una base de datos MySQL, donde el equipo del hostal gestiona las reservas — disponibilidad, huéspedes, check-in/check-out y estado de cada reserva — todo desde un solo lugar.",
       "El panel también mide el tráfico de usuarios y el comportamiento de los visitantes, dando a los dueños métricas claras de cómo llegan al hostal y qué habitaciones convierten mejor. El front es una SPA en React rápida y totalmente responsiva, con una identidad visual audaz y colorida hecha desde cero.",
     ],
