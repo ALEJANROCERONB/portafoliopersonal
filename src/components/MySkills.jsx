@@ -20,6 +20,14 @@ import {
   SiAngular,
   SiTypescript,
   SiSpringboot,
+  SiRedux,
+  SiVercel,
+  SiAmazonwebservices,
+  SiDigitalocean,
+  SiDocker,
+  SiPostman,
+  SiFigma,
+  SiNextdotjs,
 } from "react-icons/si";
 import "../styles/MySkills.css";
 import Footer from "./Footer";
@@ -37,6 +45,9 @@ const skillGroups = [
       { name: "HTML5", icon: <FaHtml5 color="#E44D26" />, level: 95 },
       { name: "CSS3", icon: <FaCss3Alt color="#1572B6" />, level: 90 },
       { name: "Tailwind CSS", icon: <SiTailwindcss color="#38B2AC" />, level: 85 },
+      { name: "Next.js", icon: <SiNextdotjs color="#fff" />, level: 80 },
+      { name: "Redux", icon: <SiRedux color="#764ABC" />, level: 82 },
+      { name: "Redux Toolkit", icon: <SiRedux color="#764ABC" />, level: 80 },
     ],
   },
   {
@@ -64,6 +75,12 @@ const skillGroups = [
     key: "tools",
     skills: [
       { name: "Git", icon: <FaGitAlt color="#F1502F" />, level: 90 },
+      { name: "Docker", icon: <SiDocker color="#2496ED" />, level: 75 },
+      { name: "Figma", icon: <SiFigma color="#F24E1E" />, level: 78 },
+      { name: "Postman", icon: <SiPostman color="#FF6C37" />, level: 85 },
+      { name: "Vercel", icon: <SiVercel color="#fff" />, level: 82 },
+      { name: "AWS", icon: <SiAmazonwebservices color="#FF9900" />, level: 70 },
+      { name: "DigitalOcean", icon: <SiDigitalocean color="#0080FF" />, level: 72 },
     ],
   },
 ];
