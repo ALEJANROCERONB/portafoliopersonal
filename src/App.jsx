@@ -13,6 +13,7 @@ import ScrollExperience from "./components/ScrollExperience";
 import useScrollReveal from "./hooks/useScrollReveal";
 import useSpotlight from "./hooks/useSpotlight";
 import Experience from "./components/Experience";
+import JobMatch from "./components/JobMatch";
 import LanguageToggle from "./components/LanguageToggle";
 import { useLang } from "./i18n/LanguageContext";
 
@@ -30,6 +31,7 @@ function Home() {
       <Services />
       <Experience />
       <MySkills />
+      <JobMatch />
     </>
   );
 }

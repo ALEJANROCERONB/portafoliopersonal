@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import Footer from "../components/Footer";
 import ProjectGrid from "../components/ProjectGrid";
 import ProjectModal from "../components/ProjectModal";
@@ -11,7 +12,9 @@ const FILTERS = ["all", "web", "mobile", "fullstack"];
 
 export default function Work() {
   const { t, lang } = useLang();
-  const [selectedId, setSelectedId] = useState(null);
+  const [searchParams] = useSearchParams();
+  // /work?project=id abre directamente ese proyecto (lo usa el análisis con IA)
+  const [selectedId, setSelectedId] = useState(() => searchParams.get("project"));
   const [filter, setFilter] = useState("all");
 
   // Proyectos con los textos en el idioma actual

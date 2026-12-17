@@ -105,6 +105,64 @@ export const translations = {
       ],
     },
 
+    match: {
+      eyebrow: "AI Job Match",
+      heading1: "Does my profile",
+      heading2: "fit your role?",
+      sub: "Paste a job description and an AI model compares it with my experience, skills and projects — requirement by requirement.",
+      privacy: "Runs 100% in your browser: the text never leaves your device.",
+      placeholder: "Paste the job description here (in English or Spanish)…",
+      analyze: "Analyze with AI ✨",
+      example: "Try an example",
+      clear: "Clear",
+      again: "Analyze another role",
+      minChars: "Paste a little more text (at least 80 characters).",
+      stages: {
+        download: "Downloading the AI model (23 MB, only the first time)…",
+        profile: "Learning about my profile…",
+        analyze: "Reading the job description…",
+      },
+      verdicts: {
+        strong: "Strong match",
+        good: "Good match",
+        partial: "Partial match",
+        low: "Not my main profile",
+      },
+      verdictText: {
+        strong: "My experience covers most of what this role needs.",
+        good: "I cover the core of the role; a few points are worth talking about.",
+        partial: "I cover part of the role — here's exactly what and what not.",
+        low: "This role leans on technologies I don't use day to day. Still happy to talk!",
+      },
+      stackHave: "Stack I work with",
+      stackBasic: "Basic knowledge",
+      stackMissing: "Not in my profile",
+      requirements: "Requirement by requirement",
+      covered: "Covered",
+      partialLabel: "Partial",
+      gap: "Not in profile",
+      nice: "nice to have",
+      years: "Experience asked: {n}+ years — I have 3+ years in companies and have been building software since 2020.",
+      english: "English required — I have an advanced level (C1).",
+      ctaTitle: "Want to talk about this role?",
+      whatsapp: "WhatsApp",
+      email: "Email",
+      waMessage: "Hi Alejandro! I ran your AI Job Match ({score}%) and I'd like to talk about a role.",
+      disclaimer: "Automatic analysis — it can make mistakes. Model: all-MiniLM-L6-v2 (sentence embeddings) + a tech dictionary.",
+      error: "The AI model couldn't load. Check your connection and try again.",
+      launcher: "AI Job Match",
+      example1: `Full Stack Developer (Java + Angular)
+Requirements:
+- 3+ years of experience with Java and Spring Boot
+- Experience designing microservices and RESTful APIs
+- Strong knowledge of Angular and TypeScript
+- Experience with relational databases (PostgreSQL or MySQL)
+- Familiarity with Docker and CI/CD pipelines
+- Good communication skills and ability to work in a remote team
+- English level B2 or higher
+Nice to have: Kubernetes, AWS, Kafka`,
+    },
+
     skills: {
       eyebrow: "My Stack",
       heading: "Skills & Technologies",
@@ -147,6 +205,7 @@ export const translations = {
       skills: "My everyday toolbox 🛠",
       work: "Things I've built 🚀",
       contact: "Let's talk! ✉️",
+      match: "Paste a job, I'll check the fit 🤖",
     },
   },
 
@@ -253,6 +312,63 @@ export const translations = {
       ],
     },
 
+    match: {
+      eyebrow: "Análisis con IA",
+      heading1: "¿Encajo en",
+      heading2: "tu vacante?",
+      sub: "Pega la descripción del puesto y un modelo de IA la compara con mi experiencia, habilidades y proyectos — requisito por requisito.",
+      privacy: "Funciona 100% en tu navegador: el texto nunca sale de tu dispositivo.",
+      placeholder: "Pega aquí la descripción de la vacante (en español o inglés)…",
+      analyze: "Analizar con IA ✨",
+      example: "Probar con un ejemplo",
+      clear: "Borrar",
+      again: "Analizar otra vacante",
+      minChars: "Pega un poco más de texto (mínimo 80 caracteres).",
+      stages: {
+        download: "Descargando el modelo de IA (23 MB, solo la primera vez)…",
+        profile: "Aprendiendo sobre mi perfil…",
+        analyze: "Leyendo la vacante…",
+      },
+      verdicts: {
+        strong: "Encaje fuerte",
+        good: "Buen encaje",
+        partial: "Encaje parcial",
+        low: "No es mi perfil principal",
+      },
+      verdictText: {
+        strong: "Mi experiencia cubre la mayor parte de lo que pide el puesto.",
+        good: "Cubro lo esencial del puesto; hay algunos puntos que vale la pena conversar.",
+        partial: "Cubro una parte del puesto — aquí ves exactamente qué sí y qué no.",
+        low: "Este puesto se apoya en tecnologías que no uso a diario. ¡Igual me encantaría conversar!",
+      },
+      stackHave: "Stack que manejo",
+      stackBasic: "Conocimiento básico",
+      stackMissing: "No está en mi perfil",
+      requirements: "Requisito por requisito",
+      covered: "Cubierto",
+      partialLabel: "Parcial",
+      gap: "No está en el perfil",
+      nice: "deseable",
+      years: "Experiencia pedida: {n}+ años — tengo 3+ años en empresas y construyo software desde 2020.",
+      english: "Piden inglés — tengo nivel avanzado (C1).",
+      ctaTitle: "¿Hablamos de este puesto?",
+      whatsapp: "WhatsApp",
+      email: "Correo",
+      waMessage: "¡Hola Alejandro! Usé tu análisis con IA ({score}%) y me gustaría hablar de una vacante.",
+      disclaimer: "Análisis automático — puede equivocarse. Modelo: all-MiniLM-L6-v2 (embeddings de frases) + un diccionario técnico.",
+      error: "No se pudo cargar el modelo de IA. Revisa tu conexión e inténtalo de nuevo.",
+      launcher: "¿Encajo en tu vacante?",
+      example1: `Desarrollador Mobile Semi Senior
+Responsabilidades:
+• Desarrollar y mantener aplicaciones móviles para iOS y Android con React Native.
+• Integrar APIs REST y servicios de terceros como pasarelas de pago.
+• Implementar notificaciones push y funcionalidades en tiempo real.
+• Publicar las apps en App Store y Google Play.
+• Trabajar en equipo con diseñadores y backend.
+Requisitos: 2 años de experiencia, conocimientos de Firebase y Git.
+Deseable: Kotlin o Swift.`,
+    },
+
     skills: {
       eyebrow: "Mi stack",
       heading: "Habilidades y Tecnologías",
@@ -295,6 +411,7 @@ export const translations = {
       skills: "Mi caja de herramientas 🛠",
       work: "Cosas que he construido 🚀",
       contact: "¡Hablemos! ✉️",
+      match: "Pega una vacante y lo reviso 🤖",
     },
   },
 };
