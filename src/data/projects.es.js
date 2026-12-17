@@ -29,6 +29,15 @@ export const projectsEs = {
     ],
     note: "Proyecto comercial — el código fuente es privado.",
   },
+  "panama-erp": {
+    category: "Plataforma ERP",
+    description: [
+      "PanamaERP Pro es un ERP multiempresa para negocios en Panamá: una sola plataforma para gestionar ventas, compras, inventario, bancos y contabilidad — con los datos de cada empresa totalmente aislados.",
+      "Lo construí de punta a punta con Laravel 10 y MySQL: más de 15 módulos, entre ellos clientes y proveedores (con tipos de identificación panameños como Cédula y RUC/DV, contactos y ubicación en Google Maps), productos con categorías, bodegas, umbrales de stock y campos de impuestos/contabilidad, facturas de venta, órdenes de compra vinculadas a facturas de compra, bancos y plan de cuentas.",
+      "Destaca el control de acceso por roles con un superadministrador que crea empresas y les asigna usuarios, el cambio rápido entre empresas, listas de precios con aumentos masivos por porcentaje y una interfaz en Blade basada en componentes, con modales y validación en vivo — más de 280 commits.",
+    ],
+    note: "Proyecto comercial para un cliente — el código fuente es privado.",
+  },
   "saved-likes": {
     category: "App Móvil",
     description: [

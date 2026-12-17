@@ -7,6 +7,7 @@ function youtubeThumbnail(embedUrl) {
 const FILTER_GROUPS = {
   tiendacamion: ["fullstack", "mobile"],
   exiurg: ["fullstack", "mobile"],
+  "panama-erp": ["fullstack", "web"],
   quepasa: ["fullstack", "web"],
   "saved-likes": ["mobile"],
   ryes: ["mobile"],
@@ -55,6 +56,18 @@ export const projects = [
       "The app gives each doctor complete control — they set their own availability, service types, and pricing. Patients can filter by specialty, location, and rating to find the right doctor in seconds.",
     ],
     note: "Commercial project under active development — source code is private.",
+  },
+  {
+    id: "panama-erp",
+    title: "🧾 PanamaERP Pro",
+    tags: ["Laravel", "PHP", "MySQL", "Blade", "JavaScript", "Multi-company"],
+    category: "ERP Platform",
+    description: [
+      "PanamaERP Pro is a multi-company ERP built for businesses in Panama: one platform to manage sales, purchasing, inventory, banking and accounting — with each company's data fully isolated.",
+      "I built it end to end in Laravel 10 and MySQL: 15+ modules including clients and suppliers (with Panamanian ID types such as Cédula and RUC/DV, contacts and Google Maps location), products with categories, warehouses, stock thresholds and tax/accounting fields, sales invoices, purchase orders linked to purchase invoices, banks and a chart of accounts.",
+      "Highlights include role-based access with a super-admin who creates companies and assigns users to them, a company switcher, price lists with bulk percentage price increases, and a component-based Blade UI with modals and live validation — shipped over 280+ commits.",
+    ],
+    note: "Commercial project for a client — source code is private.",
   },
   {
     id: "quepasa",
