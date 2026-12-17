@@ -72,7 +72,7 @@ export const projectsEs = {
       "Construida con Expo para iOS y Android, incluye registro de usuarios, inicio de sesión seguro, notificaciones push de Firebase para recordar citas e integración con el backend para sincronizar datos en tiempo real.",
       "El proyecto abarcó tanto la interfaz móvil como la integración con el backend, logrando una experiencia pulida desde el primer inicio de sesión hasta el seguimiento.",
     ],
-    note: "Proyecto de empresa (ITOeste) — no disponible públicamente, el código fuente es privado.",
+    note: "Proyecto de empresa (ITOeste) — disponible en Google Play; el código fuente es privado.",
   },
   nutricionista: {
     category: "Landing Page",

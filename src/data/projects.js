@@ -147,7 +147,7 @@ export const projects = [
     id: "ryes",
     title: "🦷 Ryes",
     youtubeLink: "https://www.youtube.com/embed/HWG4GxArpPA",
-    externalLink: "https://appadvice.com/app/ryes/6736531029",
+    externalLink: "https://play.google.com/store/apps/details?id=com.ryesapp.ryesapp",
     tags: ["Expo", "React Native", "Firebase", "iOS", "Android"],
     category: "Healthcare App",
     description: [
@@ -155,7 +155,7 @@ export const projects = [
       "Built with Expo for cross-platform deployment on iOS and Android, the app features user registration, secure login, Firebase push notifications for appointment reminders, and a backend integration for real-time data sync.",
       "The project involved both the client-facing mobile UI and deep backend integration, delivering a polished experience from first login to follow-up care.",
     ],
-    note: "Company project (ITOeste) — not publicly available, source code is private.",
+    note: "Company project (ITOeste) — available on Google Play; source code is private.",
   },
   {
     id: "nutricionista",

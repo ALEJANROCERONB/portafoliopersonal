@@ -25,10 +25,10 @@ export default function ProjectModal({ project, onClose }) {
 
   const { title, category, tags, youtubeLink, imageSrc, screenshots, description, note, externalLink, githubLink } = project;
 
-  // Build media list: screenshots array > single image > youtube
+  // Galería: capturas, o la imagen única si no hay video
   const mediaList = screenshots
     ? screenshots
-    : imageSrc
+    : imageSrc && !youtubeLink
     ? [imageSrc]
     : null;
 
@@ -76,7 +76,10 @@ export default function ProjectModal({ project, onClose }) {
               allowFullScreen
             />
           </div>
-        ) : mediaList ? (
+        ) : null}
+
+        {/* Si hay video y capturas, se muestran ambos */}
+        {mediaList ? (
           <div className="project-modal-gallery">
             {/* Main image */}
             <div className="gallery-main">
