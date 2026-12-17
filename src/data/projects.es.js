@@ -59,18 +59,18 @@ export const projectsEs = {
   "saved-likes": {
     category: "App Móvil",
     description: [
-      "Saved Likes es una app que permite guardar y organizar contenido compartido desde cualquier otra app — enlaces, imágenes y publicaciones — todo en un solo lugar.",
-      "Construida con React Native Bare para acceder a capacidades nativas que Expo no permite: una Share Extension propia para iOS (en Swift), manejo de intents en Android (Java/Kotlin), notificaciones push y acceso profundo a la galería.",
-      "Desarrollada en ITOeste y publicada en Google Play Store. El resultado es una app fluida, con sensación nativa, que se integra al día a día del usuario.",
+      "Saved Likes permite guardar todo lo que te gusta — recetas, rutinas, restaurantes, decoración, ropa — en un solo lugar, sin mezclar capturas de pantalla con las fotos familiares. El usuario crea carpetas con el título y el color que quiera, guarda contenido en ellas desde cualquier app y lo encuentra después con un buscador por palabra clave. Está publicada en App Store y Google Play.",
+      "La función clave es compartir: desde Instagram, TikTok, Google Maps o el navegador, el usuario toca Compartir y envía el enlace directo a Saved Likes, que lo muestra como una tarjeta con su imagen de vista previa. También se puede compartir contenido desde Saved Likes hacia otras apps. El inicio de sesión funciona con correo y contraseña o con una cuenta de Google.",
+      "Construida con React Native Bare para acceder a capacidades nativas que Expo no permite: una Share Extension propia para iOS escrita en Swift, manejo de intents en Android para que la app aparezca en el menú de compartir del sistema, inicio de sesión con Google, notificaciones push y acceso a la galería.",
     ],
-    note: "Proyecto de empresa — disponible en algunas regiones, el código fuente es privado.",
+    note: "Proyecto de empresa (ITOeste) — disponible en App Store y Google Play; el código fuente es privado.",
   },
   ryes: {
     category: "App de Salud",
     description: [
-      "Ryes es una app para los pacientes de una clínica dental: simplifica el agendamiento de citas y da acceso personalizado al historial de tratamientos e información médica.",
-      "Construida con Expo para iOS y Android, incluye registro de usuarios, inicio de sesión seguro, notificaciones push de Firebase para recordar citas e integración con el backend para sincronizar datos en tiempo real.",
-      "El proyecto abarcó tanto la interfaz móvil como la integración con el backend, logrando una experiencia pulida desde el primer inicio de sesión hasta el seguimiento.",
+      "Ryes es la app para pacientes de Ryes, una red odontológica en Argentina que ofrece planes de ortodoncia prepagos y odontología general. Está publicada en Google Play, donde superó las 1.000 descargas.",
+      "La app se organiza en dos áreas. En Plan de Ortodoncia, el paciente ve servicios y precios, novedades y promociones, sedes, tips de cuidado y su propio plan, y puede referir a un amigo. En Odontología, encuentra especialidades y sucursales, solicita y reprograma turnos, consulta sus pagos, lee qué hacer ante una emergencia, contacta a un asesor y califica su atención.",
+      "Construida con Expo y React Native, con registro e inicio de sesión de pacientes, notificaciones push de Firebase que recuerdan los próximos turnos e integración con el backend de la clínica.",
     ],
     note: "Proyecto de empresa (ITOeste) — disponible en Google Play; el código fuente es privado.",
   },

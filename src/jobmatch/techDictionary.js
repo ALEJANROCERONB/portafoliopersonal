@@ -44,7 +44,7 @@ export const TECH = [
   { id: "rest", label: "REST APIs", aliases: ["restful", "rest api", "rest apis", "api rest", "apis rest", "apis", "api"], level: "strong", evidence: ["tiendacamion", "exiurg"] },
   { id: "graphql", label: "GraphQL", aliases: ["graphql"], level: "basic" },
   { id: "websockets", label: "WebSockets", aliases: ["websocket", "websockets", "socket.io", "tiempo real", "real-time", "real time"], level: "strong", evidence: ["navmi-car", "tiendacamion", "job:itoeste"] },
-  { id: "auth", label: "Auth (JWT / OAuth)", labelEs: "Autenticación (JWT / OAuth)", aliases: ["jwt", "oauth", "oauth2", "sanctum", "passport", "autenticación", "authentication"], level: "strong", evidence: ["job:itoeste", "panama-erp"] },
+  { id: "auth", label: "Auth (JWT / OAuth)", labelEs: "Autenticación (JWT / OAuth)", aliases: ["google sign-in", "google login", "social login", "inicio de sesion con google", "jwt", "oauth", "oauth2", "sanctum", "passport", "autenticación", "authentication"], level: "strong", evidence: ["saved-likes", "job:itoeste", "panama-erp"] },
   { id: "python", label: "Python", aliases: ["python"], level: "basic" },
   { id: "dotnet", label: ".NET / C#", aliases: [".net", "dotnet", "c#", "asp.net"], level: "none" },
   { id: "go", label: "Go", aliases: ["golang"], level: "none" },
