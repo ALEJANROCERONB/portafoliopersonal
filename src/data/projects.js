@@ -40,9 +40,9 @@ export const projects = [
   {
     id: "exiurg",
     title: "🏥 EXIURG",
-    imageSrc: "/images/exiurg.png",
+    imageSrc: "/images/exiurg-web.jpg",
     screenshots: [
-      "/images/exiurg.png",
+      "/images/exiurg-web.jpg",
       "/images/exiurg-7.jpg",
       "/images/exiurg-6.jpg",
       "/images/exiurg-8.jpg",
