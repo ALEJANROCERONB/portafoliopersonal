@@ -20,7 +20,7 @@ export const TECH = [
   { id: "redux", label: "Redux", aliases: ["redux", "redux toolkit", "rtk"], level: "strong" },
   { id: "vite", label: "Vite", aliases: ["vite"], level: "strong", evidence: ["expense-tracker", "pomodoro-pro"] },
   { id: "bootstrap", label: "Bootstrap", aliases: ["bootstrap"], level: "basic" },
-  { id: "vue", label: "Vue", aliases: ["vue", "vue.js", "vuejs", "nuxt", "nuxt.js"], level: "none" },
+  { id: "vue", label: "Vue", aliases: ["vue", "vue.js", "vuejs", "vue 3", "nuxt", "nuxt.js"], level: "basic", evidence: ["cv-match"] },
   { id: "svelte", label: "Svelte", aliases: ["svelte", "sveltekit"], level: "none" },
 
   // ── Mobile ──

@@ -2,6 +2,15 @@
 // Si un proyecto no aparece aquí, se muestra en inglés.
 
 export const projectsEs = {
+  "cv-match": {
+    category: "App Web",
+    description: [
+      "CV Match compara tu hoja de vida con una oferta de trabajo y calcula qué tan compatibles son. Subes tu CV (PDF, DOCX o TXT), pegas la oferta y la app te guía en cuatro pasos: CV y oferta, requisitos detectados, preguntas y resultado.",
+      "Lee archivos PDF y Word en el navegador (pdf.js y mammoth), detecta las habilidades que pide la oferta con un diccionario de habilidades y sinónimos, marca cada una como obligatoria o deseable según su sección y reconoce los años de experiencia y el nivel de idioma que se piden. Solo pregunta por lo que el CV no deja claro.",
+      "El puntaje final da doble peso a lo obligatorio, muestra el resultado solo con el CV frente al resultado con tus respuestas y da recomendaciones concretas, como palabras clave para pasar los filtros ATS. Hecho con Vue 3 y TypeScript, con toda la lógica de comparación en TypeScript puro, sin depender del framework. Todo corre en el navegador: el CV nunca llega a un servidor.",
+    ],
+    note: "Proyecto independiente — código abierto.",
+  },
   tiendacamion: {
     category: "Plataforma Full-Stack",
     description: [

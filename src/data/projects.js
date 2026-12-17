@@ -91,6 +91,21 @@ export const projects = [
     note: "Commercial project — source code is private.",
   },
   {
+    id: "cv-match",
+    title: "🎯 CV Match",
+    imageSrc: "/images/cv-match.jpg",
+    externalLink: "https://cv-match-zeta-eight.vercel.app/",
+    githubLink: "https://github.com/ALEJANROCERONB/cv-match",
+    tags: ["Vue 3", "TypeScript", "Vite", "PDF.js", "Job Matching"],
+    category: "Web App",
+    description: [
+      "CV Match compares your résumé with a job offer and calculates how compatible they are. You upload your CV (PDF, DOCX or TXT), paste the offer, and the app walks you through four steps: CV and offer, detected requirements, questions and result.",
+      "It reads PDF and Word files in the browser (pdf.js and mammoth), detects the skills the offer asks for with a dictionary of skills and synonyms, marks each one as required or nice-to-have depending on its section, and picks up the years of experience and language level requested. It only asks about what the CV doesn't make clear.",
+      "The final score weighs required items double, shows the score from the CV alone versus with your answers, and gives concrete recommendations such as keywords to add for ATS filters. Built with Vue 3 and TypeScript, with all the matching logic in pure, framework-free TypeScript. Everything runs in the browser: the CV never reaches a server.",
+    ],
+    note: "Independent project — open source.",
+  },
+  {
     id: "saved-likes",
     title: "📱 Saved Likes",
     youtubeLink: "https://www.youtube.com/embed/1GP8WDd6388",
