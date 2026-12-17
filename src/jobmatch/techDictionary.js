@@ -9,7 +9,7 @@
 
 export const TECH = [
   // ── Frontend ──
-  { id: "angular", label: "Angular", aliases: ["angular", "angularjs", "angular js"], level: "strong" },
+  { id: "angular", label: "Angular", aliases: ["angular", "angularjs", "angular js"], level: "none" },
   { id: "react", label: "React", aliases: ["react", "reactjs", "react js", "react.js"], level: "strong", evidence: ["quepasa", "expense-tracker", "nutricionista"] },
   { id: "typescript", label: "TypeScript", aliases: ["typescript", "ts"], level: "strong" },
   { id: "javascript", label: "JavaScript", aliases: ["javascript", "js", "es6", "ecmascript", "vanilla js"], level: "strong", evidence: ["panama-erp", "devtools-hub"] },
@@ -24,7 +24,7 @@ export const TECH = [
   { id: "svelte", label: "Svelte", aliases: ["svelte", "sveltekit"], level: "none" },
 
   // ── Mobile ──
-  { id: "reactnative", label: "React Native", aliases: ["react native", "react-native"], level: "strong", evidence: ["tiendacamion", "exiurg", "saved-likes"] },
+  { id: "reactnative", label: "React Native", aliases: ["react native", "react-native"], level: "strong", evidence: ["tiendacamion", "exiurg", "navmi-car", "saved-likes"] },
   { id: "expo", label: "Expo", aliases: ["expo"], level: "strong", evidence: ["ryes"] },
   { id: "ios", label: "iOS", aliases: ["ios", "app store"], level: "strong", evidence: ["saved-likes", "ryes"] },
   { id: "android", label: "Android", aliases: ["android", "google play", "play store"], level: "strong", evidence: ["saved-likes", "ryes"] },
@@ -34,16 +34,16 @@ export const TECH = [
   { id: "push", label: "Push notifications", labelEs: "Notificaciones push", aliases: ["push notifications", "notificaciones push", "fcm", "apns"], level: "strong", evidence: ["exiurg", "ryes"] },
 
   // ── Backend ──
-  { id: "java", label: "Java", aliases: ["java"], level: "strong" },
-  { id: "spring", label: "Spring Boot", aliases: ["spring boot", "springboot", "spring", "spring framework", "spring cloud"], level: "strong" },
-  { id: "microservices", label: "Microservices", labelEs: "Microservicios", aliases: ["microservices", "microservice", "microservicios", "microservicio", "micro servicios"], level: "strong" },
+  { id: "java", label: "Java", aliases: ["java"], level: "none" },
+  { id: "spring", label: "Spring Boot", aliases: ["spring boot", "springboot", "spring", "spring framework", "spring cloud"], level: "none" },
+  { id: "microservices", label: "Microservices", labelEs: "Microservicios", aliases: ["microservices", "microservice", "microservicios", "microservicio", "micro servicios"], level: "none" },
   { id: "laravel", label: "Laravel", aliases: ["laravel", "eloquent", "blade"], level: "strong", evidence: ["tiendacamion", "exiurg", "panama-erp", "quepasa"] },
   { id: "php", label: "PHP", aliases: ["php"], level: "strong", evidence: ["panama-erp", "tiendacamion"] },
   { id: "node", label: "Node.js", aliases: ["node", "node.js", "nodejs"], level: "strong" },
   { id: "express", label: "Express", aliases: ["express.js", "expressjs", "express js"], level: "strong" },
   { id: "rest", label: "REST APIs", aliases: ["restful", "rest api", "rest apis", "api rest", "apis rest", "apis", "api"], level: "strong", evidence: ["tiendacamion", "exiurg"] },
   { id: "graphql", label: "GraphQL", aliases: ["graphql"], level: "basic" },
-  { id: "websockets", label: "WebSockets", aliases: ["websocket", "websockets", "socket.io", "tiempo real", "real-time", "real time"], level: "strong", evidence: ["tiendacamion", "job:itoeste"] },
+  { id: "websockets", label: "WebSockets", aliases: ["websocket", "websockets", "socket.io", "tiempo real", "real-time", "real time"], level: "strong", evidence: ["navmi-car", "tiendacamion", "job:itoeste"] },
   { id: "auth", label: "Auth (JWT / OAuth)", labelEs: "Autenticación (JWT / OAuth)", aliases: ["jwt", "oauth", "oauth2", "sanctum", "passport", "autenticación", "authentication"], level: "strong", evidence: ["job:itoeste", "panama-erp"] },
   { id: "python", label: "Python", aliases: ["python"], level: "basic" },
   { id: "dotnet", label: ".NET / C#", aliases: [".net", "dotnet", "c#", "asp.net"], level: "none" },
@@ -73,11 +73,13 @@ export const TECH = [
   { id: "digitalocean", label: "DigitalOcean", aliases: ["digitalocean", "digital ocean"], level: "strong" },
   { id: "vercel", label: "Vercel", aliases: ["vercel", "netlify"], level: "strong", evidence: ["nutricionista", "expense-tracker"] },
   { id: "azure", label: "Azure", aliases: ["azure"], level: "none" },
-  { id: "gcp", label: "Google Cloud", aliases: ["gcp", "google cloud"], level: "none" },
+  { id: "gcp", label: "Google Cloud", aliases: ["gcp", "google cloud"], level: "basic" },
   { id: "terraform", label: "Terraform", aliases: ["terraform", "infrastructure as code"], level: "none" },
+  { id: "agile", label: "Agile (Scrum / Kanban)", labelEs: "Metodologías ágiles (Scrum / Kanban)", aliases: ["agile", "scrum", "kanban", "metodologias agiles", "metodologia agil", "sprint planning", "sprints"], level: "strong", evidence: ["job:itoeste"] },
+  { id: "security", label: "Security (OWASP)", labelEs: "Seguridad (OWASP)", aliases: ["owasp", "secure coding", "seguridad informatica", "web security"], level: "strong" },
   { id: "figma", label: "Figma", aliases: ["figma"], level: "strong" },
   { id: "postman", label: "Postman", aliases: ["postman"], level: "strong" },
-  { id: "testing", label: "Automated testing", labelEs: "Pruebas automatizadas", aliases: ["jest", "junit", "cypress", "playwright", "unit testing", "pruebas unitarias", "tdd", "testing"], level: "none" },
+  { id: "testing", label: "Automated testing", labelEs: "Pruebas automatizadas", aliases: ["jest", "junit", "cypress", "playwright", "unit testing", "pruebas unitarias", "tdd", "testing"], level: "basic" },
   // ── Otras áreas (no están en tu perfil) ──
   { id: "ml", label: "Machine Learning", aliases: ["machine learning", "deep learning", "tensorflow", "pytorch", "scikit-learn", "aprendizaje automatico", "llm", "nlp"], level: "none" },
   { id: "data", label: "Data engineering", labelEs: "Ingeniería de datos", aliases: ["pandas", "numpy", "spark", "hadoop", "airflow", "data science", "ciencia de datos", "etl", "data warehouse"], level: "none" },
@@ -85,9 +87,9 @@ export const TECH = [
   { id: "erpsaas", label: "SAP / Salesforce", aliases: ["sap", "salesforce", "abap"], level: "none" },
   { id: "cpp", label: "C / C++ / Rust", aliases: ["c++", "rust", "embedded", "embebidos"], level: "none" },
   { id: "games", label: "Unity / Unreal", aliases: ["unity", "unreal", "game engine"], level: "none" },
-  { id: "wordpress", label: "WordPress", aliases: ["wordpress", "woocommerce", "shopify"], level: "none" },
+  { id: "wordpress", label: "WordPress / Shopify", aliases: ["wordpress", "woocommerce", "shopify"], level: "strong", evidence: ["job:pistilo"] },
 
-  { id: "maps", label: "Google Maps / GPS", labelEs: "Google Maps / GPS", aliases: ["google maps", "gps", "geolocalización", "geolocation"], level: "strong", evidence: ["tiendacamion", "panama-erp"] },
+  { id: "maps", label: "Google Maps / GPS", labelEs: "Google Maps / GPS", aliases: ["google maps", "gps", "geolocalización", "geolocation"], level: "strong", evidence: ["navmi-car", "tiendacamion", "panama-erp"] },
   { id: "payments", label: "Payment gateways", labelEs: "Pasarelas de pago", aliases: ["stripe", "mercadopago", "mercado pago", "pasarela de pago", "pasarelas de pago", "payment gateway", "payment gateways", "pagos en linea"], level: "strong", evidence: ["job:itoeste"] },
 ];
 

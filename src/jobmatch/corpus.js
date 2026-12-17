@@ -9,10 +9,10 @@ import { translations } from "../i18n/translations.js";
 
 // Capacidades que no salen literalmente en los textos del sitio (EN + ES)
 const EXTRA = [
-  ["Builds backend services and REST APIs with Java and Spring Boot using a microservices architecture.", "skill:spring"],
-  ["Desarrolla servicios backend y APIs REST con Java y Spring Boot usando arquitectura de microservicios.", "skill:spring"],
-  ["Builds frontend applications with Angular and TypeScript.", "skill:angular"],
-  ["Desarrolla aplicaciones frontend con Angular y TypeScript.", "skill:angular"],
+  ["Builds backend services and REST APIs with Laravel, PHP and Node.js.", "job:itoeste"],
+  ["Desarrolla servicios backend y APIs REST con Laravel, PHP y Node.js.", "job:itoeste"],
+  ["Builds frontend applications with React, TypeScript and Redux.", "skill:react"],
+  ["Desarrolla aplicaciones frontend con React, TypeScript y Redux.", "skill:react"],
   ["Builds modern single page applications with React, Next.js and Redux.", "skill:react"],
   ["Develops end-to-end full-stack products: frontend, backend, database and deployment.", "job:itoeste"],
   ["Desarrolla productos full-stack de punta a punta: frontend, backend, base de datos y despliegue.", "job:itoeste"],
@@ -37,7 +37,13 @@ const EXTRA = [
   ["Builds admin dashboards and internal tools for operations teams.", "quepasa"],
   ["Integrates third-party services: payment gateways, maps, SMS, email and government APIs.", "job:itoeste"],
   ["Integra servicios de terceros: pasarelas de pago, mapas, SMS, correo y APIs gubernamentales.", "job:itoeste"],
-  ["Bilingual: native Spanish and advanced English (C1).", "about"],
+  ["Bilingual: native Spanish and upper-intermediate English (B2).", "about"],
+  ["Works in Agile teams with Scrum and Kanban: sprint planning, prioritization and requirements with the product manager.", "job:itoeste"],
+  ["Trabaja en equipos ágiles con Scrum y Kanban: planificación de sprints, priorización y requerimientos con el product manager.", "job:itoeste"],
+  ["Reviews AI-generated code for correctness, security and performance, and applies OWASP Top 10 security practices.", "about"],
+  ["Revisa código generado por IA en corrección, seguridad y rendimiento, y aplica buenas prácticas de seguridad OWASP Top 10.", "about"],
+  ["Managed an e-commerce store on Shopify and WordPress: products, orders, payment gateways and shipping.", "job:pistilo"],
+  ["Administró una tienda e-commerce en Shopify y WordPress: productos, pedidos, pasarelas de pago y envíos.", "job:pistilo"],
   ["Works in teams with designers, frontend and backend developers using Git and code reviews.", "job:itoeste"],
   ["Trabaja en equipo con diseñadores y desarrolladores frontend y backend usando Git y revisiones de código.", "job:itoeste"],
   ["Builds features end to end, from the database schema and API to a polished user interface.", "job:itoeste"],
@@ -61,7 +67,8 @@ export function buildCorpus() {
 
   for (const lang of ["en", "es"]) {
     const exp = translations[lang].experience.jobs;
-    exp.forEach((job, i) => job.points.forEach((pt) => add(pt, i === 0 ? "job:itoeste" : "job:freelance")));
+    const refs = ["job:itoeste", "job:freelance", "job:pistilo"];
+    exp.forEach((job, i) => job.points.forEach((pt) => add(pt, refs[i] ?? "about")));
     translations[lang].services.items.forEach((s) => add(s.desc, "services"));
   }
 
@@ -71,7 +78,7 @@ export function buildCorpus() {
 
 // Nombre visible de una referencia de evidencia
 export function refLabel(ref) {
-  if (ref.startsWith("job:")) return ref === "job:itoeste" ? "IT Oeste" : "Freelance";
+  if (ref.startsWith("job:")) return { "job:itoeste": "IT Oeste", "job:freelance": "Freelance", "job:pistilo": "Pistilo (e-commerce)" }[ref] ?? null;
   if (ref.startsWith("skill:")) return null; // capacidad general, sin proyecto concreto
   if (ref === "about" || ref === "services") return null;
   const p = projects.find((x) => x.id === ref);

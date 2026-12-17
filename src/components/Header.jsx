@@ -71,14 +71,14 @@ const Header = () => {
             onClick={e => { e.preventDefault(); window.history.pushState({}, '', '/contact'); window.dispatchEvent(new PopStateEvent('popstate')); }}>
             {t("hero.ctaContact")}
           </a>
-          <a href="/cv-alejandro-ceron.html" target="_blank" rel="noopener noreferrer" className="hero-cta hero-cta--cv">
+          <a href={t("hero.cvFile")} target="_blank" rel="noopener noreferrer" className="hero-cta hero-cta--cv">
             {t("hero.ctaCv")}
           </a>
         </div>
 
         {/* Stack pills */}
         <div className="hero-stack">
-          {["Angular", "React", "TypeScript", "Java", "Spring Boot", "React Native"].map(t => (
+          {["React", "React Native", "TypeScript", "Redux", "Laravel", "MySQL"].map(t => (
             <span key={t} className="hero-stack-pill">{t}</span>
           ))}
         </div>

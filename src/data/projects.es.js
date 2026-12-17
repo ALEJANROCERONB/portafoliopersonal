@@ -2,6 +2,15 @@
 // Si un proyecto no aparece aquí, se muestra en inglés.
 
 export const projectsEs = {
+  "navmi-car": {
+    category: "App de Vehículo Conectado",
+    description: [
+      "NAVmi Car es la app de vehículo conectado de NAVSAT, empresa de rastreo GPS de flotas en Costa Rica. Permite a dueños de vehículos particulares — y a su familia — controlar su carro desde el celular, con versiones en App Store y Google Play.",
+      "Trabajé en la app móvil en React Native: ubicación del vehículo en vivo sobre el mapa, historial de viajes con ruta, duración, distancia y combustible consumido, y un panel con el estado del carro leído de su computadora — kilometraje, voltaje de batería, nivel de combustible, RPM y velocidad.",
+      "Incluye además bloqueo remoto del encendido y control de puertas, puntuación de hábitos de conducción, alertas configurables de averías del motor y actividad del vehículo, y un selector para manejar varios vehículos. Los datos en vivo llegan por APIs REST y WebSockets, y participé en las publicaciones para iOS y Android.",
+    ],
+    note: "Proyecto de empresa (IT Oeste) para NAVSAT — trabajé en la app móvil; el código fuente es privado.",
+  },
   "cv-match": {
     category: "App Web",
     description: [

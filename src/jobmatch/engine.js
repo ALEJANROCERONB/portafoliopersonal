@@ -13,7 +13,7 @@ export const SIM_COVERED = 0.5;
 export const SIM_PARTIAL = 0.4;
 const SIM_RELEVANT = 0.25; // por debajo, la frase no tiene que ver con trabajo técnico
 
-const PROFILE_YEARS = 3; // "3+ años" en el sitio (freelance desde 2020)
+const PROFILE_YEARS = 3; // casi 4 años de experiencia (desde nov 2021)
 const levelValue = { strong: 1, basic: 0.5, none: 0 };
 
 const strip = (s) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
@@ -139,9 +139,10 @@ export async function analyzeJob(text, { embed, corpus, corpusVectors }) {
     let evidenceText = null;
 
     if (ENGLISH.test(norm) && reqTechs.length === 0) {
-      // Inglés: el perfil declara inglés avanzado (C1)
-      value = 1;
-      evidenceText = "English C1";
+      // Inglés: el perfil declara B2 (intermedio alto)
+      // Si piden C1/C2, "fluido" o nativo, B2 cubre solo en parte
+      value = /\b(c1|c2|fluent|fluido|fluida|fluency|native|nativo|bilingual|bilingue|advanced|avanzado)\b/.test(norm) ? 0.5 : 1;
+      evidenceText = "English B2";
     } else if (reqTechs.length) {
       // Si el requisito nombra tecnologías, manda el diccionario (es exacto)
       // "Java o Kotlin" / "deseable": basta con la mejor opción; "Java y Spring": promedio

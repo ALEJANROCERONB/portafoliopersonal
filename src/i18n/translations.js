@@ -8,13 +8,14 @@ export const translations = {
 
     hero: {
       badge: "Available for new projects",
-      roles: ["Full-Stack Developer", "Angular & React Developer", "Java & Spring Boot Developer", "Mobile Developer"],
+      roles: ["Full-Stack Developer", "React & React Native Developer", "Laravel Developer", "Mobile Developer"],
       roleLabel: "Full-Stack & Mobile Developer",
       desc1: "I build web platforms, mobile apps, and backend systems",
       desc2: "that solve real problems — from Colombia to the world.",
       ctaWork: "View my work",
       ctaContact: "Get in touch",
       ctaCv: "Download CV ↓",
+      cvFile: "/cv/Alejandro-Ceron-CV-EN.pdf",
     },
 
     about: {
@@ -22,7 +23,7 @@ export const translations = {
       heading1: "Turning ideas into",
       heading2: "real products",
       body1:
-        "I'm a passionate full-stack developer specializing in Angular, React, TypeScript on the frontend and Java, Spring Boot and microservices on the backend. My journey started from a genuine curiosity about how things are built on the web — and that curiosity turned into a career shipping real products that people use every day.",
+        "I'm a passionate full-stack developer specializing in React, React Native, TypeScript and Redux on the frontend and mobile, and Laravel, PHP and MySQL on the backend. My journey started from a genuine curiosity about how things are built on the web — and that curiosity turned into a career shipping real products that people use every day.",
       body2:
         "From specialized marketplaces and healthcare platforms in Latin America to a hospitality platform in the Philippines and mobile utility apps, I thrive at the intersection of clean architecture and great user experience. I care deeply about performance, scalability, and writing code that future-me will still understand. My background in law adds something extra: analytical thinking and clear, structured communication — with clients and with teams.",
       stats: {
@@ -34,7 +35,7 @@ export const translations = {
       highlights: [
         "Full-stack web & mobile development",
         "Bilingual — English & Spanish",
-        "Angular, React, TypeScript, Java & Spring Boot",
+        "React, React Native, TypeScript & Laravel",
         "Open to remote opportunities worldwide",
       ],
     },
@@ -48,7 +49,7 @@ export const translations = {
       items: [
         {
           title: "Web Development",
-          desc: "Modern, responsive web apps from landing pages to complex admin dashboards. I build frontends with Angular and React and back them with solid APIs — clean code, great performance, and built to scale.",
+          desc: "Modern, responsive web apps from landing pages to complex admin dashboards. I build frontends with React and Next.js and back them with solid APIs — clean code, great performance, and built to scale.",
         },
         {
           title: "Mobile Apps",
@@ -56,7 +57,7 @@ export const translations = {
         },
         {
           title: "API & Backend",
-          desc: "Robust REST APIs and microservices with Java & Spring Boot, Laravel, and Node.js — clean data modeling, role-based auth, and real-time capabilities. I design backends that handle traffic spikes, complex business logic, and third-party integrations.",
+          desc: "Robust REST APIs with Laravel, PHP and Node.js — clean data modeling, role-based auth, and real-time capabilities. I design backends that handle traffic spikes, complex business logic, and third-party integrations.",
         },
         {
           title: "Database Design",
@@ -80,26 +81,36 @@ export const translations = {
       present: "Present",
       jobs: [
         {
-          role: "Full-Stack Developer",
+          role: "Full-Stack & Mobile Developer",
           company: "IT Oeste · Argentina (Remote)",
-          period: "Jan 2024 — Present",
+          period: "Feb 2024 — Present",
           current: true,
           points: [
-            "Built cross-platform mobile apps (iOS & Android) with React Native and Expo for clients in Argentina, Mexico and Latin America.",
-            "Designed scalable REST APIs with Laravel and MySQL: complex business logic, multi-tenant data and auth flows (JWT, Sanctum).",
-            "Led TiendaCamion end to end — a logistics marketplace with mobile app, REST backend and web platform.",
-            "Built EXIURG, a telemedicine platform with credential verification against Mexico's national SEP registry.",
-            "Real-time features: in-app chat, push notifications, GPS tracking and WebSockets; production deploys on Linux VPS with Nginx and SSL.",
+            "Tienda Camión: built a React Native (Expo) app, a React landing page and a Laravel + MySQL REST backend from scratch to production, published on the App Store and Google Play.",
+            "Redux Toolkit state, Firebase push notifications, in-app messaging and a back office where the client updates content without developer support; faster screens with pagination, DB indexes, caching and React.memo.",
+            "Navsat: real-time fleet tracking in React Native with live GPS, maps, REST APIs and WebSockets for vehicle status and alerts.",
+            "PanamaERP Pro: multi-company ERP in Laravel 10, MySQL and Blade — 15+ modules, isolated data per company and role-based access, over 280+ commits.",
+            "EXIURG: full stack for a medical urgencies platform in Mexico — Laravel API, MySQL, React Native + TypeScript app and doctor verification against the SEP national registry.",
+            "App Store and Google Play releases with Expo EAS, root-cause debugging in production, and sprint planning with the product manager in Scrum and Kanban.",
           ],
         },
         {
-          role: "Freelance Developer",
-          company: "Independent · Colombia",
-          period: "2020 — 2023",
+          role: "Full-Stack Developer",
+          company: "Freelance (Remote)",
+          period: "Feb 2023 — Feb 2024",
           points: [
-            "Delivered mobile apps with Flutter and React Native for small and medium businesses.",
-            "Built landing pages, e-commerce prototypes and custom CMS solutions with PHP, MySQL and JavaScript.",
-            "Owned the full lifecycle: requirements, design, development, deployment and client training.",
+            "Delivered web and mobile solutions for clients with React, Laravel and MySQL, including REST API integrations.",
+            "Handled UI/UX decisions independently, from wireframe to production, and deployed sites to Vercel.",
+          ],
+        },
+        {
+          role: "E-commerce Administrator",
+          company: "Pistilo Eco Fashion Store (Remote)",
+          period: "Nov 2021 — Jan 2024",
+          points: [
+            "Managed the online store on Shopify and WordPress: products, collections and store pages.",
+            "Processed and tracked customer orders from purchase to delivery.",
+            "Configured payment gateways and shipping options and rates.",
           ],
         },
       ],
@@ -142,8 +153,8 @@ export const translations = {
       partialLabel: "Partial",
       gap: "Not in profile",
       nice: "nice to have",
-      years: "Experience asked: {n}+ years — I have 3+ years in companies and have been building software since 2020.",
-      english: "English required — I have an advanced level (C1).",
+      years: "Experience asked: {n}+ years — I have almost 4 years of professional experience (since 2021).",
+      english: "English required — I have an upper-intermediate level (B2).",
       ctaTitle: "Want to talk about this role?",
       whatsapp: "WhatsApp",
       email: "Email",
@@ -151,11 +162,11 @@ export const translations = {
       disclaimer: "Automatic analysis — it can make mistakes. Model: all-MiniLM-L6-v2 (sentence embeddings) + a tech dictionary.",
       error: "The AI model couldn't load. Check your connection and try again.",
       launcher: "AI Job Match",
-      example1: `Full Stack Developer (Java + Angular)
+      example1: `Full Stack Developer (React + Laravel)
 Requirements:
-- 3+ years of experience with Java and Spring Boot
-- Experience designing microservices and RESTful APIs
-- Strong knowledge of Angular and TypeScript
+- 3+ years of experience with React and TypeScript
+- Experience building RESTful APIs with Laravel or Node.js
+- Strong knowledge of Redux and responsive design
 - Experience with relational databases (PostgreSQL or MySQL)
 - Familiarity with Docker and CI/CD pipelines
 - Good communication skills and ability to work in a remote team
@@ -215,13 +226,14 @@ Nice to have: Kubernetes, AWS, Kafka`,
 
     hero: {
       badge: "Disponible para nuevos proyectos",
-      roles: ["Desarrollador Full-Stack", "Desarrollador Angular & React", "Desarrollador Java & Spring Boot", "Desarrollador Mobile"],
+      roles: ["Desarrollador Full-Stack", "Desarrollador React & React Native", "Desarrollador Laravel", "Desarrollador Mobile"],
       roleLabel: "Desarrollador Full-Stack & Mobile",
       desc1: "Construyo plataformas web, apps móviles y sistemas backend",
       desc2: "que resuelven problemas reales — desde Colombia para el mundo.",
       ctaWork: "Ver mis proyectos",
       ctaContact: "Contáctame",
       ctaCv: "Descargar CV ↓",
+      cvFile: "/cv/Alejandro-Ceron-CV-ES.pdf",
     },
 
     about: {
@@ -229,7 +241,7 @@ Nice to have: Kubernetes, AWS, Kafka`,
       heading1: "Convierto ideas en",
       heading2: "productos reales",
       body1:
-        "Soy un desarrollador full-stack apasionado, especializado en Angular, React y TypeScript en el frontend, y en Java, Spring Boot y microservicios en el backend. Todo empezó con una curiosidad genuina por saber cómo se construye la web, y esa curiosidad se convirtió en una carrera lanzando productos reales que la gente usa todos los días.",
+        "Soy un desarrollador full-stack apasionado, especializado en React, React Native, TypeScript y Redux en el frontend y móvil, y en Laravel, PHP y MySQL en el backend. Todo empezó con una curiosidad genuina por saber cómo se construye la web, y esa curiosidad se convirtió en una carrera lanzando productos reales que la gente usa todos los días.",
       body2:
         "Desde marketplaces especializados y plataformas de salud en Latinoamérica hasta una plataforma hotelera en Filipinas y apps móviles utilitarias, disfruto trabajar donde se unen una arquitectura limpia y una gran experiencia de usuario. Me importan el rendimiento, la escalabilidad y escribir código que mi yo del futuro siga entendiendo. Mi formación en derecho me suma algo más: pensamiento analítico y una comunicación clara y estructurada, tanto con clientes como con equipos.",
       stats: {
@@ -241,7 +253,7 @@ Nice to have: Kubernetes, AWS, Kafka`,
       highlights: [
         "Desarrollo full-stack web y móvil",
         "Bilingüe — inglés y español",
-        "Angular, React, TypeScript, Java y Spring Boot",
+        "React, React Native, TypeScript y Laravel",
         "Abierto a oportunidades remotas en todo el mundo",
       ],
     },
@@ -255,7 +267,7 @@ Nice to have: Kubernetes, AWS, Kafka`,
       items: [
         {
           title: "Desarrollo Web",
-          desc: "Aplicaciones web modernas y responsivas, desde landing pages hasta paneles administrativos complejos. Construyo frontends con Angular y React respaldados por APIs sólidas — código limpio, gran rendimiento y listo para escalar.",
+          desc: "Aplicaciones web modernas y responsivas, desde landing pages hasta paneles administrativos complejos. Construyo frontends con React y Next.js respaldados por APIs sólidas — código limpio, gran rendimiento y listo para escalar.",
         },
         {
           title: "Apps Móviles",
@@ -263,7 +275,7 @@ Nice to have: Kubernetes, AWS, Kafka`,
         },
         {
           title: "APIs y Backend",
-          desc: "APIs REST y microservicios robustos con Java y Spring Boot, Laravel y Node.js — modelado de datos limpio, autenticación por roles y funciones en tiempo real. Diseño backends que soportan picos de tráfico, lógica de negocio compleja e integraciones con terceros.",
+          desc: "APIs REST robustas con Laravel, PHP y Node.js — modelado de datos limpio, autenticación por roles y funciones en tiempo real. Diseño backends que soportan picos de tráfico, lógica de negocio compleja e integraciones con terceros.",
         },
         {
           title: "Diseño de Bases de Datos",
@@ -287,26 +299,36 @@ Nice to have: Kubernetes, AWS, Kafka`,
       present: "Actualidad",
       jobs: [
         {
-          role: "Desarrollador Full-Stack",
+          role: "Desarrollador Full Stack y Móvil",
           company: "IT Oeste · Argentina (Remoto)",
-          period: "Ene 2024 — Actualidad",
+          period: "Feb 2024 — Actualidad",
           current: true,
           points: [
-            "Desarrollé apps móviles multiplataforma (iOS y Android) con React Native y Expo para clientes de Argentina, México y Latinoamérica.",
-            "Diseñé APIs REST escalables con Laravel y MySQL: lógica de negocio compleja, datos multi-tenant y flujos de autenticación (JWT, Sanctum).",
-            "Lideré TiendaCamion de punta a punta — un marketplace de logística con app móvil, backend REST y plataforma web.",
-            "Construí EXIURG, una plataforma de telemedicina con verificación de credenciales contra el registro nacional SEP de México.",
-            "Funciones en tiempo real: chat, notificaciones push, rastreo GPS y WebSockets; despliegues en producción sobre VPS Linux con Nginx y SSL.",
+            "Tienda Camión: desarrollé desde cero hasta producción una app en React Native (Expo), una landing en React y un backend REST en Laravel + MySQL, publicados en App Store y Google Play.",
+            "Estado global con Redux Toolkit, notificaciones push con Firebase, mensajería en la app y un back office donde el cliente actualiza el contenido sin depender de un desarrollador; mejor rendimiento con paginación, índices, caché y React.memo.",
+            "Navsat: rastreo de flotas en tiempo real en React Native con GPS en vivo, mapas, APIs REST y WebSockets para estado de vehículos y alertas.",
+            "PanamaERP Pro: ERP multiempresa en Laravel 10, MySQL y Blade — más de 15 módulos, datos aislados por empresa y acceso por roles, en más de 280 commits.",
+            "EXIURG: todo el stack de una plataforma de urgencias médicas en México — API en Laravel, MySQL, app en React Native + TypeScript y verificación de médicos contra el registro nacional de la SEP.",
+            "Publicaciones en App Store y Google Play con Expo EAS, depuración de errores en producción hasta su causa raíz y planificación de sprints con el product manager en Scrum y Kanban.",
           ],
         },
         {
-          role: "Desarrollador Freelance",
-          company: "Independiente · Colombia",
-          period: "2020 — 2023",
+          role: "Desarrollador Full Stack",
+          company: "Freelance (Remoto)",
+          period: "Feb 2023 — Feb 2024",
           points: [
-            "Entregué apps móviles con Flutter y React Native para pequeñas y medianas empresas.",
-            "Construí landing pages, prototipos de e-commerce y CMS a medida con PHP, MySQL y JavaScript.",
-            "Me encargué del ciclo completo: requisitos, diseño, desarrollo, despliegue y capacitación al cliente.",
+            "Entregué soluciones web y móviles para clientes con React, Laravel y MySQL, incluyendo integraciones con APIs REST.",
+            "Tomé las decisiones de UI/UX de forma independiente, desde el wireframe hasta producción, y publiqué sitios en Vercel.",
+          ],
+        },
+        {
+          role: "Administrador de E-commerce",
+          company: "Pistilo Eco Fashion Store (Remoto)",
+          period: "Nov 2021 — Ene 2024",
+          points: [
+            "Administré la tienda online en Shopify y WordPress: productos, colecciones y páginas.",
+            "Procesé y di seguimiento a los pedidos de clientes, desde la compra hasta la entrega.",
+            "Configuré pasarelas de pago y opciones y tarifas de envío.",
           ],
         },
       ],
@@ -349,8 +371,8 @@ Nice to have: Kubernetes, AWS, Kafka`,
       partialLabel: "Parcial",
       gap: "No está en el perfil",
       nice: "deseable",
-      years: "Experiencia pedida: {n}+ años — tengo 3+ años en empresas y construyo software desde 2020.",
-      english: "Piden inglés — tengo nivel avanzado (C1).",
+      years: "Experiencia pedida: {n}+ años — tengo casi 4 años de experiencia profesional (desde 2021).",
+      english: "Piden inglés — tengo nivel intermedio alto (B2).",
       ctaTitle: "¿Hablamos de este puesto?",
       whatsapp: "WhatsApp",
       email: "Correo",

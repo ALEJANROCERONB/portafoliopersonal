@@ -7,6 +7,7 @@ function youtubeThumbnail(embedUrl) {
 const FILTER_GROUPS = {
   tiendacamion: ["fullstack", "mobile"],
   exiurg: ["fullstack", "mobile"],
+  "navmi-car": ["mobile"],
   "panama-erp": ["fullstack", "web"],
   quepasa: ["fullstack", "web"],
   "saved-likes": ["mobile"],
@@ -56,6 +57,28 @@ export const projects = [
       "The app gives each doctor complete control — they set their own availability, service types, and pricing. Patients can filter by specialty, location, and rating to find the right doctor in seconds.",
     ],
     note: "Commercial project under active development — source code is private.",
+  },
+  {
+    id: "navmi-car",
+    title: "🚗 NAVmi Car (Navsat)",
+    imageSrc: "/images/navmi-car.jpg",
+    screenshots: [
+      "/images/navmi-car.jpg",
+      "/images/navmi-dashboard.jpg",
+      "/images/navmi-map.jpg",
+      "/images/navmi-trip.jpg",
+      "/images/navmi-tools.jpg",
+      "/images/navmi-login.jpg",
+    ],
+    externalLink: "https://navsat.com/navmi-car/",
+    tags: ["React Native", "iOS", "Android", "GPS", "WebSockets", "REST API"],
+    category: "Connected Car App",
+    description: [
+      "NAVmi Car is the connected-car app of NAVSAT, a GPS fleet-tracking company in Costa Rica. It lets private vehicle owners — and their families — control their car from their phone, with versions on the App Store and Google Play.",
+      "I worked on the mobile app in React Native: live vehicle location on the map, trip history with route, duration, distance and fuel used, and a dashboard with the car's status read from its computer — mileage, battery voltage, fuel level, RPM and speed.",
+      "It also includes remote ignition lock and door control, a driving-habits score, configurable alerts for engine faults and vehicle activity, and a switcher to manage several vehicles. Live data comes through REST APIs and WebSockets, and I took part in the iOS and Android releases.",
+    ],
+    note: "Company project (IT Oeste) for NAVSAT — I worked on the mobile app; source code is private.",
   },
   {
     id: "panama-erp",

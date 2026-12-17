@@ -44,7 +44,7 @@ export default function Contact() {
       </p>
 
       <a
-        href="/cv-alejandro-ceron.html"
+        href={t("hero.cvFile")}
         target="_blank"
         rel="noopener noreferrer"
         className="contact-cv-btn"

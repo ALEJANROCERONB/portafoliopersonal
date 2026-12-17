@@ -14,7 +14,7 @@ import { useLang } from "../i18n/LanguageContext";
 const serviceList = [
   {
     icon: <FaCode />,
-    short: "Angular · React · TypeScript",
+    short: "React · Next.js · TypeScript",
   },
   {
     icon: <FaMobileAlt />,
@@ -22,7 +22,7 @@ const serviceList = [
   },
   {
     icon: <FaServer />,
-    short: "Java · Spring Boot · Microservices",
+    short: "Laravel · PHP · Node.js",
   },
   {
     icon: <FaDatabase />,

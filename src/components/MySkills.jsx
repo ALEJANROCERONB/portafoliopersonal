@@ -7,8 +7,6 @@ import {
   FaJs,
   FaGitAlt,
   FaPhp,
-  FaJava,
-  FaProjectDiagram,
 } from "react-icons/fa";
 import {
   SiMongodb,
@@ -17,9 +15,7 @@ import {
   SiFirebase,
   SiLaravel,
   SiExpo,
-  SiAngular,
   SiTypescript,
-  SiSpringboot,
   SiRedux,
   SiVercel,
   SiAmazonwebservices,
@@ -38,7 +34,6 @@ const skillGroups = [
   {
     key: "frontend",
     skills: [
-      { name: "Angular", icon: <SiAngular color="#DD0031" />, level: 88 },
       { name: "React JS", icon: <FaReact color="#61DBFB" />, level: 95 },
       { name: "TypeScript", icon: <SiTypescript color="#3178C6" />, level: 90 },
       { name: "JavaScript", icon: <FaJs color="#F7DF1E" />, level: 92 },
@@ -61,9 +56,6 @@ const skillGroups = [
   {
     key: "backend",
     skills: [
-      { name: "Java", icon: <FaJava color="#F89820" />, level: 88 },
-      { name: "Spring Boot", icon: <SiSpringboot color="#6DB33F" />, level: 85 },
-      { name: "Microservices", icon: <FaProjectDiagram color="#C2A072" />, level: 82 },
       { name: "Laravel", icon: <SiLaravel color="#FF2D20" />, level: 85 },
       { name: "PHP", icon: <FaPhp color="#8993BE" />, level: 82 },
       { name: "Node.js", icon: <FaNodeJs color="#3C873A" />, level: 75 },
