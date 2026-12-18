@@ -90,6 +90,15 @@ export const projects = [
   {
     id: "panama-erp",
     title: "🧾 PanamaERP Pro",
+    imageSrc: "/images/panamaerp-cover.jpg",
+    screenshots: [
+      "/images/panamaerp-cover.jpg",
+      "/images/panamaerp-invoices.jpg",
+      "/images/panamaerp-products.jpg",
+      "/images/panamaerp-clients.jpg",
+      "/images/panamaerp-banking.jpg",
+      "/images/panamaerp-orders.jpg",
+    ],
     tags: ["Laravel", "PHP", "MySQL", "Blade", "JavaScript", "Multi-company"],
     category: "ERP Platform",
     description: [
@@ -97,7 +106,7 @@ export const projects = [
       "I built it end to end in Laravel 10 and MySQL: 15+ modules including clients and suppliers (with Panamanian ID types such as Cédula and RUC/DV, contacts and Google Maps location), products with categories, warehouses, stock thresholds and tax/accounting fields, sales invoices, purchase orders linked to purchase invoices, banks and a chart of accounts.",
       "Highlights include role-based access with a super-admin who creates companies and assigns users to them, a company switcher, price lists with bulk percentage price increases, and a component-based Blade UI with modals and live validation — shipped over 280+ commits.",
     ],
-    note: "Commercial project for a client — source code is private.",
+    note: "Commercial project for a client — source code is private. Screenshots show a local demo with fictional data.",
   },
   {
     id: "quepasa",
