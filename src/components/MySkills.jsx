@@ -24,6 +24,8 @@ import {
   SiPostman,
   SiFigma,
   SiNextdotjs,
+  SiShopify,
+  SiWordpress,
 } from "react-icons/si";
 import "../styles/MySkills.css";
 import Footer from "./Footer";
@@ -73,6 +75,8 @@ const skillGroups = [
       { name: "Vercel", icon: <SiVercel color="#fff" />, level: 82 },
       { name: "AWS", icon: <SiAmazonwebservices color="#FF9900" />, level: 70 },
       { name: "DigitalOcean", icon: <SiDigitalocean color="#0080FF" />, level: 72 },
+      { name: "Shopify", icon: <SiShopify color="#95BF47" />, level: 80 },
+      { name: "WordPress", icon: <SiWordpress color="#21759B" />, level: 78 },
     ],
   },
 ];
