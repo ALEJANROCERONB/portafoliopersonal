@@ -26,6 +26,7 @@ export const projectsEs = {
       "TiendaCamion es un marketplace especializado en la industria de camiones y vehículos pesados — disponible como app móvil (iOS y Android) y plataforma web. Conecta compradores y vendedores de camiones, remolques y servicios de carga en Latinoamérica.",
       "Fui responsable de toda la arquitectura backend en Laravel, el diseño de la base de datos MySQL, la API REST y la app móvil en React Native. La app incluye secciones de Compra-Venta, Cargas, Servicios, Beneficios y GPS para Camiones.",
       "Incluye mensajería en tiempo real entre compradores y vendedores, gestión de reservas, panel de vendedor con administración de publicaciones, perfiles de usuario, modo oscuro y notificaciones push — todo pensado para uso real a escala.",
+      "También desarrollé el panel de administración web: un dashboard con usuarios, chats activos, reservas, cargas publicadas, red de servicios y paradores; una tabla de reservas con seguimiento de vencimiento, pago y estado; y un módulo de red de servicios donde el administrador aprueba, edita o desactiva comercios por categoría y plan (Básico / Enterprise).",
     ],
     note: "Proyecto comercial — el código fuente es privado.",
   },

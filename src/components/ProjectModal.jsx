@@ -23,7 +23,7 @@ export default function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
 
-  const { title, category, tags, youtubeLink, imageSrc, screenshots, description, note, externalLink, githubLink } = project;
+  const { title, category, tags, youtubeLink, imageSrc, screenshots, description, note, externalLink, githubLink, appStoreLink, playStoreLink } = project;
 
   // Galería: capturas, o la imagen única si no hay video
   const mediaList = screenshots
@@ -135,7 +135,7 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         )}
 
-        {(externalLink || githubLink) && (
+        {(externalLink || githubLink || appStoreLink || playStoreLink) && (
           <div className="project-modal-links">
             {externalLink && (
               <a
@@ -145,6 +145,26 @@ export default function ProjectModal({ project, onClose }) {
                 className="project-modal-link"
               >
                 {t("work.visit")}
+              </a>
+            )}
+            {appStoreLink && (
+              <a
+                href={appStoreLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-modal-link project-modal-link--ghost"
+              >
+                {t("work.appStore")}
+              </a>
+            )}
+            {playStoreLink && (
+              <a
+                href={playStoreLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-modal-link project-modal-link--ghost"
+              >
+                {t("work.playStore")}
               </a>
             )}
             {githubLink && (
