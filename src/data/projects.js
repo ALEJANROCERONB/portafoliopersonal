@@ -18,17 +18,16 @@ export const projects = [
   {
     id: "tiendacamion",
     title: "🚛 TiendaCamion",
-    imageSrc: "/images/tiendacamion.png",
+    imageSrc: "/images/tiendacamion-cover.jpg",
     screenshots: [
-      "/images/tiendacamion.png",
+      "/images/tiendacamion-cover.jpg",
       "/images/tiendacamion-5.jpg",
       "/images/tiendacamion-1.jpg",
       "/images/tiendacamion-2.jpg",
       "/images/tiendacamion-3.jpg",
       "/images/tiendacamion-4.jpg",
     ],
-    externalLink: "https://redtiendacamion.com/",
-    tags: ["React Native", "Laravel", "MySQL", "REST API", "Full-Stack"],
+    tags: ["React Native", "Laravel", "MySQL", "REST API", "iOS", "Android"],
     category: "Full-Stack Platform",
     description: [
       "TiendaCamion is a specialized marketplace for the truck and heavy vehicle industry — available as a mobile app (iOS & Android) and a web platform. It connects buyers and sellers of trucks, trailers, and cargo services across Latin America.",
@@ -49,7 +48,7 @@ export const projects = [
       "/images/exiurg-9.jpg",
     ],
     externalLink: "https://panel.exiurg.online/",
-    tags: ["React Native", "Laravel", "Firebase", "MySQL", "Mobile App"],
+    tags: ["React Native", "Laravel", "Firebase", "MySQL", "iOS", "Android"],
     category: "MedTech Platform",
     description: [
       "EXIURG is a medical urgencies platform that connects patients in Mexico with verified doctors for immediate care — via phone call, video call, in-clinic consultation, or home visit.",
@@ -162,14 +161,14 @@ export const projects = [
       "/images/ryes-ortho.jpg",
     ],
     externalLink: "https://play.google.com/store/apps/details?id=com.ryesapp.ryesapp",
-    tags: ["Expo", "React Native", "Firebase", "Push Notifications", "Android"],
+    tags: ["Expo", "React Native", "Firebase", "Push Notifications", "iOS", "Android"],
     category: "Healthcare App",
     description: [
-      "Ryes is the patient app of Ryes, a dental network in Argentina that offers prepaid orthodontic plans and general dentistry. It's published on Google Play, where it has passed 1,000 downloads.",
+      "Ryes is the patient app of Ryes, a dental network in Argentina that offers prepaid orthodontic plans and general dentistry. It's published on the App Store and Google Play, where it has passed 1,000 downloads.",
       "The app is organized in two areas. In Orthodontic Plan, patients see services and prices, news and promotions, locations, care tips and their own plan, and can refer a friend. In Dentistry, they find specialties and branches, request and reschedule appointments, check their payments, read what to do in an emergency, contact an advisor and rate their visit.",
       "Built with Expo and React Native, with patient registration and login, Firebase push notifications that remind patients of upcoming appointments, and integration with the clinic's backend.",
     ],
-    note: "Company project (ITOeste) — available on Google Play; source code is private.",
+    note: "Company project (ITOeste) — available on the App Store and Google Play; source code is private.",
   },
   {
     id: "nutricionista",

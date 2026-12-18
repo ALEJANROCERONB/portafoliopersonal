@@ -68,11 +68,11 @@ export const projectsEs = {
   ryes: {
     category: "App de Salud",
     description: [
-      "Ryes es la app para pacientes de Ryes, una red odontológica en Argentina que ofrece planes de ortodoncia prepagos y odontología general. Está publicada en Google Play, donde superó las 1.000 descargas.",
+      "Ryes es la app para pacientes de Ryes, una red odontológica en Argentina que ofrece planes de ortodoncia prepagos y odontología general. Está publicada en App Store y Google Play, donde superó las 1.000 descargas.",
       "La app se organiza en dos áreas. En Plan de Ortodoncia, el paciente ve servicios y precios, novedades y promociones, sedes, tips de cuidado y su propio plan, y puede referir a un amigo. En Odontología, encuentra especialidades y sucursales, solicita y reprograma turnos, consulta sus pagos, lee qué hacer ante una emergencia, contacta a un asesor y califica su atención.",
       "Construida con Expo y React Native, con registro e inicio de sesión de pacientes, notificaciones push de Firebase que recuerdan los próximos turnos e integración con el backend de la clínica.",
     ],
-    note: "Proyecto de empresa (ITOeste) — disponible en Google Play; el código fuente es privado.",
+    note: "Proyecto de empresa (ITOeste) — disponible en App Store y Google Play; el código fuente es privado.",
   },
   nutricionista: {
     category: "Landing Page",
