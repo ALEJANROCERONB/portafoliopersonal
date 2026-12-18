@@ -7,7 +7,7 @@ import CountUp from "./CountUp";
 const stats = [
   { count: 3, suffix: "+", key: "years" },
   { count: 10, suffix: "+", key: "projects" },
-  { count: 4, suffix: "", key: "countries" },
+  { count: 5, suffix: "", key: "countries" },
   { text: "iOS & Android", key: "mobile" },
 ];
 
