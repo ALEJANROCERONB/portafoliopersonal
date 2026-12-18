@@ -36,6 +36,7 @@ export const projectsEs = {
       "EXIURG es una plataforma de urgencias médicas que conecta pacientes en México con médicos verificados para atención inmediata — por llamada, videollamada, consulta en clínica o visita a domicilio.",
       "Trabajé en todo el stack: API backend en Laravel, arquitectura de la base de datos MySQL, la app móvil en React Native (iOS y Android) y la landing page. La plataforma verifica credenciales reales contra el registro nacional SEP de México, usa notificaciones push de Firebase y agenda flexible.",
       "Cada médico tiene control total: define su disponibilidad, tipos de servicio y precios. Los pacientes filtran por especialidad, ubicación y calificación para encontrar al médico indicado en segundos.",
+      "También desarrollé el panel de administración web que maneja toda la operación: un dashboard con médicos activos, citas del día, pacientes registrados y formaciones pendientes de revisión; gestión de médicos, pacientes, especialidades, ubicaciones, denuncias y reintegros; un CMS que edita cada sección de la landing pública; y un módulo de pagos con Mercado Pago que registra y emite los pagos mensuales a los médicos.",
     ],
     note: "Proyecto comercial en desarrollo activo — el código fuente es privado.",
   },
