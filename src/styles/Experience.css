@@ -130,7 +130,7 @@
 .exp-period.is-current {
   color: #ffffff;
   background: #111111;
-  border-color: #111111;
+  border-color: rgba(198,106,53,.72);
 }
 
 .exp-points {

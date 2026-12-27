@@ -121,8 +121,8 @@
 .work-filter.is-active {
   color: #ffffff;
   background: #111111;
-  border-color: #111111;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  border-color: rgba(198,106,53,.78);
+  box-shadow: 0 6px 18px rgba(198,106,53,.12);
 }
 .work-filter-count {
   font-size: 0.7rem;
