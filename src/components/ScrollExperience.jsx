@@ -40,7 +40,8 @@ export default function ScrollExperience({ routeKey }) {
       const hero = document.querySelector(".hero-header");
       if (hero) {
         const h = hero.offsetHeight || vh;
-        root.style.setProperty("--hero-p", Math.min(1, window.scrollY / (h * 0.85)).toFixed(3));
+        const heroThreshold = window.innerWidth <= 760 ? h * 1.35 : h * 0.85;
+        root.style.setProperty("--hero-p", Math.min(1, window.scrollY / heroThreshold).toFixed(3));
       }
 
       // Línea + viajero
