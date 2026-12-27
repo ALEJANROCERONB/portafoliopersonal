@@ -396,19 +396,23 @@
   .hero-header { min-height: auto; }
   .hero-content {
     grid-template-columns: 1fr;
-    gap: 38px;
+    gap: 18px;
     max-width: 620px;
-    padding: 58px 24px 82px;
+    padding: 32px 20px 54px;
   }
   .hero-portrait-column { grid-row: 1; }
-  .hero-logo-wrap { width: min(64vw, 280px); }
+  .hero-logo-wrap { width: min(44vw, 190px); }
+  .hero-logo-wrap::after { inset: 8px -8px -8px 8px; }
   .hero-copy { text-align: center; }
-  .hero-badge { margin-bottom: 22px; }
+  .hero-badge { margin-bottom: 14px; }
   .hero-name { justify-content: center; }
+  .hero-name-first,
+  .hero-name-last { margin-bottom: 4px; }
   .hero-role-wrap { justify-content: center; }
   .hero-role-wrap .typewriter { justify-content: center; }
   .hero-role-line { display: none; }
-  .hero-desc { margin-left: auto; margin-right: auto; }
+  .hero-desc { margin-left: auto; margin-right: auto; margin-bottom: 22px; }
+  .hero-ctas { margin-bottom: 20px; }
   .hero-ctas,
   .hero-stack { justify-content: center; }
   .scroll-cue { display: none; }

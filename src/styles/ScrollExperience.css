@@ -64,6 +64,19 @@ html [data-reveal].is-in {
   opacity: calc(1 - var(--hero-p, 0) * 1.15);
   filter: blur(calc(var(--hero-p, 0) * 4px));
 }
+
+@media (max-width: 760px) {
+  .hero-content {
+    transform: none;
+    opacity: 1;
+    filter: none;
+  }
+  .hero-header .orb-1,
+  .hero-header .orb-2,
+  .hero-header .orb-3 {
+    translate: 0 0;
+  }
+}
 .hero-header .orb-1 { translate: 0 calc(var(--hero-p, 0) * 160px); }
 .hero-header .orb-2 { translate: 0 calc(var(--hero-p, 0) * -120px); }
 .hero-header .orb-3 { translate: 0 calc(var(--hero-p, 0) * 220px); }
