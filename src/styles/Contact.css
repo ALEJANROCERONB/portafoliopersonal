@@ -1,6 +1,6 @@
 .contact-page {
-  background-color: #06141b;
-  color: #fff;
+  background-color: #ffffff;
+  color: #111111;
   padding: 70px 20px 40px;
 }
 
@@ -11,13 +11,13 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #C2A072;
+  color: #111111;
   margin-bottom: 10px;
 }
 
 .contact-heading {
   text-align: center;
-  color: #fff;
+  color: #111111;
   font-family: "Playfair Display", serif;
   font-size: clamp(2rem, 4vw, 2.75rem);
   margin: 0 0 0.5rem;
@@ -25,7 +25,7 @@
 
 .contact-subheading {
   text-align: center;
-  color: #9fb2bd;
+  color: #555555;
   max-width: 520px;
   margin: 0 auto 2.5rem;
   font-family: "Lato", sans-serif;
@@ -42,9 +42,9 @@
   margin: 0 auto 32px;
   padding: .65rem 1.6rem;
   border-radius: 999px;
-  border: 1px solid rgba(194,160,114,.5);
-  background: rgba(194,160,114,.08);
-  color: #C2A072;
+  border: 1px solid rgba(0,0,0,.5);
+  background: rgba(0,0,0,.08);
+  color: #111111;
   font-size: .88rem;
   font-weight: 700;
   text-decoration: none;
@@ -52,7 +52,7 @@
   transition: background .2s, box-shadow .2s, transform .2s;
 }
 .contact-cv-btn:hover {
-  background: rgba(194,160,114,.16);
+  background: rgba(0,0,0,.16);
   box-shadow: 0 8px 24px rgba(0,0,0,.2);
   transform: translateY(-2px);
 }
@@ -73,8 +73,8 @@
   gap: 16px;
   padding: 22px 20px;
   border-radius: 16px;
-  border: 1px solid #1a2f3a;
-  background: #0c1d26;
+  border: 1px solid #e5e5e5;
+  background: #f5f5f5;
   text-decoration: none;
   color: inherit;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -83,7 +83,7 @@
 .contact-card:focus-visible {
   transform: translateY(-5px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-  border-color: rgba(194, 160, 114, 0.5);
+  border-color: rgba(0, 0, 0, 0.5);
   outline: none;
 }
 
@@ -95,8 +95,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(194, 160, 114, 0.1);
-  color: #c2a072;
+  background: rgba(0, 0, 0, 0.1);
+  color: #111111;
   margin-top: 2px;
 }
 .contact-card-icon svg {
@@ -119,12 +119,12 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #7a95a3;
+  color: #666666;
   font-weight: 700;
 }
 .contact-card-value {
   font-weight: 700;
-  color: #fff;
+  color: #111111;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -132,14 +132,14 @@
 }
 .contact-card-desc {
   font-size: 0.82rem;
-  color: #7a95a3;
+  color: #666666;
   line-height: 1.4;
   margin-top: 4px;
 }
 
 .contact-card-arrow {
   flex: none;
-  color: #c2a072;
+  color: #111111;
   font-size: 1.2rem;
   transform: translateX(0);
   transition: transform 0.25s ease;

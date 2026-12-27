@@ -6,12 +6,17 @@ import {
   FaPaintBrush,
   FaDatabase,
   FaRocket,
+  FaRobot,
 } from "react-icons/fa";
 import "../styles/Services.css";
 import { useLang } from "../i18n/LanguageContext";
 
 // Títulos y descripciones están en src/i18n/translations.js (services.items)
 const serviceList = [
+  {
+    icon: <FaRobot />,
+    short: "n8n · AI Agents · OpenAI",
+  },
   {
     icon: <FaCode />,
     short: "React · Next.js · TypeScript",

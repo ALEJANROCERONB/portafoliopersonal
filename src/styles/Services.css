@@ -1,11 +1,12 @@
 .services-section {
-  background: #06141b;
+  background: #ffffff;
   padding: 80px 24px;
 }
 
 .services-header {
-  text-align: center;
-  margin-bottom: 56px;
+  max-width: 1100px;
+  text-align: left;
+  margin: 0 auto 36px;
 }
 
 .services-eyebrow {
@@ -14,21 +15,21 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #C2A072;
+  color: #111111;
   margin-bottom: 10px;
 }
 
 .services-heading {
   font-family: "Playfair Display", serif;
   font-size: clamp(2rem, 4vw, 2.75rem);
-  color: #fff;
+  color: #111111;
   margin: 0 0 14px;
 }
 
 .services-subheading {
-  color: #7a95a3;
+  color: #666666;
   max-width: 540px;
-  margin: 0 auto;
+  margin: 0;
   font-size: 1rem;
   line-height: 1.6;
 }
@@ -36,15 +37,15 @@
 /* ── Grid ── */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   max-width: 1100px;
   margin: 0 auto;
 }
 
 .service-card {
-  background: #0c1d26;
-  border: 1px solid #1a2f3a;
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
   border-radius: 16px;
   padding: 28px 24px;
   display: flex;
@@ -53,13 +54,27 @@
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 .service-card:hover {
-  border-color: rgba(194, 160, 114, 0.5);
+  border-color: rgba(0, 0, 0, 0.5);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.service-card:first-child {
+  grid-row: span 2;
+  justify-content: center;
+  padding: 36px 30px;
+  background: #111111;
+  border-color: #111111;
+}
+.service-card:first-child .service-card-icon,
+.service-card:first-child .service-card-short,
+.service-card:first-child .service-card-title,
+.service-card:first-child .service-card-desc {
+  color: #ffffff;
 }
 
 .service-card-icon {
   font-size: 2rem;
-  color: #C2A072;
+  color: #111111;
   margin-bottom: 4px;
 }
 
@@ -67,21 +82,21 @@
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #7a95a3;
+  color: #666666;
   font-weight: 600;
 }
 
 .service-card-title {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #fff;
+  color: #111111;
   margin: 0;
   font-family: "Playfair Display", serif;
 }
 
 .service-card-desc {
   font-size: 0.92rem;
-  color: #9fb2bd;
+  color: #555555;
   line-height: 1.65;
   margin: 0;
 }
@@ -92,5 +107,14 @@
   }
   .services-grid {
     grid-template-columns: 1fr;
+  }
+  .service-card:first-child {
+    grid-row: auto;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

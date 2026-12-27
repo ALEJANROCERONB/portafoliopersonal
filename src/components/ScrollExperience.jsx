@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import pic from "../assets/pic.webp";
 import "../styles/ScrollExperience.css";
 import { useLang } from "../i18n/LanguageContext";
 
@@ -104,7 +103,7 @@ export default function ScrollExperience({ routeKey }) {
         </svg>
 
         <div className="trail-rider" ref={riderRef}>
-          <img src={pic} alt="" className="trail-avatar" />
+          <img src="/images/hero.png" alt="" className="trail-avatar" />
           <span className="trail-bubble" key={`${section}-${copy}`}>
             {copy}
           </span>

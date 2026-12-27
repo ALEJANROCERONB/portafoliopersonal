@@ -3,15 +3,15 @@
 
 export const translations = {
   en: {
-    nav: { home: "H O M E", work: "W O R K", contact: "C O N T A C T", openMenu: "Open menu" },
+    nav: { home: "H O M E", work: "W O R K", contact: "C O N T A C T", openMenu: "Open menu", closeMenu: "Close menu", mainLabel: "Main navigation", mobileLabel: "Mobile navigation" },
     lang: { switchTo: "ES", label: "Ver en español" },
 
     hero: {
       badge: "Available for new projects",
-      roles: ["Full-Stack Developer", "React & React Native Developer", "Laravel Developer", "Mobile Developer"],
-      roleLabel: "Full-Stack & Mobile Developer",
-      desc1: "I build web platforms, mobile apps, and backend systems",
-      desc2: "that solve real problems — from Colombia to the world.",
+      roles: ["Full-Stack Developer", "AI Automation Developer", "n8n Workflow Builder", "React & Laravel Developer"],
+      roleLabel: "Full-Stack Development & AI Automation",
+      desc1: "I build web platforms and AI-powered automations with n8n",
+      desc2: "to connect tools, simplify workflows, and solve real problems.",
       ctaWork: "View my work",
       ctaContact: "Get in touch",
       ctaCv: "Download CV ↓",
@@ -23,9 +23,9 @@ export const translations = {
       heading1: "Turning ideas into",
       heading2: "real products",
       body1:
-        "I'm a passionate full-stack developer specializing in React, React Native, TypeScript and Redux on the frontend and mobile, and Laravel, PHP and MySQL on the backend. My journey started from a genuine curiosity about how things are built on the web — and that curiosity turned into a career shipping real products that people use every day.",
+        "I'm a full-stack developer specializing in React, React Native, TypeScript, Laravel, PHP and MySQL. I also design AI-powered automations and n8n workflows that connect tools, reduce repetitive work and help teams move faster.",
       body2:
-        "From specialized marketplaces and healthcare platforms in Latin America to a hospitality platform in the Philippines and mobile utility apps, I thrive at the intersection of clean architecture and great user experience. I care deeply about performance, scalability, and writing code that future-me will still understand. My background in law adds something extra: analytical thinking and clear, structured communication — with clients and with teams.",
+        "From marketplaces and healthcare platforms to mobile apps, I bring software development and automation together to solve real business needs. I care about clean architecture, useful AI integrations and clear communication — with clients and teams.",
       stats: {
         years: "Years of Experience",
         projects: "Projects Shipped",
@@ -35,7 +35,7 @@ export const translations = {
       highlights: [
         "Full-stack web & mobile development",
         "Bilingual — English & Spanish",
-        "React, React Native, TypeScript & Laravel",
+        "AI workflows with n8n and API integrations",
         "Open to remote opportunities worldwide",
       ],
     },
@@ -45,8 +45,12 @@ export const translations = {
     services: {
       eyebrow: "What I Do",
       heading: "Services",
-      sub: "End-to-end development across web, mobile, and backend — everything your product needs to go from idea to launch.",
+      sub: "AI automations, web and mobile development — practical solutions that connect your tools and help your business grow.",
       items: [
+        {
+          title: "AI & Workflow Automation",
+          desc: "I build n8n workflows that connect your apps, automate repetitive tasks and bring AI into your processes — from smart assistants to reliable API integrations.",
+        },
         {
           title: "Web Development",
           desc: "Modern, responsive web apps from landing pages to complex admin dashboards. I build frontends with React and Next.js and back them with solid APIs — clean code, great performance, and built to scale.",
@@ -184,7 +188,7 @@ Nice to have: Kubernetes, AWS, Kafka`,
     work: {
       eyebrow: "Portfolio",
       heading: "My Work",
-      sub: "A selection of web, mobile, and full-stack projects — from commercial platforms to open-source experiments. Click any card to see the full story.",
+      sub: "A selection of web, mobile, and full-stack products I've built. I also design AI automations with n8n to connect tools and streamline workflows.",
       filters: { all: "All", web: "Web", mobile: "Mobile", fullstack: "Backend / Full-Stack" },
       viewDetails: "View details →",
       visit: "Visit Project ↗",
@@ -208,7 +212,7 @@ Nice to have: Kubernetes, AWS, Kafka`,
       github: { label: "GitHub", desc: "Browse my open-source projects and contributions." },
     },
 
-    footer: { role: "Full-Stack & Mobile Developer · Colombia 🇨🇴", built: "Built with React" },
+    footer: { role: "Full-Stack & AI Automation · Colombia 🇨🇴", built: "Built with React" },
 
     trail: {
       about: "Hi! Nice to meet you 👋",
@@ -223,15 +227,15 @@ Nice to have: Kubernetes, AWS, Kafka`,
   },
 
   es: {
-    nav: { home: "I N I C I O", work: "P R O Y E C T O S", contact: "C O N T A C T O", openMenu: "Abrir menú" },
+    nav: { home: "I N I C I O", work: "P R O Y E C T O S", contact: "C O N T A C T O", openMenu: "Abrir menú", closeMenu: "Cerrar menú", mainLabel: "Navegación principal", mobileLabel: "Navegación móvil" },
     lang: { switchTo: "EN", label: "View in English" },
 
     hero: {
       badge: "Disponible para nuevos proyectos",
-      roles: ["Desarrollador Full-Stack", "Desarrollador React & React Native", "Desarrollador Laravel", "Desarrollador Mobile"],
-      roleLabel: "Desarrollador Full-Stack & Mobile",
-      desc1: "Construyo plataformas web, apps móviles y sistemas backend",
-      desc2: "que resuelven problemas reales — desde Colombia para el mundo.",
+      roles: ["Desarrollador Full-Stack", "Automatización con IA", "Flujos de trabajo en n8n", "Desarrollo React & Laravel"],
+      roleLabel: "Desarrollo Full-Stack y Automatización con IA",
+      desc1: "Creo plataformas web y automatizaciones con IA usando n8n",
+      desc2: "para conectar herramientas, optimizar procesos y resolver problemas.",
       ctaWork: "Ver mis proyectos",
       ctaContact: "Contáctame",
       ctaCv: "Descargar CV ↓",
@@ -243,9 +247,9 @@ Nice to have: Kubernetes, AWS, Kafka`,
       heading1: "Convierto ideas en",
       heading2: "productos reales",
       body1:
-        "Soy un desarrollador full-stack apasionado, especializado en React, React Native, TypeScript y Redux en el frontend y móvil, y en Laravel, PHP y MySQL en el backend. Todo empezó con una curiosidad genuina por saber cómo se construye la web, y esa curiosidad se convirtió en una carrera lanzando productos reales que la gente usa todos los días.",
+        "Soy desarrollador full-stack, especializado en React, React Native, TypeScript, Laravel, PHP y MySQL. También diseño automatizaciones con IA y flujos en n8n para conectar herramientas, reducir tareas repetitivas y ayudar a los equipos a trabajar mejor.",
       body2:
-        "Desde marketplaces especializados y plataformas de salud en Latinoamérica hasta una plataforma hotelera en Filipinas y apps móviles utilitarias, disfruto trabajar donde se unen una arquitectura limpia y una gran experiencia de usuario. Me importan el rendimiento, la escalabilidad y escribir código que mi yo del futuro siga entendiendo. Mi formación en derecho me suma algo más: pensamiento analítico y una comunicación clara y estructurada, tanto con clientes como con equipos.",
+        "He trabajado en marketplaces, plataformas de salud y apps móviles. Combino desarrollo de software y automatización para resolver necesidades reales de negocio, con arquitectura clara, integraciones de IA útiles y comunicación directa con clientes y equipos.",
       stats: {
         years: "Años de experiencia",
         projects: "Proyectos entregados",
@@ -255,7 +259,7 @@ Nice to have: Kubernetes, AWS, Kafka`,
       highlights: [
         "Desarrollo full-stack web y móvil",
         "Bilingüe — inglés y español",
-        "React, React Native, TypeScript y Laravel",
+        "Automatizaciones con IA, n8n e integraciones API",
         "Abierto a oportunidades remotas en todo el mundo",
       ],
     },
@@ -265,8 +269,12 @@ Nice to have: Kubernetes, AWS, Kafka`,
     services: {
       eyebrow: "Lo que hago",
       heading: "Servicios",
-      sub: "Desarrollo de punta a punta en web, móvil y backend — todo lo que tu producto necesita para pasar de la idea al lanzamiento.",
+      sub: "Automatizaciones con IA, desarrollo web y móvil — soluciones prácticas que conectan tus herramientas y ayudan a crecer tu negocio.",
       items: [
+        {
+          title: "Automatización con IA y n8n",
+          desc: "Creo flujos en n8n que conectan tus aplicaciones, automatizan tareas repetitivas e integran IA en tus procesos: desde asistentes inteligentes hasta integraciones API confiables.",
+        },
         {
           title: "Desarrollo Web",
           desc: "Aplicaciones web modernas y responsivas, desde landing pages hasta paneles administrativos complejos. Construyo frontends con React y Next.js respaldados por APIs sólidas — código limpio, gran rendimiento y listo para escalar.",
@@ -403,7 +411,7 @@ Deseable: Kotlin o Swift.`,
     work: {
       eyebrow: "Portafolio",
       heading: "Mis Proyectos",
-      sub: "Una selección de proyectos web, móviles y full-stack — desde plataformas comerciales hasta experimentos open source. Haz clic en cualquier tarjeta para ver la historia completa.",
+      sub: "Una selección de productos web, móviles y full-stack que he construido. También diseño automatizaciones con IA y n8n para conectar herramientas y optimizar procesos.",
       filters: { all: "Todos", web: "Web", mobile: "Móvil", fullstack: "Backend / Full-Stack" },
       viewDetails: "Ver detalles →",
       visit: "Visitar proyecto ↗",
@@ -427,7 +435,7 @@ Deseable: Kotlin o Swift.`,
       github: { label: "GitHub", desc: "Explora mis proyectos open source y contribuciones." },
     },
 
-    footer: { role: "Desarrollador Full-Stack & Mobile · Colombia 🇨🇴", built: "Hecho con React" },
+    footer: { role: "Full-Stack y Automatización con IA · Colombia 🇨🇴", built: "Hecho con React" },
 
     trail: {
       about: "¡Hola! Mucho gusto 👋",

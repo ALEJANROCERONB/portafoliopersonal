@@ -28,59 +28,53 @@ const Header = () => {
       </div>
 
       <div className="hero-content">
-        {/* Badge */}
-        <span className="hero-badge">
-          <span className="badge-dot" aria-hidden="true" />
-          {t("hero.badge")}
-        </span>
-
-        {/* Logo */}
-        <div className="hero-logo-wrap">
-          <img src="/ac.svg" alt="AC" className="hero-logo" />
-          <svg className="hero-logo-ring" viewBox="0 0 100 100" aria-hidden="true">
-            <circle className="hero-logo-ring-circle" cx="50" cy="50" r="46" />
-          </svg>
+        <div className="hero-portrait-column">
+          <div className="hero-logo-wrap">
+            <img src="/images/hero.png" alt="Alejandro Cerón" className="hero-logo" />
+          </div>
         </div>
 
-        {/* Nombre */}
-        <h1 className="hero-name">
-          <span className="hero-name-first">Alejandro</span>
-          <span className="hero-name-last">Cerón</span>
-        </h1>
+        <div className="hero-copy">
+          <span className="hero-badge">
+            <span className="badge-dot" aria-hidden="true" />
+            {t("hero.badge")}
+          </span>
 
-        {/* Rol con líneas decorativas */}
-        <div className="hero-role-wrap">
-          <span className="hero-role-line" aria-hidden="true" />
-          <Typewriter className="hero-role" words={t("hero.roles")} label={t("hero.roleLabel")} />
-          <span className="hero-role-line" aria-hidden="true" />
-        </div>
+          <h1 className="hero-name">
+            <span className="hero-name-first">Alejandro</span>
+            <span className="hero-name-last">Cerón</span>
+          </h1>
 
-        {/* Descripción */}
-        <p className="hero-desc">
-          {t("hero.desc1")}<br />
-          {t("hero.desc2")}
-        </p>
+          <div className="hero-role-wrap">
+            <span className="hero-role-line" aria-hidden="true" />
+            <Typewriter className="hero-role" words={t("hero.roles")} label={t("hero.roleLabel")} />
+            <span className="hero-role-line" aria-hidden="true" />
+          </div>
 
-        {/* CTAs */}
-        <div className="hero-ctas">
-          <a href="/work" className="hero-cta hero-cta--primary"
-            onClick={e => { e.preventDefault(); window.history.pushState({}, '', '/work'); window.dispatchEvent(new PopStateEvent('popstate')); }}>
-            {t("hero.ctaWork")}
-          </a>
-          <a href="/contact" className="hero-cta hero-cta--ghost"
-            onClick={e => { e.preventDefault(); window.history.pushState({}, '', '/contact'); window.dispatchEvent(new PopStateEvent('popstate')); }}>
-            {t("hero.ctaContact")}
-          </a>
-          <a href={t("hero.cvFile")} target="_blank" rel="noopener noreferrer" className="hero-cta hero-cta--cv">
-            {t("hero.ctaCv")}
-          </a>
-        </div>
+          <p className="hero-desc">
+            {t("hero.desc1")}<br />
+            {t("hero.desc2")}
+          </p>
 
-        {/* Stack pills */}
-        <div className="hero-stack">
-          {["React", "React Native", "TypeScript", "Redux", "Laravel", "MySQL"].map(t => (
-            <span key={t} className="hero-stack-pill">{t}</span>
-          ))}
+          <div className="hero-ctas">
+            <a href="/work" className="hero-cta hero-cta--primary"
+              onClick={e => { e.preventDefault(); window.history.pushState({}, '', '/work'); window.dispatchEvent(new PopStateEvent('popstate')); }}>
+              {t("hero.ctaWork")}
+            </a>
+            <a href="/contact" className="hero-cta hero-cta--ghost"
+              onClick={e => { e.preventDefault(); window.history.pushState({}, '', '/contact'); window.dispatchEvent(new PopStateEvent('popstate')); }}>
+              {t("hero.ctaContact")}
+            </a>
+            <a href={t("hero.cvFile")} target="_blank" rel="noopener noreferrer" className="hero-cta hero-cta--cv">
+              {t("hero.ctaCv")}
+            </a>
+          </div>
+
+          <div className="hero-stack">
+            {["n8n", "AI Automation", "React", "TypeScript", "Laravel", "MySQL"].map(t => (
+              <span key={t} className="hero-stack-pill">{t}</span>
+            ))}
+          </div>
         </div>
       </div>
 

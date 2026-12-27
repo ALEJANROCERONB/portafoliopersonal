@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { FaBriefcase, FaEnvelope, FaHome } from "react-icons/fa";
 import "./App.css";
 import "./styles/Interactions.css";
 import AboutMe from "./components/AboutMe";
@@ -18,9 +19,9 @@ import LanguageToggle from "./components/LanguageToggle";
 import { useLang } from "./i18n/LanguageContext";
 
 const TABS = [
-  { key: "home", path: "/" },
-  { key: "work", path: "/work" },
-  { key: "contact", path: "/contact" },
+  { key: "home", path: "/", icon: FaHome },
+  { key: "work", path: "/work", icon: FaBriefcase },
+  { key: "contact", path: "/contact", icon: FaEnvelope },
 ];
 
 function Home() {
@@ -38,6 +39,7 @@ function Home() {
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false); // 👈 móvil: hamburguesa
+  const [isNavScrolled, setIsNavScrolled] = useState(false);
   const rootRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
@@ -51,103 +53,99 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const updateNav = () => setIsNavScrolled(window.scrollY > 24);
+    updateNav();
+    window.addEventListener("scroll", updateNav, { passive: true });
+    return () => window.removeEventListener("scroll", updateNav);
+  }, []);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   }, [location.pathname]);
 
   const activeTab =
     TABS.find((t) => t.path === location.pathname)?.key ?? "home";
+  const ActiveTabIcon = TABS.find((tab) => tab.key === activeTab)?.icon ?? FaHome;
 
   const handleNav = (path) => {
     navigate(path);
     setIsMenuOpen(false); // cerrar menú móvil al elegir
   };
 
-  const navItemStyle = (key) => ({
-    padding: "10px 20px",
-    width: "100%",
-    cursor: "pointer",
-    borderBottom: `4px solid ${activeTab === key ? "#C2A072" : "#253846"}`,
-    color: activeTab === key ? "#C2A072" : "#ffffff",
-    transition: "border-bottom 0.3s, color 0.3s",
-    fontWeight: "bold",
-    backgroundColor: "#06141b",
-    backgroundImage: "none",
-    textAlign: "center",
-  });
-
-  // Indicador activo (desktop)
-  const activeIndex = TABS.findIndex((t) => t.key === activeTab);
-
   return (
     <>
     <ScrollExperience routeKey={location.pathname} />
     <LanguageToggle />
     <div ref={rootRef} className="content">
-      <Header />
-
       {/* NAVBAR */}
-      <div
-        className="top-nav"
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          backgroundColor: "#06141b",
-          borderBottom: "1px solid #253846",
-          position: "relative",
-          overflow: "hidden",
-        }}
+      <nav
+        className={`top-nav ${isNavScrolled ? "is-scrolled" : ""}`}
+        aria-label={t("nav.mainLabel")}
       >
-        {/* Botón hamburguesa (solo se ve en móvil via CSS) */}
+        <div className="mobile-nav-icons">
+          {TABS.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => handleNav(tab.path)}
+              className={`mobile-nav-icon ${activeTab === tab.key ? "is-active" : ""}`}
+              aria-label={t(`nav.${tab.key}`)}
+              aria-current={activeTab === tab.key ? "page" : undefined}
+            >
+              <tab.icon aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+
+        {/* Ruta activa como botón circular al desplazarse */}
         <button
-          className={`hamburger ${isMenuOpen ? "is-open" : ""}`}
-          aria-label={t("nav.openMenu")}
+          type="button"
+          className="mobile-nav-trigger"
+          aria-label={`${isMenuOpen ? t("nav.closeMenu") : t("nav.openMenu")} — ${t(`nav.${activeTab}`)}`}
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen((v) => !v)}
         >
-          <span className="bar"></span>
-          <span className="bar"></span>
-          <span className="bar"></span>
+          <ActiveTabIcon aria-hidden="true" />
         </button>
-
-        {/* Indicador activo (oculto en móvil via CSS) */}
-        <div
-          className="active-indicator"
-          style={{
-            width: "33.3333%",
-            transform: `translateX(${activeIndex * 100}%)`,
-          }}
-          aria-hidden="true"
-        />
 
         {/* Items desktop */}
         <div className="top-nav-items">
           {TABS.map((tab) => (
-            <div
+            <button
               key={tab.key}
+              type="button"
               onClick={() => handleNav(tab.path)}
-              style={navItemStyle(tab.key)}
+              className={`top-nav-item ${activeTab === tab.key ? "is-active" : ""}`}
+              aria-current={activeTab === tab.key ? "page" : undefined}
             >
               {t(`nav.${tab.key}`)}
-            </div>
+            </button>
           ))}
         </div>
-      </div>
+      </nav>
 
       {/* Menú móvil desplegable */}
-      <div className={`mobile-drawer ${isMenuOpen ? "open" : ""}`}>
+      <nav
+        className={`mobile-drawer ${isMenuOpen ? "open" : ""} ${isNavScrolled ? "is-scrolled" : ""}`}
+        aria-label={t("nav.mobileLabel")}
+      >
         {TABS.map((tab) => (
-          <div
+          <button
             key={tab.key}
+            type="button"
             onClick={() => handleNav(tab.path)}
-            className="mobile-item"
+            className={`mobile-item ${activeTab === tab.key ? "is-active" : ""}`}
+            aria-current={activeTab === tab.key ? "page" : undefined}
           >
+            <tab.icon className="mobile-item-icon" aria-hidden="true" />
             {t(`nav.${tab.key}`)}
-          </div>
+          </button>
         ))}
-      </div>
+      </nav>
 
       {/* CONTENIDO */}
       <div className="lower-container fade-swap" key={location.pathname}>
+        {location.pathname === "/" && <Header />}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />

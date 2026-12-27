@@ -1,11 +1,12 @@
 .skills-section {
-  background: #06141b;
+  background: #ffffff;
   padding: 80px 24px 0;
 }
 
 .skills-header {
-  text-align: center;
-  margin-bottom: 56px;
+  max-width: 1100px;
+  text-align: left;
+  margin: 0 auto 36px;
 }
 
 .skills-eyebrow {
@@ -14,21 +15,21 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #C2A072;
+  color: #111111;
   margin-bottom: 10px;
 }
 
 .skills-heading {
   font-family: "Playfair Display", serif;
   font-size: clamp(2rem, 4vw, 2.75rem);
-  color: #fff;
+  color: #111111;
   margin: 0 0 14px;
 }
 
 .skills-subheading {
-  color: #7a95a3;
+  color: #666666;
   max-width: 500px;
-  margin: 0 auto;
+  margin: 0;
   font-size: 1rem;
   line-height: 1.6;
 }
@@ -36,15 +37,15 @@
 /* ── Groups layout ── */
 .skills-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
   max-width: 1100px;
   margin: 0 auto 60px;
 }
 
 .skills-group {
-  background: #0c1d26;
-  border: 1px solid #1a2f3a;
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
   border-radius: 16px;
   padding: 24px 20px;
 }
@@ -54,7 +55,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #C2A072;
+  color: #111111;
   margin: 0 0 20px;
 }
 
@@ -82,20 +83,20 @@
 
 .skill-name {
   flex: 1;
-  color: #dbe4e9;
+  color: #333333;
   font-size: 0.9rem;
   font-weight: 500;
 }
 
 .skill-pct {
   font-size: 0.75rem;
-  color: #7a95a3;
+  color: #666666;
   font-weight: 600;
 }
 
 .skill-bar-bg {
   height: 5px;
-  background: #1a2f3a;
+  background: #e5e5e5;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -104,7 +105,7 @@
   height: 100%;
   width: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #C2A072, #e8c990);
+  background: linear-gradient(90deg, #111111, #555555);
   transition: width 1s ease 0.3s;
 }
 .skill-row.is-in .skill-bar-fill {
