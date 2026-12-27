@@ -164,7 +164,6 @@ export const translations = {
       skills: "My everyday toolbox 🛠",
       work: "Things I've built 🚀",
       contact: "Let's talk! ✉️",
-      match: "Paste a job, I'll check the fit 🤖",
     },
   },
 
@@ -330,7 +329,6 @@ export const translations = {
       skills: "Mi caja de herramientas 🛠",
       work: "Cosas que he construido 🚀",
       contact: "¡Hablemos! ✉️",
-      match: "Pega una vacante y lo reviso 🤖",
     },
   },
 };
