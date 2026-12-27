@@ -74,12 +74,8 @@ const skillGroups = [
     key: "tools",
     skills: [
       { name: "Git", icon: <FaGitAlt color="#F1502F" />, level: 90 },
-      { name: "Docker", icon: <SiDocker color="#2496ED" />, level: 75 },
       { name: "Figma", icon: <SiFigma color="#F24E1E" />, level: 78 },
       { name: "Postman", icon: <SiPostman color="#FF6C37" />, level: 85 },
-      { name: "Vercel", icon: <SiVercel color="#fff" />, level: 82 },
-      { name: "AWS", icon: <SiAmazonwebservices color="#FF9900" />, level: 70 },
-      { name: "DigitalOcean", icon: <SiDigitalocean color="#0080FF" />, level: 72 },
       { name: "Shopify", icon: <SiShopify color="#95BF47" />, level: 80 },
       { name: "WordPress", icon: <SiWordpress color="#21759B" />, level: 78 },
     ],
@@ -100,7 +96,26 @@ const skillGroups = [
       { name: "Webhooks", icon: <FaNetworkWired color="#F59E0B" />, level: 92 },
       { name: "REST API Integration", icon: <FaNetworkWired color="#0EA5E9" />, level: 90 },
       { name: "JSON & Structured Outputs", icon: <FaJs color="#F7DF1E" />, level: 88 },
-      { name: "Python Automation", icon: <FaTerminal color="#3776AB" />, level: 80 },
+    ],
+  },
+  {
+    key: "deployment",
+    skills: [
+      { name: "Docker & Docker Compose", icon: <SiDocker color="#2496ED" />, level: 82 },
+      { name: "GitHub Actions", icon: <FaGitAlt color="#F1502F" />, level: 82 },
+      { name: "CI/CD Pipelines", icon: <FaGitAlt color="#F1502F" />, level: 80 },
+      { name: "Linux VPS", icon: <FaLinux color="#FCC624" />, level: 88 },
+      { name: "Nginx", icon: <FaServer color="#009639" />, level: 82 },
+      { name: "Reverse Proxy", icon: <FaNetworkWired color="#0EA5E9" />, level: 80 },
+      { name: "SSL / Let's Encrypt", icon: <FaNetworkWired color="#10B981" />, level: 82 },
+      { name: "SSH Key Management", icon: <FaTerminal color="#111111" />, level: 88 },
+      { name: "Environment Variables", icon: <FaTerminal color="#111111" />, level: 85 },
+      { name: "PM2 Process Manager", icon: <FaServer color="#2B037A" />, level: 80 },
+      { name: "Vercel", icon: <SiVercel color="#fff" />, level: 82 },
+      { name: "AWS", icon: <SiAmazonwebservices color="#FF9900" />, level: 70 },
+      { name: "DigitalOcean", icon: <SiDigitalocean color="#0080FF" />, level: 72 },
+      { name: "Firebase Hosting", icon: <SiFirebase color="#FFCA28" />, level: 80 },
+      { name: "Log & Health Monitoring", icon: <FaTerminal color="#111111" />, level: 82 },
     ],
   },
   {
@@ -138,7 +153,7 @@ export default function MySkills() {
 
       <div className="skills-groups">
         {skillGroups.map((group) => (
-          <div key={group.key} className="skills-group spotlight" data-reveal>
+          <div key={group.key} className={`skills-group skills-group--${group.key} spotlight`} data-reveal>
             <h3 className="skills-group-label">{t(`skills.groups.${group.key}`)}</h3>
             <div className="skills-list" data-reveal-stagger="70">
               {group.skills.map((skill) => {

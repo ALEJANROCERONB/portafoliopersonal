@@ -9,7 +9,7 @@ const Footer = () => {
     <footer
       style={{
         backgroundColor: "#06141b",
-        borderTop: "1px solid #1a2f3a",
+        borderTop: "1px solid #c66a35",
         color: "#7a95a3",
         padding: "32px 24px",
         marginTop: "60px",
@@ -30,7 +30,7 @@ const Footer = () => {
           <span
             style={{
               fontFamily: "'Playfair Display', serif",
-              color: "#C2A072",
+              color: "#c66a35",
               fontWeight: "700",
               fontSize: "1rem",
             }}
@@ -48,7 +48,7 @@ const Footer = () => {
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: "#7a95a3", fontSize: "1.3rem", transition: "color 0.2s" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#C2A072")}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#c66a35")}
             onMouseLeave={(e) => (e.currentTarget.style.color = "#7a95a3")}
             aria-label="GitHub"
           >
@@ -59,7 +59,7 @@ const Footer = () => {
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: "#7a95a3", fontSize: "1.3rem", transition: "color 0.2s" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#C2A072")}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#c66a35")}
             onMouseLeave={(e) => (e.currentTarget.style.color = "#7a95a3")}
             aria-label="LinkedIn"
           >

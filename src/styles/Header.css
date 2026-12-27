@@ -114,14 +114,14 @@
 .badge-dot {
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: #111111;
+  background: var(--accent-orange);
   flex-shrink: 0;
   animation: pulseDot 2.2s ease-in-out infinite;
 }
 @keyframes pulseDot {
-  0%   { box-shadow: 0 0 0 0 rgba(0,0,0,.55); }
-  70%  { box-shadow: 0 0 0 8px rgba(0,0,0,0); }
-  100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+  0%   { box-shadow: 0 0 0 0 rgba(198,106,53,.32); }
+  70%  { box-shadow: 0 0 0 8px rgba(198,106,53,0); }
+  100% { box-shadow: 0 0 0 0 rgba(198,106,53,0); }
 }
 
 /* ── Logo ── */
@@ -227,10 +227,10 @@
   flex: 1;
   max-width: 60px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #111111);
+  background: linear-gradient(90deg, transparent, var(--accent-orange));
 }
 .hero-role-wrap .hero-role-line:last-child {
-  background: linear-gradient(270deg, transparent, #111111);
+  background: linear-gradient(270deg, transparent, var(--accent-orange));
 }
 .hero-role {
   font-size: clamp(.85rem, 1.6vw, 1rem);
@@ -337,6 +337,11 @@
   padding: 4px 12px;
   background: rgba(255,255,255,.6);
   backdrop-filter: blur(4px);
+}
+.hero-stack-pill:nth-child(2),
+.hero-stack-pill:nth-child(5) {
+  color: #666666;
+  border-color: #e5e5e5;
 }
 
 /* ── Scroll cue ── */

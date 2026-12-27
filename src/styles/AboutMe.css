@@ -102,7 +102,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #111111;
+  color: var(--accent-orange);
 }
 
 .aboutme-heading {

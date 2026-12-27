@@ -15,7 +15,7 @@ import { useLang } from "../i18n/LanguageContext";
 const serviceList = [
   {
     icon: <FaRobot />,
-    short: "n8n · AI Agents · OpenAI",
+    short: "AI Agents · LLM APIs · Automation",
   },
   {
     icon: <FaCode />,
@@ -39,7 +39,7 @@ const serviceList = [
   },
   {
     icon: <FaRocket />,
-    short: "Vercel · Firebase · Git",
+    short: "Docker · Nginx · CI/CD · Linux/VPS · SSL",
   },
 ];
 

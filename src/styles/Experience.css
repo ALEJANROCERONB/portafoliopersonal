@@ -17,7 +17,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #111111;
+  color: var(--accent-orange);
 }
 .exp-heading {
   font-family: "Playfair Display", serif;
@@ -72,7 +72,7 @@
   z-index: 1;
 }
 .exp-dot.is-current {
-  background: #111111;
+  background: var(--accent-orange);
   color: #ffffff;
   border-color: #111111;
   animation: expPulse 2.4s ease-out infinite;

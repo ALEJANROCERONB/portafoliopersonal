@@ -15,7 +15,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #111111;
+  color: var(--accent-orange);
   margin-bottom: 10px;
 }
 
@@ -46,6 +46,7 @@
 .service-card {
   background: #f5f5f5;
   border: 1px solid #e5e5e5;
+  border-top: 1px solid rgba(198,106,53,.28);
   border-radius: 16px;
   padding: 28px 24px;
   display: flex;
@@ -65,16 +66,32 @@
   background: #111111;
   border-color: #111111;
 }
-.service-card:first-child .service-card-icon,
+
+.service-card:first-child {
+  border-top-color: var(--accent-orange);
+}
 .service-card:first-child .service-card-short,
 .service-card:first-child .service-card-title,
 .service-card:first-child .service-card-desc {
   color: #ffffff;
 }
 
+.service-card:first-child .service-card-short {
+  color: var(--accent-orange);
+}
+
+.service-card:last-child {
+  border-top: 1px solid rgba(198,106,53,.62);
+}
+
+.service-card:last-child .service-card-icon,
+.service-card:last-child .service-card-short {
+  color: var(--accent-orange);
+}
+
 .service-card-icon {
   font-size: 2rem;
-  color: #111111;
+  color: var(--accent-orange);
   margin-bottom: 4px;
 }
 
@@ -82,7 +99,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #666666;
+  color: #9a5535;
   font-weight: 600;
 }
 

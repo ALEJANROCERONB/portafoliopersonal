@@ -8,9 +8,9 @@ export const translations = {
 
     hero: {
       badge: "Available for new projects",
-      roles: ["Full-Stack Developer", "AI Automation Developer", "n8n Workflow Builder", "React & Laravel Developer"],
+      roles: ["Full-Stack Developer", "AI Automation Developer", "LLM Integration Developer", "React & Laravel Developer"],
       roleLabel: "Full-Stack Development & AI Automation",
-      desc1: "I build web platforms and AI-powered automations with n8n",
+      desc1: "I build web platforms and AI-powered automations",
       desc2: "to connect tools, simplify workflows, and solve real problems.",
       ctaWork: "View my work",
       ctaContact: "Get in touch",
@@ -23,7 +23,7 @@ export const translations = {
       heading1: "Turning ideas into",
       heading2: "real products",
       body1:
-        "I'm a full-stack developer specializing in React, React Native, TypeScript, Laravel, PHP and MySQL. I also design AI-powered automations and n8n workflows that connect tools, reduce repetitive work and help teams move faster.",
+        "I'm a full-stack developer specializing in React, React Native, TypeScript, Laravel, PHP and MySQL. I also design AI-powered automations that connect tools, reduce repetitive work and help teams move faster.",
       body2:
         "From marketplaces and healthcare platforms to mobile apps, I bring software development and automation together to solve real business needs. I care about clean architecture, useful AI integrations and clear communication — with clients and teams.",
       stats: {
@@ -35,7 +35,7 @@ export const translations = {
       highlights: [
         "Full-stack web & mobile development",
         "Bilingual — English & Spanish",
-        "AI workflows with n8n and API integrations",
+        "AI workflows and API integrations",
         "Open to remote opportunities worldwide",
       ],
     },
@@ -49,7 +49,7 @@ export const translations = {
       items: [
         {
           title: "AI & Workflow Automation",
-          desc: "I build n8n workflows that connect your apps, automate repetitive tasks and bring AI into your processes — from smart assistants to reliable API integrations.",
+          desc: "I build AI workflows that connect your apps, automate repetitive tasks and bring intelligent assistants and reliable API integrations into your processes.",
         },
         {
           title: "Web Development",
@@ -73,7 +73,7 @@ export const translations = {
         },
         {
           title: "Deployment & DevOps",
-          desc: "I take projects all the way to production: CI/CD pipelines, cloud deployments, environment configuration, and monitoring. No handoffs — I ship and maintain.",
+          desc: "I deploy and maintain applications on Linux VPS and cloud platforms. I configure Docker, Nginx, reverse proxies, SSL certificates, CI/CD pipelines, environment secrets, process managers, and production monitoring.",
         },
       ],
     },
@@ -124,13 +124,13 @@ export const translations = {
       eyebrow: "My Stack",
       heading: "Skills & Technologies",
       sub: "The tools I reach for to build fast, scalable, and maintainable products.",
-      groups: { frontend: "Frontend", mobile: "Mobile", backend: "Backend & DB", tools: "Tools", automation: "AI & Automation", linux: "Linux & DevOps" },
+      groups: { frontend: "Frontend", mobile: "Mobile", backend: "Backend & DB", tools: "Tools", automation: "AI & Automation", deployment: "Deployment & DevOps", linux: "Linux" },
     },
 
     work: {
       eyebrow: "Portfolio",
       heading: "My Work",
-      sub: "A selection of web, mobile, and full-stack products I've built. I also design AI automations with n8n to connect tools and streamline workflows.",
+      sub: "A selection of web, mobile, and full-stack products I've built. I also design AI automations to connect tools and streamline workflows.",
       filters: { all: "All", web: "Web", mobile: "Mobile", fullstack: "Backend / Full-Stack" },
       viewDetails: "View details →",
       visit: "Visit Project ↗",
@@ -173,9 +173,9 @@ export const translations = {
 
     hero: {
       badge: "Disponible para nuevos proyectos",
-      roles: ["Desarrollador Full-Stack", "Automatización con IA", "Flujos de trabajo en n8n", "Desarrollo React & Laravel"],
+      roles: ["Desarrollador Full-Stack", "Automatización con IA", "Integración de LLMs", "Desarrollo React & Laravel"],
       roleLabel: "Desarrollo Full-Stack y Automatización con IA",
-      desc1: "Creo plataformas web y automatizaciones con IA usando n8n",
+      desc1: "Creo plataformas web y automatizaciones con IA",
       desc2: "para conectar herramientas, optimizar procesos y resolver problemas.",
       ctaWork: "Ver mis proyectos",
       ctaContact: "Contáctame",
@@ -188,7 +188,7 @@ export const translations = {
       heading1: "Convierto ideas en",
       heading2: "productos reales",
       body1:
-        "Soy desarrollador full-stack, especializado en React, React Native, TypeScript, Laravel, PHP y MySQL. También diseño automatizaciones con IA y flujos en n8n para conectar herramientas, reducir tareas repetitivas y ayudar a los equipos a trabajar mejor.",
+        "Soy desarrollador full-stack, especializado en React, React Native, TypeScript, Laravel, PHP y MySQL. También diseño automatizaciones con IA para conectar herramientas, reducir tareas repetitivas y ayudar a los equipos a trabajar mejor.",
       body2:
         "He trabajado en marketplaces, plataformas de salud y apps móviles. Combino desarrollo de software y automatización para resolver necesidades reales de negocio, con arquitectura clara, integraciones de IA útiles y comunicación directa con clientes y equipos.",
       stats: {
@@ -200,7 +200,7 @@ export const translations = {
       highlights: [
         "Desarrollo full-stack web y móvil",
         "Bilingüe — inglés y español",
-        "Automatizaciones con IA, n8n e integraciones API",
+        "Automatizaciones con IA e integraciones API",
         "Abierto a oportunidades remotas en todo el mundo",
       ],
     },
@@ -213,8 +213,8 @@ export const translations = {
       sub: "Automatizaciones con IA, desarrollo web y móvil — soluciones prácticas que conectan tus herramientas y ayudan a crecer tu negocio.",
       items: [
         {
-          title: "Automatización con IA y n8n",
-          desc: "Creo flujos en n8n que conectan tus aplicaciones, automatizan tareas repetitivas e integran IA en tus procesos: desde asistentes inteligentes hasta integraciones API confiables.",
+          title: "Automatización con IA",
+          desc: "Creo flujos inteligentes que conectan tus aplicaciones, automatizan tareas repetitivas e integran IA en tus procesos: desde asistentes hasta integraciones API confiables.",
         },
         {
           title: "Desarrollo Web",
@@ -238,7 +238,7 @@ export const translations = {
         },
         {
           title: "Despliegue y DevOps",
-          desc: "Llevo los proyectos hasta producción: pipelines de CI/CD, despliegues en la nube, configuración de entornos y monitoreo. Sin intermediarios — lanzo y mantengo.",
+          desc: "Despliego y mantengo aplicaciones en VPS Linux y plataformas cloud. Configuro Docker, Nginx, proxies inversos, certificados SSL, pipelines CI/CD, variables secretas, gestores de procesos y monitoreo en producción.",
         },
       ],
     },
@@ -289,13 +289,13 @@ export const translations = {
       eyebrow: "Mi stack",
       heading: "Habilidades y Tecnologías",
       sub: "Las herramientas que uso para construir productos rápidos, escalables y mantenibles.",
-      groups: { frontend: "Frontend", mobile: "Móvil", backend: "Backend y BD", tools: "Herramientas", automation: "IA y Automatización", linux: "Linux y DevOps" },
+      groups: { frontend: "Frontend", mobile: "Móvil", backend: "Backend y BD", tools: "Herramientas", automation: "IA y Automatización", deployment: "Despliegue y DevOps", linux: "Linux" },
     },
 
     work: {
       eyebrow: "Portafolio",
       heading: "Mis Proyectos",
-      sub: "Una selección de productos web, móviles y full-stack que he construido. También diseño automatizaciones con IA y n8n para conectar herramientas y optimizar procesos.",
+      sub: "Una selección de productos web, móviles y full-stack que he construido. También diseño automatizaciones con IA para conectar herramientas y optimizar procesos.",
       filters: { all: "Todos", web: "Web", mobile: "Móvil", fullstack: "Backend / Full-Stack" },
       viewDetails: "Ver detalles →",
       visit: "Visitar proyecto ↗",

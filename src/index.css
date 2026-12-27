@@ -1,5 +1,6 @@
 :root {
   font-family: "Lato", "Playfair Display", system-ui, Helvetica, Arial, sans-serif;
+  --accent-orange: #c66a35;
   line-height: 1.5;
   font-weight: 400;
   color-scheme: light;

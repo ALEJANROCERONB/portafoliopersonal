@@ -15,7 +15,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #111111;
+  color: var(--accent-orange);
   margin-bottom: 10px;
 }
 
@@ -46,8 +46,30 @@
 .skills-group {
   background: #f5f5f5;
   border: 1px solid #e5e5e5;
+  border-top: 1px solid rgba(198,106,53,.28);
   border-radius: 16px;
   padding: 24px 20px;
+}
+
+.skills-group--deployment {
+  border-top: 1px solid rgba(198,106,53,.62);
+}
+
+.skills-group--deployment .skills-group-label {
+  color: #9a5535;
+}
+
+.skills-group--automation .skills-group-label,
+.skills-group--linux .skills-group-label {
+  color: #9a5535;
+}
+ 
+.skills-group--automation {
+  border-top: 1px solid rgba(198,106,53,.38);
+}
+
+.skills-group--linux {
+  border-top: 1px solid rgba(198,106,53,.38);
 }
 
 .skills-group-label {
@@ -55,7 +77,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #111111;
+  color: #9a5535;
   margin: 0 0 20px;
 }
 

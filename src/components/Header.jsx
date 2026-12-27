@@ -71,7 +71,7 @@ const Header = () => {
           </div>
 
           <div className="hero-stack">
-            {["n8n", "AI Automation", "React", "TypeScript", "Laravel", "MySQL"].map(t => (
+            {["AI Automation", "LLMs", "React", "TypeScript", "Laravel", "MySQL"].map(t => (
               <span key={t} className="hero-stack-pill">{t}</span>
             ))}
           </div>
