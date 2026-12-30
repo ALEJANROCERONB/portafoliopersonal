@@ -36,9 +36,6 @@
 
 /* ── Automatización con IA (servicio destacado) ── */
 .services-ai {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(28px, 5vw, 56px);
   max-width: 1100px;
   margin: 0 auto 20px;
   padding: clamp(28px, 4vw, 44px);
@@ -73,22 +70,41 @@
 .services-ai-ask:disabled { opacity: 0.6; cursor: progress; }
 .services-ai :focus-visible { outline-color: #f0a57c; }
 
+.services-ai-intro .service-card-desc { font-size: 1rem; }
+
 .services-ai-offers {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: center;
-  gap: 24px 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 36px;
   list-style: none;
 }
-.services-ai-offers li { padding-top: 14px; border-top: 1px solid var(--accent-orange); }
-.services-ai-offers h4 { margin-bottom: 6px; font-size: 1rem; }
-.services-ai-offers p { color: #cfcfcf; font-size: 0.9rem; line-height: 1.55; }
-
-@media (max-width: 860px) {
-  .services-ai { grid-template-columns: 1fr; }
+.services-ai-offers li {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: #1c1c1c;
 }
-@media (max-width: 480px) {
-  .services-ai-offers { grid-template-columns: 1fr; gap: 18px; }
+.services-ai-icon { display: flex; margin-bottom: 12px; color: #f0a57c; font-size: 1.4rem; }
+.services-ai-offers h4 { margin-bottom: 6px; font-size: 1.02rem; }
+.services-ai-offers p { color: #cfcfcf; font-size: 0.9rem; line-height: 1.55; }
+.services-ai-offers .services-ai-example {
+  margin-top: auto;
+  padding-top: 14px;
+  color: #b5b5b5;
+  font-size: 0.84rem;
+}
+.services-ai-example strong { color: #f0a57c; }
+
+@media (max-width: 900px) {
+  .services-ai-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services-ai-offers li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .services-ai-offers { grid-template-columns: 1fr; gap: 10px; }
+  .services-ai-offers li { padding: 16px; }
 }
 
 /* ── Grid ── */

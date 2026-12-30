@@ -1,5 +1,14 @@
 import React from "react";
 import {
+  FaCalendarCheck,
+  FaChartLine,
+  FaCommentDots,
+  FaEnvelope,
+  FaFileInvoice,
+  FaHashtag,
+  FaInstagram,
+  FaUserPlus,
+  FaWhatsapp,
   FaCode,
   FaMobileAlt,
   FaServer,
@@ -17,7 +26,7 @@ import { useLang } from "../i18n/LanguageContext";
 const serviceList = [
   {
     icon: <FaRobot />,
-    short: "AI Agents · LLM APIs · Automation",
+    short: "WhatsApp · Email · n8n · OpenAI API",
   },
   {
     icon: <FaCode />,
@@ -44,6 +53,19 @@ const serviceList = [
     short: "Docker · Nginx · CI/CD · Linux/VPS · SSL",
   },
 ];
+
+// Iconos de services.aiOffers
+const offerIcons = {
+  whatsapp: <FaWhatsapp />,
+  social: <FaInstagram />,
+  web: <FaCommentDots />,
+  email: <FaEnvelope />,
+  content: <FaHashtag />,
+  leads: <FaUserPlus />,
+  bookings: <FaCalendarCheck />,
+  documents: <FaFileInvoice />,
+  reports: <FaChartLine />,
+};
 
 export default function Services() {
   const { t } = useLang();
@@ -79,9 +101,13 @@ export default function Services() {
         </div>
         <ul className="services-ai-offers">
           {t("services.aiOffers").map((offer) => (
-            <li key={offer.title}>
+            <li key={offer.icon}>
+              <span className="services-ai-icon" aria-hidden="true">{offerIcons[offer.icon]}</span>
               <h4>{offer.title}</h4>
               <p>{offer.desc}</p>
+              <p className="services-ai-example">
+                <strong>{t("services.aiExample")}:</strong> {offer.example}
+              </p>
             </li>
           ))}
         </ul>
