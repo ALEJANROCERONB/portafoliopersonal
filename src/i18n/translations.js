@@ -9,7 +9,7 @@ export const translations = {
 
     hero: {
       heading: "I automate work with AI and build the software around it.",
-      body: "I'm Alejandro Cerón, a full-stack developer from Colombia. I connect AI models to the tools a business already uses, and when an app or a system is missing, I build that too. Open to new projects.",
+      body: "I'm Alejandro Cerón, a full-stack developer. I connect AI models to the tools a business already uses, and when an app or a system is missing, I build that too. Open to new projects.",
       ctaWork: "See projects",
       ctaCv: "Download CV",
       cvFile: "/cv/Alejandro-Ceron-CV-EN.pdf",
@@ -92,7 +92,7 @@ export const translations = {
 
     hero: {
       heading: "Automatizo trabajo con IA y desarrollo el software que haga falta.",
-      body: "Soy Alejandro Cerón, desarrollador full-stack de Colombia. Conecto modelos de IA con las herramientas que un negocio ya usa, y si falta una app o un sistema, también lo hago. Abierto a nuevos proyectos.",
+      body: "Soy Alejandro Cerón, desarrollador full-stack. Conecto modelos de IA con las herramientas que un negocio ya usa, y si falta una app o un sistema, también lo hago. Abierto a nuevos proyectos.",
       ctaWork: "Ver proyectos",
       ctaCv: "Descargar CV",
       cvFile: "/cv/Alejandro-Ceron-CV-ES.pdf",
