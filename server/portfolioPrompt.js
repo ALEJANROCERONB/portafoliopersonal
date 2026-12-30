@@ -20,9 +20,12 @@ Modalidad: remoto, horario flexible, con posibilidad de coincidir con equipos de
 Idiomas: español nativo, inglés B2 (intermedio alto).
 
 ## Servicios
-Automatización con IA y flujos de trabajo, integraciones de APIs, desarrollo web y aplicaciones móviles.
+- Automatización con IA: asistentes para webs que responden con la información del negocio, flujos en n8n que conectan aplicaciones y tareas repetitivas, funciones de IA integradas por API en sistemas existentes, y asistentes que responden a partir de documentos (RAG).
+- Desarrollo web, aplicaciones móviles, APIs y backend, bases de datos, UI/UX y despliegue.
+- Para pedir presupuesto o contar un proyecto: medios de CONTACTO. No prometas plazos, precios ni resultados.
 
 ## Proyectos principales
+- Mini Ale (OpenAI API, n8n, React, Node.js, Vercel): es este mismo asistente con IA, bilingüe. Proyecto propio de diciembre de 2026. Prototipo en n8n con memoria de conversación, llevado después a una función serverless en Vercel que protege la clave y limita el uso.
 - PanamaERP Pro (Laravel 10, PHP, MySQL, Blade, JavaScript): ERP multiempresa con más de 15 módulos de ventas, compras, inventario, bancos y contabilidad. Datos aislados por empresa, acceso por roles, superadministrador, facturas, órdenes de compra, umbrales de stock, plan de cuentas y actualización masiva de precios. Más de 280 commits.
 - EXIURG (React Native, TypeScript, Laravel, MySQL, Firebase): plataforma de urgencias médicas en México que conecta pacientes con médicos verificados por teléfono, video, consultorio o visita a domicilio. Trabajo full stack: verificación de credenciales con el registro nacional de la SEP, notificaciones push, filtros, agenda flexible, panel de administración y pagos con Mercado Pago.
 - TiendaCamion (React Native, Expo, React, Laravel, MySQL, Firebase): marketplace de camiones y vehículos pesados. Creó desde cero la app móvil, la landing page y el backend, con APIs REST, Redux Toolkit, notificaciones push, mensajería y panel de administración. Publicada en App Store y Google Play.

@@ -8,6 +8,8 @@ import {
   FaRocket,
   FaRobot,
 } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { useChat } from "../chat/ChatContext";
 import "../styles/Services.css";
 import { useLang } from "../i18n/LanguageContext";
 
@@ -45,7 +47,10 @@ const serviceList = [
 
 export default function Services() {
   const { t } = useLang();
-  const items = t("services.items");
+  const { ask, status } = useChat();
+  // El primer servicio (IA) va destacado con sus ofertas; el resto, en tarjetas
+  const [ai, ...items] = t("services.items");
+  const [aiService, ...otherServices] = serviceList;
   return (
     <section className="services-section" data-section="services">
       <div className="services-header" data-reveal-stagger="90">
@@ -54,8 +59,36 @@ export default function Services() {
         <p className="services-subheading">{t("services.sub")}</p>
       </div>
 
+      <div className="services-ai" data-reveal>
+        <div className="services-ai-intro">
+          <div className="service-card-icon">{aiService.icon}</div>
+          <div className="service-card-short">{aiService.short}</div>
+          <h3 className="services-ai-title">{ai.title}</h3>
+          <p className="service-card-desc">{ai.desc}</p>
+          <div className="services-ai-actions">
+            <Link to="/contact" className="services-ai-cta">{t("services.aiCta")}</Link>
+            <button
+              type="button"
+              className="services-ai-ask"
+              disabled={status === "loading"}
+              onClick={() => ask(t("services.aiQuestion"))}
+            >
+              {t("services.aiAsk")}
+            </button>
+          </div>
+        </div>
+        <ul className="services-ai-offers">
+          {t("services.aiOffers").map((offer) => (
+            <li key={offer.title}>
+              <h4>{offer.title}</h4>
+              <p>{offer.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <div className="services-grid" data-reveal-stagger="90">
-        {serviceList.map((service, index) => (
+        {otherServices.map((service, index) => (
           <div key={index} className="service-card spotlight">
             <div className="service-card-icon">{service.icon}</div>
             <div className="service-card-short">{service.short}</div>

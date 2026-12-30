@@ -46,6 +46,15 @@ export const translations = {
       eyebrow: "What I Do",
       heading: "Services",
       sub: "AI automations, web and mobile development — practical solutions that connect your tools and help your business grow.",
+      aiOffers: [
+        { title: "Assistants for your website", desc: "A chatbot like Mini Ale that answers your customers' questions with your own business information." },
+        { title: "Workflow automation", desc: "n8n workflows that connect your apps and take care of repetitive tasks." },
+        { title: "AI inside your systems", desc: "AI features added to the web, mobile or internal tools you already use, through APIs." },
+        { title: "Answers from your documents", desc: "Assistants that search your documents and reply based on what they contain (RAG)." },
+      ],
+      aiCta: "Tell me about your project",
+      aiAsk: "Ask Mini Ale",
+      aiQuestion: "What AI automation services does Alejandro offer?",
       items: [
         {
           title: "AI & Workflow Automation",
@@ -84,6 +93,16 @@ export const translations = {
       sub: "Where I've worked, what I've built, and how I got here.",
       present: "Present",
       jobs: [
+        {
+          role: "AI Automation Developer",
+          company: "Independent project · Mini Ale",
+          period: "Dec 2026",
+          points: [
+            "Mini Ale: designed and built the bilingual AI assistant on this website, which answers questions about my work.",
+            "Prototyped the conversation flow in n8n with the OpenAI API and memory, then moved it to a serverless function on Vercel.",
+            "Kept the API key on the server and added limits on messages, history and responses to control cost and misuse.",
+          ],
+        },
         {
           role: "Full-Stack & Mobile Developer",
           company: "IT Oeste · Argentina (Remote)",
@@ -232,6 +251,15 @@ export const translations = {
       eyebrow: "Lo que hago",
       heading: "Servicios",
       sub: "Automatizaciones con IA, desarrollo web y móvil — soluciones prácticas que conectan tus herramientas y ayudan a crecer tu negocio.",
+      aiOffers: [
+        { title: "Asistentes para tu web", desc: "Un chatbot como Mini Ale que responde a tus clientes con la información de tu negocio." },
+        { title: "Automatización de procesos", desc: "Flujos en n8n que conectan tus aplicaciones y se encargan de las tareas repetitivas." },
+        { title: "IA dentro de tus sistemas", desc: "Funciones de IA en la web, la app o las herramientas internas que ya usas, mediante APIs." },
+        { title: "Respuestas desde tus documentos", desc: "Asistentes que buscan en tus documentos y responden según lo que contienen (RAG)." },
+      ],
+      aiCta: "Cuéntame tu proyecto",
+      aiAsk: "Pregúntale a Mini Ale",
+      aiQuestion: "¿Qué servicios de automatización con IA ofrece Alejandro?",
       items: [
         {
           title: "Automatización con IA",
@@ -270,6 +298,16 @@ export const translations = {
       sub: "Dónde he trabajado, qué he construido y cómo llegué hasta aquí.",
       present: "Actualidad",
       jobs: [
+        {
+          role: "Desarrollador de Automatización con IA",
+          company: "Proyecto propio · Mini Ale",
+          period: "Dic 2026",
+          points: [
+            "Mini Ale: diseñé y desarrollé el asistente bilingüe con IA de esta web, que responde preguntas sobre mi trabajo.",
+            "Hice el prototipo de la conversación en n8n con la API de OpenAI y memoria, y después lo pasé a una función serverless en Vercel.",
+            "Mantuve la clave de la API en el servidor y añadí límites de mensajes, historial y respuestas para controlar el costo y el abuso.",
+          ],
+        },
         {
           role: "Desarrollador Full Stack y Móvil",
           company: "IT Oeste · Argentina (Remoto)",

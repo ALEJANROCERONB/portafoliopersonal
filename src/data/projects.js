@@ -5,6 +5,7 @@ function youtubeThumbnail(embedUrl) {
 
 // Grupos para los filtros de la página Work (por defecto: "web")
 const FILTER_GROUPS = {
+  "mini-ale": ["fullstack", "web"],
   tiendacamion: ["fullstack", "mobile"],
   exiurg: ["fullstack", "mobile"],
   "navmi-car": ["mobile"],
@@ -15,6 +16,20 @@ const FILTER_GROUPS = {
 };
 
 export const projects = [
+  {
+    id: "mini-ale",
+    title: "🤖 Mini Ale",
+    imageSrc: "/images/mini-ale-cover.webp",
+    githubLink: "https://github.com/ALEJANROCERONB/portafoliopersonal",
+    tags: ["AI Assistant", "OpenAI API", "n8n", "React", "Node.js", "Vercel"],
+    category: "AI Assistant",
+    description: [
+      "Mini Ale is the AI assistant living on this website. It answers questions from recruiters and clients about my projects, skills and experience, in English and Spanish.",
+      "I prototyped it as an n8n workflow with the OpenAI API and conversation memory, then moved it to a serverless function on Vercel, so there is no extra server to maintain and the API key never reaches the browser.",
+      "It answers only from verified information, says so when it doesn't know something, and limits message length, history and response size to keep costs under control. The chat interface is built in React with an animated avatar.",
+    ],
+    note: "Personal project — try it with the button in the corner.",
+  },
   {
     id: "tiendacamion",
     title: "🚛 TiendaCamion",

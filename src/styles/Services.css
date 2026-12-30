@@ -34,6 +34,63 @@
   line-height: 1.6;
 }
 
+/* ── Automatización con IA (servicio destacado) ── */
+.services-ai {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 5vw, 56px);
+  max-width: 1100px;
+  margin: 0 auto 20px;
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: 24px;
+  background: #111111;
+  color: #ffffff;
+}
+.services-ai .service-card-short { color: #f0a57c; }
+.services-ai .service-card-desc { color: #cfcfcf; }
+.services-ai-title {
+  margin: 8px 0 12px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+.services-ai-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.services-ai-cta,
+.services-ai-ask {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.services-ai-cta { background: var(--accent-text); color: #ffffff; }
+.services-ai-cta:hover { background: #7f3f1c; }
+.services-ai-ask { border-color: rgba(255, 255, 255, 0.45); background: transparent; color: #ffffff; }
+.services-ai-ask:hover { background: #ffffff; color: #111111; }
+.services-ai-ask:disabled { opacity: 0.6; cursor: progress; }
+.services-ai :focus-visible { outline-color: #f0a57c; }
+
+.services-ai-offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 24px 28px;
+  list-style: none;
+}
+.services-ai-offers li { padding-top: 14px; border-top: 1px solid var(--accent-orange); }
+.services-ai-offers h4 { margin-bottom: 6px; font-size: 1rem; }
+.services-ai-offers p { color: #cfcfcf; font-size: 0.9rem; line-height: 1.55; }
+
+@media (max-width: 860px) {
+  .services-ai { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .services-ai-offers { grid-template-columns: 1fr; gap: 18px; }
+}
+
 /* ── Grid ── */
 .services-grid {
   display: grid;
@@ -57,26 +114,6 @@
 .service-card:hover {
   border-color: rgba(0, 0, 0, 0.5);
   box-shadow: var(--shadow-hover);
-}
-
-.service-card:first-child {
-  grid-column: 1 / -1; /* destacada: 1 fila completa + 6 tarjetas, sin huecos */
-  padding: 36px 30px;
-  background: #111111;
-  border-color: #111111;
-}
-
-.service-card:first-child {
-  border-top-color: var(--accent-orange);
-}
-.service-card:first-child .service-card-short,
-.service-card:first-child .service-card-title,
-.service-card:first-child .service-card-desc {
-  color: #ffffff;
-}
-
-.service-card:first-child .service-card-short {
-  color: var(--accent-orange);
 }
 
 .service-card:last-child {

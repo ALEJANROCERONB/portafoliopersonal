@@ -2,6 +2,15 @@
 // Si un proyecto no aparece aquí, se muestra en inglés.
 
 export const projectsEs = {
+  "mini-ale": {
+    category: "Asistente con IA",
+    description: [
+      "Mini Ale es el asistente con IA de esta web. Responde preguntas de reclutadores y clientes sobre mis proyectos, habilidades y experiencia, en español e inglés.",
+      "Hice el prototipo como un flujo de n8n con la API de OpenAI y memoria de conversación, y después lo pasé a una función serverless en Vercel. Así no hay otro servidor que mantener y la clave de la API nunca llega al navegador.",
+      "Responde solo con información verificada, avisa cuando no sabe algo y limita el largo de los mensajes, del historial y de las respuestas para controlar el costo. La interfaz del chat está hecha en React, con un avatar animado.",
+    ],
+    note: "Proyecto personal — pruébalo con el botón de la esquina.",
+  },
   "navmi-car": {
     category: "App de Vehículo Conectado",
     description: [
