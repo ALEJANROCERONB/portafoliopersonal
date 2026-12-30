@@ -1,6 +1,6 @@
 .exp-section {
   padding: 40px 24px 80px;
-  max-width: 900px;
+  max-width: 1148px;
   margin: 0 auto;
 }
 
@@ -17,7 +17,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--accent-orange);
+  color: var(--accent-text);
 }
 .exp-heading {
   font-family: "Playfair Display", serif;
@@ -93,7 +93,7 @@
 }
 .exp-card:hover {
   border-color: rgba(0, 0, 0, 0.45);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-hover);
 }
 
 .exp-card-head {
@@ -141,8 +141,9 @@
   gap: 8px;
 }
 .exp-points li {
+  max-width: 85ch;
   color: #444444;
-  font-size: 0.93rem;
+  font-size: 0.95rem;
   line-height: 1.6;
 }
 .exp-points li::marker { color: #111111; }

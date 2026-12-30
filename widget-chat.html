@@ -1,0 +1,21 @@
+<!-- Pega esto antes de </body> en tu portafolio -->
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+  import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+  createChat({
+    webhookUrl: 'PEGA_AQUI_LA_CHAT_URL_DE_PRODUCCION',
+    loadPreviousSession: false,
+    initialMessages: ['¡Hola! Pregúntame sobre los proyectos y la experiencia de Alejandro.'],
+    defaultLanguage: 'en',
+    i18n: {
+      en: {
+        title: 'Asistente del portafolio',
+        subtitle: '',
+        footer: '',
+        getStarted: 'Nueva conversación',
+        inputPlaceholder: 'Escribe tu pregunta...',
+      },
+    },
+  });
+</script>
