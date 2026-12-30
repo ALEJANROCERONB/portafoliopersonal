@@ -16,6 +16,8 @@ import useSpotlight from "./hooks/useSpotlight";
 import Experience from "./components/Experience";
 import LanguageToggle from "./components/LanguageToggle";
 import ChatWidget from "./components/ChatWidget";
+import ChatSpotlight from "./components/ChatSpotlight";
+import { ChatProvider } from "./chat/ChatContext";
 import { useLang } from "./i18n/LanguageContext";
 
 const TABS = [
@@ -27,6 +29,7 @@ const TABS = [
 function Home() {
   return (
     <>
+      <ChatSpotlight />
       <AboutMe />
       <VideoIntro />
       <Services />
@@ -72,7 +75,7 @@ function App() {
   };
 
   return (
-    <>
+    <ChatProvider>
     <ScrollExperience routeKey={location.pathname} />
     <LanguageToggle />
     <div ref={rootRef} className="content">
@@ -154,7 +157,7 @@ function App() {
       </div>
     </div>
     <ChatWidget />
-    </>
+    </ChatProvider>
   );
 }
 

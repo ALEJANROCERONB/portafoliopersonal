@@ -1,26 +1,64 @@
 import React, { useEffect, useRef, useState } from "react";
-import { FaCommentDots, FaPaperPlane, FaTimes } from "react-icons/fa";
+import { FaPaperPlane, FaTimes } from "react-icons/fa";
+import { MAX_CHARS, useChat } from "../chat/ChatContext";
 import { useLang } from "../i18n/LanguageContext";
+import ChatAvatar from "./ChatAvatar";
 import "../styles/ChatWidget.css";
 
-const MAX_CHARS = 500;
-const MAX_MESSAGES = 9; // el servidor usa la pregunta y los 8 mensajes anteriores
+const TEASER_KEY = "portfolio-chat-teaser";
+const TEASER_DELAY = 5000;
+const TEASER_DURATION = 9000;
 
-// Chat con el asistente del portafolio. Las respuestas llegan de api/chat.js
+function wasTeaserSeen() {
+  try {
+    return sessionStorage.getItem(TEASER_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markTeaserSeen() {
+  try {
+    sessionStorage.setItem(TEASER_KEY, "1");
+  } catch {
+    /* sessionStorage no disponible */
+  }
+}
+
+// Chat flotante. Las respuestas llegan de api/chat.js
 export default function ChatWidget() {
   const { t } = useLang();
-  const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([]);
-  const [draft, setDraft] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | loading | error
+  const { isOpen, setIsOpen, messages, draft, setDraft, status, ask } = useChat();
+  const [showTeaser, setShowTeaser] = useState(false);
   const inputRef = useRef(null);
   const launcherRef = useRef(null);
   const logRef = useRef(null);
   const isLoading = status === "loading";
 
+  // Saludo que aparece una sola vez por visita y se va solo
+  useEffect(() => {
+    if (isOpen) {
+      setShowTeaser(false);
+      markTeaserSeen();
+      return;
+    }
+    if (wasTeaserSeen()) return;
+    const show = setTimeout(() => {
+      setShowTeaser(true);
+      markTeaserSeen();
+    }, TEASER_DELAY);
+    return () => clearTimeout(show);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!showTeaser) return;
+    const hide = setTimeout(() => setShowTeaser(false), TEASER_DURATION);
+    return () => clearTimeout(hide);
+  }, [showTeaser]);
+
   useEffect(() => {
     if (isOpen) inputRef.current?.focus();
-  }, [isOpen]);
+  }, [isOpen, messages.length]);
 
   useEffect(() => {
     const log = logRef.current;
@@ -32,42 +70,17 @@ export default function ChatWidget() {
     launcherRef.current?.focus();
   };
 
-  const send = async (text) => {
-    const content = text.trim();
-    if (!content || isLoading) return;
-
-    const next = [...messages, { role: "user", content }];
-    setMessages(next);
-    setDraft("");
-    setStatus("loading");
-    inputRef.current?.focus();
-
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next.slice(-MAX_MESSAGES) }),
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const { reply } = await response.json();
-      setMessages([...next, { role: "assistant", content: reply }]);
-      setStatus("idle");
-    } catch {
-      // Se devuelve la pregunta al campo para poder reintentar
-      setMessages(messages);
-      setDraft(content);
-      setStatus("error");
-    }
-  };
-
   return (
     <div className="chat-widget" onKeyDown={(e) => e.key === "Escape" && isOpen && close()}>
       {isOpen && (
         <section id="chat-panel" className="chat-panel" role="dialog" aria-label={t("chat.title")}>
           <header className="chat-header">
-            <div>
+            <div className="chat-header-avatar">
+              <ChatAvatar isThinking={isLoading} />
+            </div>
+            <div className="chat-header-copy">
               <h2 className="chat-title">{t("chat.title")}</h2>
-              <p className="chat-note">{t("chat.note")}</p>
+              <p className="chat-role">{t("chat.role")}</p>
             </div>
             <button type="button" className="chat-close" onClick={close} aria-label={t("chat.close")}>
               <FaTimes aria-hidden="true" />
@@ -82,13 +95,18 @@ export default function ChatWidget() {
             {messages.length === 0 && !isLoading && (
               <div className="chat-suggestions">
                 {t("chat.suggestions").map((question) => (
-                  <button key={question} type="button" className="chat-suggestion" onClick={() => send(question)}>
+                  <button key={question} type="button" className="chat-suggestion" onClick={() => ask(question)}>
                     {question}
                   </button>
                 ))}
               </div>
             )}
-            {isLoading && <p className="chat-msg chat-msg--assistant chat-msg--loading">{t("chat.loading")}</p>}
+            {isLoading && (
+              <p className="chat-msg chat-msg--assistant chat-typing">
+                <span className="chat-sr-only">{t("chat.loading")}</span>
+                <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />
+              </p>
+            )}
             {status === "error" && <p className="chat-error">{t("chat.error")}</p>}
           </div>
 
@@ -96,7 +114,7 @@ export default function ChatWidget() {
             className="chat-form"
             onSubmit={(e) => {
               e.preventDefault();
-              send(draft);
+              if (draft.trim()) ask(draft);
             }}
           >
             <input
@@ -113,20 +131,38 @@ export default function ChatWidget() {
               <FaPaperPlane aria-hidden="true" />
             </button>
           </form>
+          <p className="chat-note">{t("chat.note")}</p>
         </section>
       )}
 
-      <button
-        ref={launcherRef}
-        type="button"
-        className="chat-launcher"
-        onClick={() => (isOpen ? close() : setIsOpen(true))}
-        aria-expanded={isOpen}
-        aria-controls={isOpen ? "chat-panel" : undefined}
-        aria-label={isOpen ? t("chat.close") : t("chat.open")}
-      >
-        {isOpen ? <FaTimes aria-hidden="true" /> : <FaCommentDots aria-hidden="true" />}
-      </button>
+      <div className="chat-dock">
+        {showTeaser && !isOpen && (
+          <div className="chat-teaser">
+            <button type="button" className="chat-teaser-text" onClick={() => setIsOpen(true)}>
+              {t("chat.teaser")}
+            </button>
+            <button
+              type="button"
+              className="chat-teaser-close"
+              onClick={() => setShowTeaser(false)}
+              aria-label={t("chat.dismiss")}
+            >
+              <FaTimes aria-hidden="true" />
+            </button>
+          </div>
+        )}
+        <button
+          ref={launcherRef}
+          type="button"
+          className={`chat-launcher ${isOpen ? "is-open" : ""}`}
+          onClick={() => (isOpen ? close() : setIsOpen(true))}
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? "chat-panel" : undefined}
+          aria-label={isOpen ? t("chat.close") : t("chat.open")}
+        >
+          {isOpen ? <FaTimes aria-hidden="true" /> : <ChatAvatar />}
+        </button>
+      </div>
     </div>
   );
 }
