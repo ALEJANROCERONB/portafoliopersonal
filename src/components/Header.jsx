@@ -30,7 +30,7 @@ const Header = () => {
       <div className="hero-content">
         <div className="hero-portrait-column">
           <div className="hero-logo-wrap">
-            <img src="/images/hero.png" alt="Alejandro Cerón" className="hero-logo" />
+            <img src="/images/hero.webp" alt="Alejandro Cerón" className="hero-logo" />
           </div>
         </div>
 
@@ -41,7 +41,7 @@ const Header = () => {
           </span>
 
           <h1 className="hero-name">
-            <span className="hero-name-first">Alejandro</span>
+            <span className="hero-name-first">Alejandro</span>{" "}
             <span className="hero-name-last">Cerón</span>
           </h1>
 
@@ -52,7 +52,7 @@ const Header = () => {
           </div>
 
           <p className="hero-desc">
-            {t("hero.desc1")}<br />
+            {t("hero.desc1")}{" "}
             {t("hero.desc2")}
           </p>
 

@@ -8,9 +8,8 @@ const Footer = () => {
   return (
     <footer
       style={{
-        backgroundColor: "#06141b",
         borderTop: "1px solid #c66a35",
-        color: "#7a95a3",
+        color: "#555555",
         padding: "32px 24px",
         marginTop: "60px",
       }}
@@ -30,14 +29,14 @@ const Footer = () => {
           <span
             style={{
               fontFamily: "'Playfair Display', serif",
-              color: "#c66a35",
+              color: "#9a4f26",
               fontWeight: "700",
               fontSize: "1rem",
             }}
           >
             Alejandro Cerón
           </span>
-          <p style={{ margin: "4px 0 0", fontSize: "0.78rem" }}>
+          <p style={{ margin: "4px 0 0", fontSize: "0.85rem" }}>
             {t("footer.role")}
           </p>
         </div>
@@ -47,9 +46,9 @@ const Footer = () => {
             href="https://github.com/ALEJANROCERONB"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "#7a95a3", fontSize: "1.3rem", transition: "color 0.2s" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#c66a35")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#7a95a3")}
+            style={{ color: "#555555", fontSize: "1.3rem", transition: "color 0.2s" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#9a4f26")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#555555")}
             aria-label="GitHub"
           >
             <FaGithub />
@@ -58,9 +57,9 @@ const Footer = () => {
             href="https://www.linkedin.com/in/alejandro-ceron-bacares/"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "#7a95a3", fontSize: "1.3rem", transition: "color 0.2s" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#c66a35")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#7a95a3")}
+            style={{ color: "#555555", fontSize: "1.3rem", transition: "color 0.2s" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#9a4f26")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#555555")}
             aria-label="LinkedIn"
           >
             <FaLinkedin />
@@ -69,16 +68,16 @@ const Footer = () => {
             href="https://wa.me/573215370559"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "#7a95a3", fontSize: "1.3rem", transition: "color 0.2s" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#25d366")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#7a95a3")}
+            style={{ color: "#555555", fontSize: "1.3rem", transition: "color 0.2s" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#128c4a")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#555555")}
             aria-label="WhatsApp"
           >
             <FaWhatsapp />
           </a>
         </div>
 
-        <p style={{ margin: 0, fontSize: "0.75rem", width: "100%", textAlign: "center" }}>
+        <p style={{ margin: 0, fontSize: "0.8rem", width: "100%", textAlign: "center" }}>
           © {new Date().getFullYear()} Alejandro Cerón · {t("footer.built")}
         </p>
       </div>

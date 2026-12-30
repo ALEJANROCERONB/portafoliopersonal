@@ -89,7 +89,9 @@ body {
   font: inherit;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em; /* compensa el espacio tras la última letra */
+  text-transform: uppercase;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 .top-nav-item:hover,

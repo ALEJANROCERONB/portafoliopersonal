@@ -22,7 +22,7 @@ export default function AboutMe() {
         {/* Left column */}
         <div className="aboutme-left" data-reveal="left">
           <div className="aboutme-photo-wrap">
-            <img src="/images/hero.png" alt="Alejandro Cerón" className="aboutme-photo" />
+            <img src="/images/hero.webp" alt="Alejandro Cerón" className="aboutme-photo" />
             <div className="aboutme-photo-ring" aria-hidden="true" />
           </div>
 

@@ -3,7 +3,7 @@
 
 export const translations = {
   en: {
-    nav: { home: "H O M E", work: "W O R K", contact: "C O N T A C T", openMenu: "Open menu", closeMenu: "Close menu", mainLabel: "Main navigation", mobileLabel: "Mobile navigation" },
+    nav: { home: "Home", work: "Work", contact: "Contact", openMenu: "Open menu", closeMenu: "Close menu", mainLabel: "Main navigation", mobileLabel: "Mobile navigation" },
     lang: { switchTo: "ES", label: "Ver en español" },
 
     hero: {
@@ -182,7 +182,7 @@ export const translations = {
   },
 
   es: {
-    nav: { home: "I N I C I O", work: "P R O Y E C T O S", contact: "C O N T A C T O", openMenu: "Abrir menú", closeMenu: "Cerrar menú", mainLabel: "Navegación principal", mobileLabel: "Navegación móvil" },
+    nav: { home: "Inicio", work: "Proyectos", contact: "Contacto", openMenu: "Abrir menú", closeMenu: "Cerrar menú", mainLabel: "Navegación principal", mobileLabel: "Navegación móvil" },
     lang: { switchTo: "EN", label: "View in English" },
 
     hero: {

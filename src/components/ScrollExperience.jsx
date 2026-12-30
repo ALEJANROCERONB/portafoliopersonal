@@ -104,7 +104,7 @@ export default function ScrollExperience({ routeKey }) {
         </svg>
 
         <div className="trail-rider" ref={riderRef}>
-          <img src="/images/hero.png" alt="" className="trail-avatar" />
+          <img src="/images/hero.webp" alt="" className="trail-avatar" />
           <span className="trail-bubble" key={`${section}-${copy}`}>
             {copy}
           </span>
