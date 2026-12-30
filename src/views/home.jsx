@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import AskMiniAle from "../components/AskMiniAle";
+import Automations from "../components/Automations";
 import ProjectList from "../components/ProjectList";
 import Video from "../components/Video";
 import { projects } from "../data/projects";
@@ -15,41 +16,31 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-copy">
-          <h1>{t("hero.heading")}</h1>
-          <p className="hero-body">{t("hero.body")}</p>
-          <div className="hero-actions">
+          <h1 data-reveal>{t("hero.heading")}</h1>
+          <p className="hero-body" data-reveal>{t("hero.body")}</p>
+          <div className="hero-actions" data-reveal>
             <Link to="/work" className="button">{t("hero.ctaWork")}</Link>
             <a href={t("hero.cvFile")} target="_blank" rel="noopener noreferrer">{t("hero.ctaCv")}</a>
           </div>
         </div>
-        <img className="hero-photo" src="/images/hero.webp" alt="Alejandro Cerón" width="1000" height="1000" />
+        <img data-reveal className="hero-photo" src="/images/hero.webp" alt="Alejandro Cerón" width="1000" height="1000" />
       </section>
 
-      <section id="automation" className="section">
-        <h2>{t("automations.heading")}</h2>
-        <ul className="automations">
-          {t("automations.items").map((item) => (
-            <li key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Automations />
 
       <AskMiniAle />
 
-      <section className="section">
-        <h2>{t("work.featured")}</h2>
+      <section id="work" className="section">
+        <h2 data-reveal>{t("work.featured")}</h2>
         <ProjectList projects={FEATURED} />
         <Link to="/work" className="more">{t("work.all")}</Link>
       </section>
 
       <section id="skills" className="section">
-        <h2>{t("skills.heading")}</h2>
+        <h2 data-reveal>{t("skills.heading")}</h2>
         <dl className="rows skills">
           {skillGroups.map((group) => (
-            <div key={group.key}>
+            <div key={group.key} data-reveal>
               <dt>{t(`skills.groups.${group.key}`)}</dt>
               <dd>
                 <ul>{group.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
@@ -60,7 +51,7 @@ export default function Home() {
       </section>
 
       <section id="experience" className="section about">
-        <div>
+        <div data-reveal>
           <h2>{t("experience.heading")}</h2>
           <ul className="jobs">
             {t("experience.jobs").map((job) => (
@@ -76,7 +67,7 @@ export default function Home() {
           </ul>
           <p>{t("experience.more")}</p>
         </div>
-        <Video />
+        <div data-reveal><Video /></div>
       </section>
     </>
   );

@@ -28,13 +28,15 @@
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+  transition: background-color 0.15s;
 }
 .nav-link:hover, .nav-link[aria-expanded="true"] { background: rgb(22 25 15 / 0.07); }
-.nav-link svg { width: 9px; color: var(--muted); transition: transform 0.15s; }
+.nav-link svg { width: 9px; color: var(--muted); transition: transform 0.2s var(--ease); }
 .nav-link[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 /* El relleno superior une el botón y el panel para no perder el hover */
-.nav-menu { position: absolute; top: 52px; left: clamp(0px, 10vw, 150px); width: min(720px, calc(100% - 24px)); padding-top: 16px; }
+.nav-menu { position: absolute; top: 52px; left: clamp(0px, 10vw, 150px); width: min(720px, calc(100% - 24px)); padding-top: 16px; visibility: hidden; opacity: 0; transform: scale(0.98); transform-origin: 30% 0; transition: opacity 0.1s, transform 0.1s, visibility 0.1s; }
+.nav-menu.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0s; }
 .nav-menu ul {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -45,7 +47,7 @@
   background: #fff;
   box-shadow: 0 16px 40px rgb(22 25 15 / 0.12);
 }
-.nav-menu li a { display: flex; gap: 14px; padding: 10px; border-radius: 10px; text-decoration: none; font-size: 0.88rem; line-height: 1.4; color: var(--muted); }
+.nav-menu li a { display: flex; gap: 14px; padding: 10px; border-radius: 10px; text-decoration: none; transition: background-color 0.15s; font-size: 0.88rem; line-height: 1.4; color: var(--muted); }
 .nav-menu li a:hover { background: #f3f4f1; }
 .nav-menu img { flex: none; width: 76px; height: 57px; object-fit: cover; border-radius: 6px; }
 .nav-menu strong { display: block; font-size: 0.95rem; font-weight: 600; color: var(--ink); }

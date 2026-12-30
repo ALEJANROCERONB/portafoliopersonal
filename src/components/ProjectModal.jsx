@@ -46,7 +46,7 @@ export default function ProjectModal({ project, onClose }) {
         )}
 
         <div className="shot">
-          <img src={screenshots[index]} alt={`${title}, ${t("work.screenshot").toLowerCase()} ${index + 1}`} />
+          <img key={index} src={screenshots[index]} alt={`${title}, ${t("work.screenshot").toLowerCase()} ${index + 1}`} />
         </div>
         {screenshots.length > 1 && (
           <div className="shot-nav">

@@ -33,13 +33,15 @@ export const translations = {
 
     automations: {
       heading: "What I can automate for you",
+      steps: ["Comes in", "The AI", "Goes out"],
+      note: "These flows are examples.",
       items: [
-        { title: "WhatsApp and Instagram replies", desc: "Common questions get an answer at any hour, and a person takes over when needed." },
-        { title: "Email", desc: "Quote requests arrive sorted, with a draft reply ready for you to review." },
-        { title: "Bookings and reminders", desc: "A patient books by chat and gets a reminder the day before." },
-        { title: "Leads", desc: "New contacts from forms and ads reach your CRM with a summary." },
-        { title: "Invoices and documents", desc: "The data goes from the PDF to your spreadsheet." },
-        { title: "Reports", desc: "Every Monday you get last week's sales in your inbox." },
+        { title: "WhatsApp and Instagram replies", desc: "Common questions get an answer at any hour, and a person takes over when needed.", flow: ["“Are you open on Sundays?”", "Looks up the opening hours in your business information", "“Yes, from 9 to 2. Shall I book you a table?”"] },
+        { title: "Email", desc: "Quote requests arrive sorted, with a draft reply ready for you to review.", flow: ["Quote request for 40 uniforms", "Labels it as a sale and writes the reply", "A draft waiting for your review"] },
+        { title: "Bookings and reminders", desc: "A patient books by chat and gets a reminder the day before.", flow: ["“I need an appointment on Thursday”", "Checks the calendar and suggests a time", "Thursday at 10:00, with a reminder on Wednesday"] },
+        { title: "Leads", desc: "New contacts from forms and ads reach your CRM with a summary.", flow: ["A new form on your website", "Sums up what they need and how urgent it is", "A new contact in your CRM"] },
+        { title: "Invoices and documents", desc: "The data goes from the PDF to your spreadsheet.", flow: ["invoice-0192.pdf", "Reads the supplier, date and total", "A new row in your spreadsheet"] },
+        { title: "Reports", desc: "Every Monday you get last week's sales in your inbox.", flow: ["Monday, 8:00 a.m.", "Gathers the week's sales", "A summary in your inbox"] },
       ],
     },
 
@@ -114,13 +116,15 @@ export const translations = {
 
     automations: {
       heading: "Qué puedo automatizar por ti",
+      steps: ["Entra", "La IA", "Sale"],
+      note: "Los flujos son ejemplos.",
       items: [
-        { title: "Respuestas en WhatsApp e Instagram", desc: "Las preguntas frecuentes se contestan a cualquier hora, y una persona entra cuando hace falta." },
-        { title: "Correo", desc: "Las solicitudes de cotización llegan clasificadas y con un borrador listo para revisar." },
-        { title: "Reservas y recordatorios", desc: "Un paciente reserva por chat y recibe un aviso el día anterior." },
-        { title: "Clientes potenciales", desc: "Los contactos de formularios y anuncios llegan a tu CRM con un resumen." },
-        { title: "Facturas y documentos", desc: "Los datos pasan del PDF a tu hoja de cálculo." },
-        { title: "Reportes", desc: "Cada lunes recibes en tu correo las ventas de la semana anterior." },
+        { title: "Respuestas en WhatsApp e Instagram", desc: "Las preguntas frecuentes se contestan a cualquier hora, y una persona entra cuando hace falta.", flow: ["“¿Abren los domingos?”", "Busca el horario en la información de tu negocio", "“Sí, de 9 a 2. ¿Te reservo una mesa?”"] },
+        { title: "Correo", desc: "Las solicitudes de cotización llegan clasificadas y con un borrador listo para revisar.", flow: ["Solicitud de cotización de 40 uniformes", "La clasifica como venta y redacta la respuesta", "Un borrador listo para que lo revises"] },
+        { title: "Reservas y recordatorios", desc: "Un paciente reserva por chat y recibe un aviso el día anterior.", flow: ["“Necesito una cita el jueves”", "Mira la agenda y propone una hora", "Jueves a las 10:00, con aviso el miércoles"] },
+        { title: "Clientes potenciales", desc: "Los contactos de formularios y anuncios llegan a tu CRM con un resumen.", flow: ["Un formulario nuevo en tu web", "Resume qué necesita y qué tan urgente es", "Un contacto nuevo en tu CRM"] },
+        { title: "Facturas y documentos", desc: "Los datos pasan del PDF a tu hoja de cálculo.", flow: ["factura-0192.pdf", "Lee el proveedor, la fecha y el total", "Una fila nueva en tu hoja de cálculo"] },
+        { title: "Reportes", desc: "Cada lunes recibes en tu correo las ventas de la semana anterior.", flow: ["Lunes, 8:00 a. m.", "Reúne las ventas de la semana", "Un resumen en tu correo"] },
       ],
     },
 

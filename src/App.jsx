@@ -4,12 +4,15 @@ import ChatWidget from "./components/ChatWidget";
 import ContactFooter from "./components/ContactFooter";
 import MobileNav from "./components/MobileNav";
 import NavBar from "./components/NavBar";
+import useReveal from "./hooks/useReveal";
 import { ChatProvider } from "./chat/ChatContext";
 import Home from "./views/home";
 import Work from "./views/work";
 
 export default function App() {
   const { pathname, hash, key } = useLocation();
+
+  useReveal(pathname === "/work" ? "/work" : "/");
 
   // /contact y los enlaces con # bajan a su sección; el resto empieza arriba
   useEffect(() => {

@@ -17,7 +17,7 @@ export default function AskMiniAle() {
   };
 
   return (
-    <section className="ask">
+    <section className="ask" data-reveal>
       <div className="ask-inner">
         <div className="ask-copy">
           <h2>{t("ask.heading")}</h2>

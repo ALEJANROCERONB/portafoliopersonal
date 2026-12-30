@@ -12,12 +12,12 @@ export default function Work() {
   return (
     <>
       <section className="section">
-        <h1>{t("work.heading")}</h1>
+        <h1 data-reveal>{t("work.heading")}</h1>
         <ProjectList key={key} projects={projects} initialId={searchParams.get("project")} />
       </section>
 
       <section className="section">
-        <h2>{t("work.small")}</h2>
+        <h2 data-reveal>{t("work.small")}</h2>
         <ul className="rows">
           {smallProjects.map((project) => (
             <li key={project.title}>

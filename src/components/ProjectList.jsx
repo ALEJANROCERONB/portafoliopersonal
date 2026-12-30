@@ -12,11 +12,13 @@ export default function ProjectList({ projects, initialId = null }) {
     <>
       <ul className="projects">
         {projects.map((project) => (
-          <li key={project.id}>
+          <li key={project.id} data-reveal>
             <button type="button" className="project" onClick={() => setSelectedId(project.id)}>
-              <img src={project.image} alt="" loading="lazy" />
-              <h3>{project.title}</h3>
-              <p>{project[lang].summary}</p>
+              <span className="project-media"><img src={project.image} alt="" loading="lazy" /></span>
+              <span className="project-text">
+                <h3>{project.title}</h3>
+                <p>{project[lang].summary}</p>
+              </span>
             </button>
           </li>
         ))}

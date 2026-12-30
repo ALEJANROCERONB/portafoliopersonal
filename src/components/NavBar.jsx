@@ -1,17 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { FaChevronDown } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { navLinks } from "../data/navLinks";
 import { projects } from "../data/projects";
 import { useLang } from "../i18n/LanguageContext";
 import LanguageToggle from "./LanguageToggle";
 import "../styles/Nav.css";
-
-const LINKS = [
-  { key: "automation", to: "/#automation" },
-  { key: "work", to: "/work" },
-  { key: "skills", to: "/#skills" },
-  { key: "experience", to: "/#experience" },
-];
 
 // "Proyectos" con su desplegable: se abre al pasar el ratón, con clic o con teclado
 function ProjectsMenu() {
@@ -49,7 +43,7 @@ function ProjectsMenu() {
       >
         {t("nav.work")} <FaChevronDown aria-hidden="true" />
       </button>
-      <div id="projects-menu" className="nav-menu" hidden={!isOpen}>
+      <div id="projects-menu" className={`nav-menu ${isOpen ? "is-open" : ""}`}>
         <ul>
           {projects.map((project) => (
             <li key={project.id}>
@@ -79,7 +73,7 @@ export default function NavBar() {
 
       <nav className="nav-links" aria-label={t("nav.label")}>
         <ul>
-          {LINKS.map(({ key, to }) =>
+          {navLinks.map(({ key, to }) =>
             key === "work" ? (
               <ProjectsMenu key={key} />
             ) : (
