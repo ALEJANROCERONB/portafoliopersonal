@@ -74,4 +74,4 @@ Marcela Nutricionista (landing page), Expense Tracker, Pomodoro Pro, DevTools Hu
 ## CONTACTO
 - Email: alejoceronbacares@gmail.com
 - LinkedIn: linkedin.com/in/alejandro-ceron-bacares
-- También puede usarse la página Contacto de este sitio.`;
+- También puede usarse la sección Contacto, al final de este sitio.`;

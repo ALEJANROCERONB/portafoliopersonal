@@ -1,60 +1,18 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { FaPaperPlane, FaTimes } from "react-icons/fa";
 import { MAX_CHARS, useChat } from "../chat/ChatContext";
 import { useLang } from "../i18n/LanguageContext";
 import ChatAvatar from "./ChatAvatar";
 import "../styles/ChatWidget.css";
 
-const TEASER_KEY = "portfolio-chat-teaser";
-const TEASER_DELAY = 5000;
-const TEASER_DURATION = 9000;
-
-function wasTeaserSeen() {
-  try {
-    return sessionStorage.getItem(TEASER_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function markTeaserSeen() {
-  try {
-    sessionStorage.setItem(TEASER_KEY, "1");
-  } catch {
-    /* sessionStorage no disponible */
-  }
-}
-
 // Chat flotante. Las respuestas llegan de api/chat.js
 export default function ChatWidget() {
   const { t } = useLang();
   const { isOpen, setIsOpen, messages, draft, setDraft, status, ask } = useChat();
-  const [showTeaser, setShowTeaser] = useState(false);
   const inputRef = useRef(null);
   const launcherRef = useRef(null);
   const logRef = useRef(null);
   const isLoading = status === "loading";
-
-  // Saludo que aparece una sola vez por visita y se va solo
-  useEffect(() => {
-    if (isOpen) {
-      setShowTeaser(false);
-      markTeaserSeen();
-      return;
-    }
-    if (wasTeaserSeen()) return;
-    const show = setTimeout(() => {
-      setShowTeaser(true);
-      markTeaserSeen();
-    }, TEASER_DELAY);
-    return () => clearTimeout(show);
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!showTeaser) return;
-    const hide = setTimeout(() => setShowTeaser(false), TEASER_DURATION);
-    return () => clearTimeout(hide);
-  }, [showTeaser]);
 
   useEffect(() => {
     if (isOpen) inputRef.current?.focus();
@@ -136,21 +94,6 @@ export default function ChatWidget() {
       )}
 
       <div className="chat-dock">
-        {showTeaser && !isOpen && (
-          <div className="chat-teaser">
-            <button type="button" className="chat-teaser-text" onClick={() => setIsOpen(true)}>
-              {t("chat.teaser")}
-            </button>
-            <button
-              type="button"
-              className="chat-teaser-close"
-              onClick={() => setShowTeaser(false)}
-              aria-label={t("chat.dismiss")}
-            >
-              <FaTimes aria-hidden="true" />
-            </button>
-          </div>
-        )}
         <button
           ref={launcherRef}
           type="button"

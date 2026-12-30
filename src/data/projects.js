@@ -1,296 +1,165 @@
-function youtubeThumbnail(embedUrl) {
-  const id = embedUrl?.match(/embed\/([a-zA-Z0-9_-]+)/)?.[1];
-  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
-}
+// Proyectos del portafolio. Cada texto va en español (es) e inglés (en).
+//   summary: una frase, se ve en la tarjeta.
+//   details: qué hice yo, se ve al abrir el proyecto.
+// Los primeros cuatro aparecen en la portada.
 
-// Grupos para los filtros de la página Work (por defecto: "web")
-const FILTER_GROUPS = {
-  "mini-ale": ["fullstack", "web"],
-  tiendacamion: ["fullstack", "mobile"],
-  exiurg: ["fullstack", "mobile"],
-  "navmi-car": ["mobile"],
-  "panama-erp": ["fullstack", "web"],
-  quepasa: ["fullstack", "web"],
-  "saved-likes": ["mobile"],
-  ryes: ["mobile"],
-};
+const img = (name) => `/images/${name}.jpg`;
 
 export const projects = [
   {
-    id: "mini-ale",
-    title: "🤖 Mini Ale",
-    imageSrc: "/images/mini-ale-cover.webp",
-    githubLink: "https://github.com/ALEJANROCERONB/portafoliopersonal",
-    tags: ["AI Assistant", "OpenAI API", "n8n", "React", "Node.js", "Vercel"],
-    category: "AI Assistant",
-    description: [
-      "Mini Ale is the AI assistant living on this website. It answers questions from recruiters and clients about my projects, skills and experience, in English and Spanish.",
-      "I prototyped it as an n8n workflow with the OpenAI API and conversation memory, then moved it to a serverless function on Vercel, so there is no extra server to maintain and the API key never reaches the browser.",
-      "It answers only from verified information, says so when it doesn't know something, and limits message length, history and response size to keep costs under control. The chat interface is built in React with an animated avatar.",
-    ],
-    note: "Personal project — try it with the button in the corner.",
-  },
-  {
     id: "tiendacamion",
-    title: "🚛 TiendaCamion",
-    imageSrc: "/images/tiendacamion-cover.jpg",
-    screenshots: [
-      "/images/tiendacamion-cover.jpg",
-      "/images/tiendacamion-5.jpg",
-      "/images/tiendacamion-1.jpg",
-      "/images/tiendacamion-2.jpg",
-      "/images/tiendacamion-3.jpg",
-      "/images/tiendacamion-4.jpg",
-      "/images/tiendacamion-admin-dashboard.jpg",
-      "/images/tiendacamion-admin-reservas.jpg",
-      "/images/tiendacamion-admin-servicios.jpg",
-    ],
-    tags: ["React Native", "Laravel", "MySQL", "REST API", "Admin Panel", "iOS", "Android"],
-    category: "Full-Stack Platform",
-    description: [
-      "TiendaCamion is a specialized marketplace for the truck and heavy vehicle industry — available as a mobile app (iOS & Android) and a web platform. It connects buyers and sellers of trucks, trailers, and cargo services across Latin America.",
-      "I was responsible for the full backend architecture in Laravel, the MySQL database design, the REST API, and the React Native mobile app. The app includes sections for Compra-Venta, Cargas, Servicios, Beneficios, and GPS para Camiones.",
-      "Features include real-time messaging between buyers and sellers, reservation management, a vendor dashboard with listing management, user profiles, dark mode, and push notifications — all built to handle real-world usage at scale.",
-      "I also built the web admin panel: a dashboard with users, active chats, reservations, published loads, service network and truck stops; a reservations table with expiry, payment and status tracking; and a service-network module where admins approve, edit or deactivate businesses by category and plan (Basic / Enterprise).",
-    ],
-    note: "Commercial project — source code is private.",
+    title: "TiendaCamion",
+    image: img("tiendacamion-cover"),
+    screenshots: ["cover", "5", "2", "3", "4", "admin-dashboard", "admin-reservas"].map((n) => img(`tiendacamion-${n}`)),
+    tags: ["React Native", "Laravel", "MySQL", "Firebase"],
+    es: {
+      summary: "App para comprar y vender camiones, publicar cargas y encontrar servicios en ruta.",
+      details:
+        "Hice la app, la API, la base de datos y el panel desde el que el cliente aprueba comercios y sigue las reservas. Está en App Store y Google Play.",
+    },
+    en: {
+      summary: "An app to buy and sell trucks, post loads and find services on the road.",
+      details:
+        "I built the app, the API, the database and the admin panel the client uses to approve businesses and track reservations. It's on the App Store and Google Play.",
+    },
   },
   {
     id: "exiurg",
-    title: "🏥 EXIURG",
-    imageSrc: "/images/exiurg-web.jpg",
-    screenshots: [
-      "/images/exiurg-web.jpg",
-      "/images/exiurg-7.jpg",
-      "/images/exiurg-6.jpg",
-      "/images/exiurg-8.jpg",
-      "/images/exiurg-9.jpg",
-      "/images/exiurg-admin-inicio.jpg",
-      "/images/exiurg-admin-landing.jpg",
-      "/images/exiurg-admin-pagos.jpg",
-    ],
-    externalLink: "https://panel.exiurg.online/",
-    tags: ["React Native", "Laravel", "Firebase", "MySQL", "Admin Panel", "Mercado Pago", "iOS", "Android"],
-    category: "MedTech Platform",
-    description: [
-      "EXIURG is a medical urgencies platform that connects patients in Mexico with verified doctors for immediate care — via phone call, video call, in-clinic consultation, or home visit.",
-      "I worked across the entire stack: backend API in Laravel, MySQL database architecture, the React Native mobile app (iOS & Android), and the marketing landing page. The platform includes real credential verification against Mexico's SEP national registry, Firebase push notifications, and flexible scheduling.",
-      "The app gives each doctor complete control — they set their own availability, service types, and pricing. Patients can filter by specialty, location, and rating to find the right doctor in seconds.",
-      "I also built the web admin panel that runs the whole operation: a dashboard with active doctors, today's appointments, registered patients and pending credential reviews; management of doctors, patients, specialties, locations, reports and refunds; a CMS that edits every section of the public landing page; and a payments module with Mercado Pago that tracks and issues monthly payouts to doctors.",
-    ],
-    note: "Commercial project under active development — source code is private.",
+    title: "EXIURG",
+    image: img("exiurg-web"),
+    screenshots: ["web", "7", "6", "8", "9", "admin-inicio", "admin-pagos"].map((n) => img(`exiurg-${n}`)),
+    links: { web: "https://panel.exiurg.online/" },
+    tags: ["React Native", "Laravel", "MySQL", "Mercado Pago"],
+    es: {
+      summary: "Conecta pacientes en México con médicos verificados, por llamada, video, consultorio o a domicilio.",
+      details:
+        "Trabajé en la app, la API, la web y el panel de administración. Lo más delicado fue comprobar la cédula de cada médico contra el registro nacional de la SEP y llevar los pagos mensuales con Mercado Pago. Sigue en desarrollo.",
+    },
+    en: {
+      summary: "Connects patients in Mexico with verified doctors by phone, video, in clinic or at home.",
+      details:
+        "I worked on the app, the API, the website and the admin panel. The delicate parts were checking each doctor's license against Mexico's national SEP registry and handling monthly payouts with Mercado Pago. Still in development.",
+    },
   },
   {
     id: "navmi-car",
-    title: "🚗 NAVmi Car (Navsat)",
-    imageSrc: "/images/navmi-car.jpg",
-    screenshots: [
-      "/images/navmi-car.jpg",
-      "/images/navmi-dashboard.jpg",
-      "/images/navmi-map.jpg",
-      "/images/navmi-trip.jpg",
-      "/images/navmi-tools.jpg",
-      "/images/navmi-login.jpg",
-    ],
-    externalLink: "https://navsat.com/navmi-car/",
-    tags: ["React Native", "iOS", "Android", "GPS", "WebSockets", "REST API"],
-    category: "Connected Car App",
-    description: [
-      "NAVmi Car is the connected-car app of NAVSAT, a GPS fleet-tracking company in Costa Rica. It lets private vehicle owners — and their families — control their car from their phone, with versions on the App Store and Google Play.",
-      "I worked on the mobile app in React Native: live vehicle location on the map, trip history with route, duration, distance and fuel used, and a dashboard with the car's status read from its computer — mileage, battery voltage, fuel level, RPM and speed.",
-      "It also includes remote ignition lock and door control, a driving-habits score, configurable alerts for engine faults and vehicle activity, and a switcher to manage several vehicles. Live data comes through REST APIs and WebSockets, and I took part in the iOS and Android releases.",
-    ],
-    note: "Company project (IT Oeste) for NAVSAT — I worked on the mobile app; source code is private.",
+    title: "NAVmi Car",
+    image: img("navmi-car"),
+    screenshots: ["car", "dashboard", "map", "trip", "tools"].map((n) => img(`navmi-${n}`)),
+    links: { web: "https://navsat.com/navmi-car/" },
+    tags: ["React Native", "WebSockets", "GPS"],
+    es: {
+      summary: "Tu carro en el celular: dónde está, cuánto combustible tiene y qué ruta hizo.",
+      details:
+        "Es la app de NAVSAT, una empresa de rastreo GPS de Costa Rica. Trabajé en la parte móvil: el mapa en vivo, el historial de viajes, el estado del vehículo y las alertas. También participé en las publicaciones para iOS y Android.",
+    },
+    en: {
+      summary: "Your car on your phone: where it is, how much fuel is left and where it's been.",
+      details:
+        "This is the app of NAVSAT, a GPS tracking company in Costa Rica. I worked on the mobile side: live map, trip history, vehicle status and alerts. I also took part in the iOS and Android releases.",
+    },
   },
   {
     id: "panama-erp",
-    title: "🧾 PanamaERP Pro",
-    imageSrc: "/images/panamaerp-cover.jpg",
-    screenshots: [
-      "/images/panamaerp-cover.jpg",
-      "/images/panamaerp-invoices.jpg",
-      "/images/panamaerp-products.jpg",
-      "/images/panamaerp-clients.jpg",
-      "/images/panamaerp-banking.jpg",
-      "/images/panamaerp-orders.jpg",
-    ],
-    tags: ["Laravel", "PHP", "MySQL", "Blade", "JavaScript", "Multi-company"],
-    category: "ERP Platform",
-    description: [
-      "PanamaERP Pro is a multi-company ERP built for businesses in Panama: one platform to manage sales, purchasing, inventory, banking and accounting — with each company's data fully isolated.",
-      "I built it end to end in Laravel 10 and MySQL: 15+ modules including clients and suppliers (with Panamanian ID types such as Cédula and RUC/DV, contacts and Google Maps location), products with categories, warehouses, stock thresholds and tax/accounting fields, sales invoices, purchase orders linked to purchase invoices, banks and a chart of accounts.",
-      "Highlights include role-based access with a super-admin who creates companies and assigns users to them, a company switcher, price lists with bulk percentage price increases, and a component-based Blade UI with modals and live validation — shipped over 280+ commits.",
-    ],
-    note: "Commercial project for a client — source code is private. Screenshots show a local demo with fictional data.",
-  },
-  {
-    id: "quepasa",
-    title: "🏨 ¿Qué Pasa? Social Hostel",
-    imageSrc: "/images/quepasa.jpg",
-    screenshots: [
-      "/images/quepasa.jpg",
-      "/images/quepasa-rooms.jpg",
-      "/images/quepasa-amenities.jpg",
-      "/images/quepasa-vibe.jpg",
-      "/images/quepasa-booking.jpg",
-    ],
-    externalLink: "https://quepasahostel.vip/",
-    tags: ["React", "Laravel", "MySQL", "Admin Dashboard", "Full-Stack"],
-    category: "Hospitality Platform",
-    description: [
-      "¿Qué Pasa? Social Hostel is the web platform for a social hostel in the Philippines, aimed at backpackers, digital nomads and solo travelers. The public site presents rooms and rates, amenities, the social experience, location and direct booking links to Hostelworld, Booking.com and Airbnb.",
-      "Behind the landing page there is an admin control panel, powered by a Laravel REST API and a MySQL database, where the hostel staff manage reservations — availability, guests, check-in/check-out and booking status — all from one place.",
-      "The dashboard also tracks user traffic and visitor behavior, giving the owners clear metrics on how people find the hostel and which rooms convert best. The front end is a fast, fully responsive React SPA with a bold, colorful visual identity built from scratch.",
-    ],
-    note: "Commercial project — source code is private.",
+    title: "PanamaERP Pro",
+    image: img("panamaerp-cover"),
+    screenshots: ["cover", "invoices", "products", "clients", "banking", "orders"].map((n) => img(`panamaerp-${n}`)),
+    tags: ["Laravel", "MySQL", "Blade"],
+    es: {
+      summary: "Ventas, compras, inventario y contabilidad para empresas de Panamá.",
+      details:
+        "Lo construí completo. Son más de 15 módulos y una misma instalación atiende a varias empresas sin mezclar sus datos. Las capturas son de una demo con datos ficticios.",
+    },
+    en: {
+      summary: "Sales, purchasing, inventory and accounting for companies in Panama.",
+      details:
+        "I built all of it. It has more than 15 modules, and one installation serves several companies without mixing their data. Screenshots come from a demo with made-up data.",
+    },
   },
   {
     id: "saved-likes",
-    title: "📱 Saved Likes",
-    imageSrc: "/images/savedlikes-cover.jpg",
-    youtubeLink: "https://www.youtube.com/embed/1GP8WDd6388",
-    screenshots: [
-      "/images/savedlikes-cover.jpg",
-      "/images/savedlikes-folders.jpg",
-      "/images/savedlikes-restaurants.jpg",
-      "/images/savedlikes-decor.jpg",
-      "/images/savedlikes-create.jpg",
-    ],
-    externalLink: "https://savedlikes.com/",
-    appStoreLink: "https://apps.apple.com/uy/app/saved-likes/id6744977413",
-    tags: ["React Native", "iOS", "Android", "Google Sign-In", "Share Extension", "Swift"],
-    category: "Mobile App",
-    description: [
-      "Saved Likes lets people keep everything they like — recipes, workouts, restaurants, decor, outfits — in one place instead of mixing screenshots with family photos. Users create folders with their own title and color, save content into them from any app, and find it later with a keyword search. It's published on the App Store and Google Play.",
-      "The key feature is sharing: from Instagram, TikTok, Google Maps or the browser, users tap Share and send the link straight into Saved Likes, which shows it as a card with its preview image. Content can also be shared back out from Saved Likes to other apps. Sign-in works with email and password or with a Google account.",
-      "Built with Bare React Native to unlock native capabilities that Expo alone doesn't allow: a custom iOS Share Extension written in Swift, Android intent handling so the app appears in the system share sheet, Google Sign-In, push notifications and gallery access.",
-    ],
-    note: "Company project (ITOeste) — available on the App Store and Google Play; source code is private.",
+    title: "Saved Likes",
+    image: img("savedlikes-cover"),
+    screenshots: ["cover", "folders", "restaurants", "decor", "create"].map((n) => img(`savedlikes-${n}`)),
+    links: {
+      web: "https://savedlikes.com/",
+      appStore: "https://apps.apple.com/uy/app/saved-likes/id6744977413",
+      video: "https://www.youtube.com/watch?v=1GP8WDd6388",
+    },
+    tags: ["React Native", "Swift"],
+    es: {
+      summary: "Guarda en carpetas lo que te gusta de Instagram, TikTok o Google Maps.",
+      details:
+        "Para que apareciera en el menú Compartir del teléfono escribí una extensión de iOS en Swift y su equivalente en Android. Está en App Store y Google Play.",
+    },
+    en: {
+      summary: "Save what you like from Instagram, TikTok or Google Maps into folders.",
+      details:
+        "To make it show up in the phone's Share menu I wrote an iOS extension in Swift and its Android counterpart. It's on the App Store and Google Play.",
+    },
   },
   {
     id: "ryes",
-    title: "🦷 Ryes",
-    imageSrc: "/images/ryes-cover.jpg",
-    youtubeLink: "https://www.youtube.com/embed/HWG4GxArpPA",
-    screenshots: [
-      "/images/ryes-cover.jpg",
-      "/images/ryes-welcome.jpg",
-      "/images/ryes-dental.jpg",
-      "/images/ryes-ortho.jpg",
-    ],
-    externalLink: "https://play.google.com/store/apps/details?id=com.ryesapp.ryesapp",
-    tags: ["Expo", "React Native", "Firebase", "Push Notifications", "iOS", "Android"],
-    category: "Healthcare App",
-    description: [
-      "Ryes is the patient app of Ryes, a dental network in Argentina that offers prepaid orthodontic plans and general dentistry. It's published on the App Store and Google Play, where it has passed 1,000 downloads.",
-      "The app is organized in two areas. In Orthodontic Plan, patients see services and prices, news and promotions, locations, care tips and their own plan, and can refer a friend. In Dentistry, they find specialties and branches, request and reschedule appointments, check their payments, read what to do in an emergency, contact an advisor and rate their visit.",
-      "Built with Expo and React Native, with patient registration and login, Firebase push notifications that remind patients of upcoming appointments, and integration with the clinic's backend.",
-    ],
-    note: "Company project (ITOeste) — available on the App Store and Google Play; source code is private.",
+    title: "Ryes",
+    image: img("ryes-cover"),
+    screenshots: ["cover", "welcome", "dental", "ortho"].map((n) => img(`ryes-${n}`)),
+    links: {
+      playStore: "https://play.google.com/store/apps/details?id=com.ryesapp.ryesapp",
+      video: "https://www.youtube.com/watch?v=HWG4GxArpPA",
+    },
+    tags: ["React Native", "Expo", "Firebase"],
+    es: {
+      summary: "Turnos, pagos y plan de ortodoncia para pacientes de una red odontológica argentina.",
+      details:
+        "Los pacientes piden y cambian turnos, ven sus pagos y reciben un recordatorio antes de cada cita. Tiene más de 1.000 descargas en Google Play.",
+    },
+    en: {
+      summary: "Appointments, payments and orthodontic plans for patients of a dental network in Argentina.",
+      details:
+        "Patients book and move appointments, check their payments and get a reminder before each visit. It has more than 1,000 downloads on Google Play.",
+    },
   },
   {
-    id: "nutricionista",
-    title: "🥗 Marcela Nutricionista",
-    imageSrc: "/images/marcela.png",
-    externalLink: "https://marcelanutricionista.vercel.app/",
-    githubLink: "https://github.com/ALEJANROCERONB/marcelanutricionista",
-    tags: ["React", "CSS", "Responsive Design", "Landing Page"],
-    category: "Landing Page",
-    description: [
-      "A professional landing page built entirely in React for a certified nutritionist. The goal was to present her services, credentials, and contact options in a visually attractive and trustworthy way.",
-      "I handled the full process — from initial design decisions to component architecture, color palette, layout structure, and responsive CSS — with no templates or UI libraries.",
-      "Deployed on Vercel and optimized for both desktop and mobile, the site converts visitors into clients with clear calls-to-action and an approachable visual identity.",
-    ],
-    note: "Independent project — open source.",
+    id: "quepasa",
+    title: "¿Qué Pasa? Social Hostel",
+    image: img("quepasa"),
+    screenshots: ["quepasa", "quepasa-rooms", "quepasa-amenities", "quepasa-vibe", "quepasa-booking"].map(img),
+    links: { web: "https://quepasahostel.vip/" },
+    tags: ["React", "Laravel", "MySQL"],
+    es: {
+      summary: "La web de un hostal para mochileros en Filipinas.",
+      details:
+        "Diseñé e hice el sitio, con habitaciones, tarifas y enlaces de reserva. El panel para manejar las reservas está en desarrollo.",
+    },
+    en: {
+      summary: "The website of a backpacker hostel in the Philippines.",
+      details:
+        "I designed and built the site, with rooms, rates and booking links. The panel to manage reservations is in development.",
+    },
   },
   {
-    id: "expense-tracker",
-    title: "💰 Expense Tracker",
-    imageSrc: "/images/expense-tracker.png",
-    externalLink: "https://expense-tracker-zeta-blond-69.vercel.app/",
-    tags: ["React", "Vite", "Data Visualization", "Finance App"],
-    category: "Web App",
-    description: [
-      "Expense Tracker is a personal finance dashboard that lets you log, categorize, and visualize your spending in real time — built for clarity and ease of use.",
-      "Features a live donut chart breaking down expenses by category (Food, Transport, Utilities, Entertainment, Health, Education), transaction list with filter tabs and sort options, and an overview panel showing total spent, monthly spend, and largest expense.",
-      "Built with React and Vite, with clean component separation and no external chart libraries — the donut chart is built from scratch with SVG for full control.",
-    ],
-    note: "Independent project — open source.",
+    id: "mini-ale",
+    title: "Mini Ale",
+    image: "/images/mini-ale-cover.webp",
+    links: { github: "https://github.com/ALEJANROCERONB/portafoliopersonal" },
+    tags: ["OpenAI API", "n8n", "Node.js"],
+    es: {
+      summary: "El asistente de esta página. Responde preguntas sobre mi trabajo.",
+      details:
+        "Empezó como un flujo en n8n y ahora corre en una función de Vercel. Contesta solo con información que yo le di y avisa cuando no sabe algo.",
+    },
+    en: {
+      summary: "The assistant on this page. It answers questions about my work.",
+      details:
+        "It started as an n8n workflow and now runs on a Vercel function. It only answers with information I gave it and says so when it doesn't know.",
+    },
   },
-  {
-    id: "pomodoro-pro",
-    title: "🍅 Pomodoro Pro",
-    imageSrc: "/images/pomodoro-pro.png",
-    externalLink: "https://pomodoro-pro-nine.vercel.app/",
-    tags: ["React", "Vite", "Productivity", "Timer App"],
-    category: "Web App",
-    description: [
-      "Pomodoro Pro is a polished productivity timer based on the Pomodoro Technique — helping developers and students stay focused with structured work/break cycles.",
-      "Features three modes (Focus, Short Break, Long Break), a session counter, statistics tracking, and customizable settings. Includes both light and dark themes with a toggle for user preference.",
-      "Built with React and Vite, with clean component architecture and smooth UI transitions that make the experience feel native and distraction-free.",
-    ],
-    note: "Independent project — open source.",
-  },
-  {
-    id: "devtools-hub",
-    title: "🛠 DevTools Hub",
-    imageSrc: "/images/devtools-hub.png",
-    externalLink: "https://dev-tools-hub-lovat.vercel.app/",
-    tags: ["React", "Vite", "Developer Tools", "Utility App"],
-    category: "Web App",
-    description: [
-      "DevTools Hub is a collection of everyday utilities built for developers — all in one clean, fast interface. No ads, no sign-ups, just tools that work.",
-      "Includes a JSON Formatter & validator, Base64 Encoder/Decoder, Color Picker, Regex Tester, UUID Generator, and Lorem Ipsum Generator — each tool built as an independent React component with copy-to-clipboard and instant feedback.",
-      "Built with React and Vite for a snappy experience, with a sidebar-based layout that makes switching between tools frictionless.",
-    ],
-    note: "Independent project — open source.",
-  },
-  {
-    id: "tasks-and-projects",
-    title: "📋 Tasks & Projects App",
-    imageSrc: "/images/projects.png",
-    externalLink: "https://projects-and-tasks-hazel.vercel.app/",
-    githubLink: "https://github.com/ALEJANROCERONB/PROJECTS-AND-TASKS.git",
-    tags: ["React", "State Management", "CRUD", "Responsive"],
-    category: "Web App",
-    description: [
-      "A clean task management app built in React for organizing projects and their associated tasks in a visual, intuitive way.",
-      "Users can create projects, add and complete tasks within them, and track progress — all with a responsive interface that works seamlessly on any screen size.",
-      "This project served as a deep-dive into component-driven architecture, lifting state across multiple layers, and building real-world CRUD flows without any external state library.",
-    ],
-    note: "Independent project — open source.",
-  },
-  {
-    id: "game-timer",
-    title: "⏱ Game Timer",
-    imageSrc: "/images/countgame.png",
-    externalLink: "https://game-timer-pearl.vercel.app/",
-    githubLink: "https://github.com/ALEJANROCERONB/game-timer",
-    tags: ["React", "Hooks", "CSS", "Mini App"],
-    category: "Web App",
-    description: [
-      "Game Timer is a focused React app providing a fully customizable countdown timer for board games, sports, study sessions, or any timed activity.",
-      "Users can start, pause, and reset the timer with a single click, while the UI provides clear visual feedback for each state.",
-      "A compact but complete project that demonstrates precise control over React hooks, interval management, and clean event handling.",
-    ],
-    note: "Independent project — open source.",
-  },
-  {
-    id: "tictactoe",
-    title: "❌ Tic Tac Toe",
-    imageSrc: "/images/tictactoe.png",
-    externalLink: "https://07-tic-tac-toe-starting-project-sand.vercel.app/",
-    githubLink: "https://github.com/ALEJANROCERONB/07-tic-tac-toe-starting-project.git",
-    tags: ["React", "Game Logic", "State Management"],
-    category: "Web App",
-    description: [
-      "A fully functional Tic Tac Toe game built with React, where two players take turns and the app automatically detects wins, draws, and game resets.",
-      "The focus was on pure React component architecture — managing game state, tracking turn order, and calculating winners with clean, side-effect-free logic.",
-    ],
-    note: "Independent project — open source.",
-  },
-].map((project) => ({
-  ...project,
-  groups: FILTER_GROUPS[project.id] ?? ["web"],
-  thumbnail: project.imageSrc || youtubeThumbnail(project.youtubeLink),
-}));
+];
+
+// Proyectos pequeños: solo un enlace en la página de proyectos
+export const smallProjects = [
+  { title: "Marcela Nutricionista", href: "https://marcelanutricionista.vercel.app/", es: "Página de una nutricionista", en: "A nutritionist's website" },
+  { title: "Expense Tracker", href: "https://expense-tracker-zeta-blond-69.vercel.app/", es: "Control de gastos personales", en: "Personal expense tracking" },
+  { title: "DevTools Hub", href: "https://dev-tools-hub-lovat.vercel.app/", es: "Utilidades para programar", en: "Small tools for developers" },
+  { title: "Pomodoro Pro", href: "https://pomodoro-pro-nine.vercel.app/", es: "Temporizador para concentrarse", en: "A focus timer" },
+];

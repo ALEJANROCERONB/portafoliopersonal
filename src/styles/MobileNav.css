@@ -1,51 +1,4 @@
-/* Reset */
-*, *::before, *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-img {
-  -webkit-user-drag: none;
-  pointer-events: auto;
-  display: block;
-  max-width: 100%;
-}
-
-body {
-  min-height: 100vh;
-  width: 100%;
-  display: block;
-  background: #fff;
-  color: #111;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.content {
-  width: 100%;
-  display: block;
-  background: #fff;
-}
-
-/* Contenedor del contenido de cada tab */
-.lower-container,
-.fade-swap {
-  background-color: #fff;
-  width: 100%;
-}
-
-/* Fade suave al cambiar de tab */
-.fade-swap {
-  will-change: opacity, transform;
-  animation: slideUp 0.35s ease-out forwards;
-  backface-visibility: hidden;
-}
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
+/* Barra del teléfono: iconos que se encogen a un botón redondo con menú */
 /* NAV */
 .top-nav {
   position: sticky;
@@ -70,38 +23,6 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-}
-
-.top-nav-items {
-  display: flex;
-  justify-content: center;
-  width: min(100%, 760px);
-}
-.top-nav-item {
-  flex: 1;
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: #555;
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-indent: 0.3em; /* compensa el espacio tras la última letra */
-  text-transform: uppercase;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-.top-nav-item:hover,
-.top-nav-item.is-active {
-  color: #111;
-}
-.top-nav-item.is-active {
-  background: #111;
-  color: #fff;
-  box-shadow: inset 0 -2px 0 rgba(198,106,53,.78);
 }
 
 /* Mobile route launcher */
@@ -172,7 +93,7 @@ body {
   visibility: visible;
   pointer-events: auto;
 }
-.mobile-drawer.is-scrolled { background: rgba(255, 255, 255, 0.6); }
+.mobile-drawer.is-scrolled { background: rgba(255, 255, 255, 0.92); }
 .mobile-item {
   display: flex;
   align-items: center;
@@ -197,7 +118,7 @@ body {
 .mobile-item-icon { width: 18px; flex: 0 0 18px; }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .top-nav {
     position: fixed;
     top: 10px;
@@ -232,15 +153,9 @@ body {
     border-color: rgba(0, 0, 0, 0.08);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
   }
-  .top-nav-items { display: none; }
   .mobile-drawer { display: block; }
 }
 
-@media (min-width: 769px) and (max-width: 900px) {
-  .top-nav {
-    width: min(620px, calc(100% - 240px));
-  }
-}
 
 /* Accesibilidad */
 @media (prefers-reduced-motion: reduce) {
@@ -250,7 +165,50 @@ body {
   .fade-swap { transition: none !important; animation: none !important; }
 }
 
-footer {
-  background-color: #fff;
-  color: #111;
+
+.lang-toggle {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+.lang-toggle-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: none;
+  color: #555555;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: color 0.3s;
+}
+.lang-toggle-btn.is-active { color: #ffffff; }
+.lang-toggle-btn:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+.lang-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: #111111;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lang-toggle-thumb.is-right { transform: translateX(100%); }
+
+@media (min-width: 901px) { .mobile-nav { display: none; } }
+@media (max-width: 900px) {
+  .lang-toggle { top: 10px; right: 10px; }
+  main { padding-top: 64px; }
 }
