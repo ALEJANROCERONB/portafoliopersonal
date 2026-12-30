@@ -1,4 +1,5 @@
 .exp-section {
+  overflow-x: clip; /* la animación de entrada no debe ensanchar la página en móvil */
   padding: 40px 24px 80px;
   max-width: 900px;
   margin: 0 auto;

@@ -15,6 +15,7 @@ import useScrollReveal from "./hooks/useScrollReveal";
 import useSpotlight from "./hooks/useSpotlight";
 import Experience from "./components/Experience";
 import LanguageToggle from "./components/LanguageToggle";
+import ChatWidget from "./components/ChatWidget";
 import { useLang } from "./i18n/LanguageContext";
 
 const TABS = [
@@ -152,6 +153,7 @@ function App() {
         </Routes>
       </div>
     </div>
+    <ChatWidget />
     </>
   );
 }

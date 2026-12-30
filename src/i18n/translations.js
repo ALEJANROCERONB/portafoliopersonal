@@ -156,6 +156,20 @@ export const translations = {
 
     footer: { role: "Full-Stack & AI Automation · Colombia 🇨🇴", built: "Built with React" },
 
+    chat: {
+      title: "Portfolio assistant",
+      note: "AI-generated answers may contain mistakes. Don't share personal data.",
+      greeting: "Hi! Ask me about Alejandro's projects, skills or experience.",
+      suggestions: ["What projects has Alejandro built?", "Does Alejandro have mobile experience?", "How can I get in touch?"],
+      placeholder: "Type your question…",
+      loading: "Typing…",
+      error: "I couldn't reply right now. Please try again, or write to Alejandro from the Contact page.",
+      open: "Open chat",
+      close: "Close chat",
+      send: "Send",
+      log: "Conversation",
+    },
+
     trail: {
       about: "Hi! Nice to meet you 👋",
       video: "Press play, it's short 🎬",
@@ -320,6 +334,20 @@ export const translations = {
     },
 
     footer: { role: "Full-Stack y Automatización con IA · Colombia 🇨🇴", built: "Hecho con React" },
+
+    chat: {
+      title: "Asistente del portafolio",
+      note: "Respuestas generadas por IA; pueden contener errores. No compartas datos personales.",
+      greeting: "¡Hola! Pregúntame sobre los proyectos, habilidades o experiencia de Alejandro.",
+      suggestions: ["¿Qué proyectos ha desarrollado Alejandro?", "¿Tiene experiencia en apps móviles?", "¿Cómo puedo contactar a Alejandro?"],
+      placeholder: "Escribe tu pregunta…",
+      loading: "Escribiendo…",
+      error: "No pude responder en este momento. Inténtalo de nuevo o escríbele a Alejandro desde la página Contacto.",
+      open: "Abrir chat",
+      close: "Cerrar chat",
+      send: "Enviar",
+      log: "Conversación",
+    },
 
     trail: {
       about: "¡Hola! Mucho gusto 👋",
