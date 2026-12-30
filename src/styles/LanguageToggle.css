@@ -1,0 +1,35 @@
+.lang-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+.lang-toggle-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: none;
+  color: #555555;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: color 0.3s;
+}
+.lang-toggle-btn.is-active { color: #ffffff; }
+.lang-toggle-btn:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+.lang-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: #111111;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lang-toggle-thumb.is-right { transform: translateX(100%); }

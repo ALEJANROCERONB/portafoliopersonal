@@ -1,7 +1,7 @@
-import React from "react";
+import "../styles/LanguageToggle.css";
 import { useLang } from "../i18n/LanguageContext";
 
-// Botón flotante para cambiar entre inglés y español
+// Botón para cambiar entre inglés y español
 export default function LanguageToggle() {
   const { lang, setLang, t } = useLang();
 
